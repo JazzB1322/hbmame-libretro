@@ -3,67 +3,192 @@ name: CI (Libretro - Android ARM64)
 
 on:
   workflow_dispatch:
-  push:
-  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hbmame-android-arm64-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 360
 
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 3G
+      CCACHE_COMPRESS: "true"
+      CCACHE_COMPRESSLEVEL: "6"
+      CCACHE_COMPILERCHECK: content
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      ANDROID_API: "30"
+
     steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y openjdk-25-jdk wget unzip cmake ninja-build
+          sudo apt-get install -y \
+            openjdk-25-jdk \
+            wget \
+            unzip \
+            cmake \
+            ninja-build \
+            ccache \
+            file
 
       - name: Setup Android NDK
+        id: setup-ndk
         uses: nttld/setup-ndk@v1
         with:
           ndk-version: r29
+          add-to-path: false
 
-      - uses: actions/checkout@v7
-
-      - name: Build
+      - name: Configure Android NDK
         shell: bash
         run: |
-          export TOOLCHAIN=$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64
-          export API=30
-          export ANDROID_NDK_LLVM="$TOOLCHAIN"
-          export ANDROID_NDK_ARM64="$TOOLCHAIN/bin/aarch64-linux-android${API}"
+          NDK="${{ steps.setup-ndk.outputs.ndk-path }}"
+          TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64"
+
+          test -x "$TOOLCHAIN/bin/aarch64-linux-android${ANDROID_API}-clang"
+
+          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_LLVM=$TOOLCHAIN" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ARM64=$TOOLCHAIN/bin/aarch64-linux-android${ANDROID_API}" >> "$GITHUB_ENV"
+
+          cat "$NDK/source.properties"
+          "$TOOLCHAIN/bin/clang" --version
+
+      - name: Restore compiler cache
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: hbmame-android-arm64-r29-api30-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            hbmame-android-arm64-r29-api30-
+
+      - name: Configure compiler cache
+        shell: bash
+        run: |
+          mkdir -p "$CCACHE_DIR"
+          ccache --max-size=3G
+          ccache --zero-stats
+          ccache --show-config
+          ccache --show-stats
+
+      - name: Build Android ARM64 core
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TOOLCHAIN="$ANDROID_NDK_LLVM"
+          API="$ANDROID_API"
+
+          JOBS=$(nproc)
+
+          if [ "$JOBS" -gt 4 ]; then
+            JOBS=4
+          fi
 
           echo "NDK=$ANDROID_NDK_HOME"
-          echo "LLVM=$ANDROID_NDK_LLVM"
-          echo "ARM64=$ANDROID_NDK_ARM64"
+          echo "LLVM=$TOOLCHAIN"
+          echo "Android API=$API"
+          echo "Parallel jobs=$JOBS"
 
-          make -f Makefile.libretro \
+          free -h
+          df -h
+
+          make -j"$JOBS" -f Makefile.libretro \
             platform=android-arm64 \
-            OVERRIDE_CC="$TOOLCHAIN/bin/aarch64-linux-android${API}-clang" \
-            OVERRIDE_CXX="$TOOLCHAIN/bin/aarch64-linux-android${API}-clang++" \
+            OVERRIDE_CC="ccache $TOOLCHAIN/bin/aarch64-linux-android${API}-clang" \
+            OVERRIDE_CXX="ccache $TOOLCHAIN/bin/aarch64-linux-android${API}-clang++" \
             OVERRIDE_AR="$TOOLCHAIN/bin/llvm-ar" \
-            WITH_ANDROID="30" \
+            WITH_ANDROID="$API" \
             CROSS_BUILD=1
+
+      - name: Display compiler cache statistics
+        if: always()
+        run: |
+          ccache --show-stats
+          du -sh "$CCACHE_DIR" || true
 
       - name: Locate and package compiled core
         shell: bash
         run: |
+          set -euo pipefail
+
           mkdir -p artifacts
-          CORE=$(find . -type f -name '*libretro*.so' -print -quit)
+
+          CORE=$(find . -type f -name '*libretro*.so' \
+            -not -path './artifacts/*' \
+            -not -path './.ccache/*' \
+            -print -quit)
 
           if [ -z "$CORE" ]; then
             echo "ERROR: Compiled core not found."
             exit 1
           fi
 
-          cp "$CORE" artifacts/hbmame_libretro_android.so
+          echo "Compiled core: $CORE"
+          echo "Original binary size:"
+          ls -lh "$CORE"
+
+          OUTPUT="artifacts/hbmame_libretro_android.so"
+
+          cp "$CORE" "$OUTPUT"
+
+          "$ANDROID_NDK_LLVM/bin/llvm-strip" \
+            --strip-debug "$OUTPUT"
+
+          echo "Stripped binary size:"
+          ls -lh "$OUTPUT"
+
+          file "$OUTPUT"
+
+          "$ANDROID_NDK_LLVM/bin/llvm-readelf" \
+            -h "$OUTPUT" | tee artifacts/ELF-header.txt
+
+          grep -q "AArch64" artifacts/ELF-header.txt
+
+          "$ANDROID_NDK_LLVM/bin/llvm-readelf" \
+            -lW "$OUTPUT" | tee artifacts/ELF-segments.txt
+
+          "$ANDROID_NDK_LLVM/bin/llvm-nm" \
+            -D --defined-only "$OUTPUT" \
+            > artifacts/exported-symbols.txt
+
+          grep -q "retro_init" artifacts/exported-symbols.txt
+          grep -q "retro_run" artifacts/exported-symbols.txt
+          grep -q "retro_load_game" artifacts/exported-symbols.txt
+
           cd artifacts
-          file hbmame_libretro_android.so
-          sha256sum hbmame_libretro_android.so > SHA256SUMS.txt
+
+          sha256sum hbmame_libretro_android.so \
+            > SHA256SUMS.txt
+
+          {
+            echo "HBMAME Libretro - Android ARM64"
+            echo "Branch: $GITHUB_REF_NAME"
+            echo "Commit: $GITHUB_SHA"
+            echo "Build: $GITHUB_RUN_NUMBER"
+            echo "Android NDK: r29"
+            echo "Android API: $ANDROID_API"
+            echo "Architecture: ARM64"
+            echo "Build date: $(date -u)"
+          } > BUILD-INFO.txt
+
+          ccache --show-stats > CACHE-STATS.txt
 
       - name: Upload Android ARM64 core
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
-          name: HBMAME-Android-ARM64
+          name: HBMAME-Android-ARM64-${{ github.ref_name }}-${{ github.run_number }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 90
+          compression-level: 6
