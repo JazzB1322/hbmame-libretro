@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HBMAME Enhanced compile-time extension manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "module", "description", "games"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "module": {"type": "string", "minLength": 1},
+    "description": {"$ref": "#/$defs/text"},
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "profile", "parent", "year", "author", "title", "status", "rom_overrides"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9_]{1,16}$"},
+          "profile": {"const": "mslugx-v1"},
+          "parent": {"const": "mslugx"},
+          "year": {"type": "integer", "minimum": 1970, "maximum": 2100},
+          "author": {"$ref": "#/$defs/text"},
+          "title": {"$ref": "#/$defs/text"},
+          "status": {"enum": ["untested", "user-tested"]},
+          "rom_overrides": {
+            "type": "array", "minItems": 1, "maxItems": 2,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["replaces", "filename", "size", "crc32", "sha1"],
+              "properties": {
+                "replaces": {"enum": ["250ce.p1", "250.p2"]},
+                "filename": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$", "not": {"pattern": "\\.\\."}},
+                "size": {"type": "integer", "enum": [1048576, 4194304]},
+                "crc32": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+                "sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+              },
+              "allOf": [
+                {"if": {"properties": {"replaces": {"const": "250ce.p1"}}}, "then": {"properties": {"size": {"const": 1048576}}}},
+                {"if": {"properties": {"replaces": {"const": "250.p2"}}}, "then": {"properties": {"size": {"const": 4194304}}}}
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 250, "pattern": "^[ -!#-\\[\\]-~]+$"}
+  }
+}

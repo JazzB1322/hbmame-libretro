@@ -1,0 +1,48 @@
+--- a/src/hbmame/drivers/mslugx.cpp
++++ b/src/hbmame/drivers/mslugx.cpp
+@@ -6648,7 +6648,7 @@
+ 
+ 
+ /*    YEAR  NAME            PARENT    MACHINE        INPUT       INIT             MONITOR COMPANY                 FULLNAME FLAGS */
+-// Experimental PSArcadeClassic+ DAT-derived clones.
++// HBMAME-ENHANCED BEGIN ROMS
+ ROM_START( mslugxhc16 )
+ 	ROM_REGION( 0x500000, "maincpu", 0 )
+ 	ROM_LOAD16_WORD_SWAP( "250_hc16.p1", 0x000000, 0x100000, CRC(e75a6d64) SHA1(529130f7ebb43231e6bf1b1703266b6c09356f9c) )
+@@ -6763,7 +6763,7 @@
+ 	ROM_LOAD16_BYTE( "250.c5", 0x2000000, 0x800000, CRC(a4b56124) SHA1(d41069856df990a1a99d39fb263c8303389d5475) )
+ 	ROM_LOAD16_BYTE( "250.c6", 0x2000001, 0x800000, CRC(83e3e69d) SHA1(39be66287696829d243fb71b3fb8b7dc2bc3298f) )
+ ROM_END
+-
++// HBMAME-ENHANCED END ROMS
+ GAME( 2014, mslugxce,       mslugx,   neogeo_noslot, neogeo, neogeo_state, init_mslugx,    ROT0, "PlayerX China", "Metal Slug X (Level Reset Special Edition, 2014-11-08)", MACHINE_SUPPORTS_SAVE )
+ GAME( 2013, mslugxeb,       mslugx,   neogeo_noslot, neogeo, neogeo_state, init_mslugx,    ROT0, "PlayerX China", "Metal Slug X (Green Edition, 2016-01-04)", MACHINE_SUPPORTS_SAVE )
+ GAME( 1999, mslugxeh1,      mslugx,   neogeo_noslot, neogeo, neogeo_state, init_mslugx,    ROT0, "KrysoFun", "Metal Slug X (Super Revised Version)", MACHINE_SUPPORTS_SAVE )
+@@ -7052,9 +7052,10 @@
+ GAME( 2020, mslugxece14,   mslugx,   neogeo_noslot, neogeo, neogeo_state, init_mslugx,    ROT0, "Team Remix(Gaston90,PlayerX China,kof1996,DDJ,julee,Creamymami [EGCG],I love Nimes)",                              "Metal Slug X (Extreme Space 2R Edition 2015-04-10)(Revised Version Super Grenade Extreme Remix V1.1 [2020-10-11])", MACHINE_SUPPORTS_SAVE )
+ GAME( 2021, mslugxunity,   mslugx,   neogeo_noslot, neogeo, neogeo_state, init_mslugx,    ROT0, "hack", "Metal Slug X Unity", MACHINE_SUPPORTS_SAVE )
+ 
+-// PSArcadeClassic+ clone registrations
++// HBMAME-ENHANCED BEGIN GAMES
+ GAME( 2014, mslugxhc16, mslugx, neogeo_noslot, neogeo, neogeo_state, init_mslugx, ROT0, "hack", "Metal Slug X (Hybrid Bullets Version 2014-11-08)", MACHINE_SUPPORTS_SAVE )
+ GAME( 2023, mslugxhc25, mslugx, neogeo_noslot, neogeo, neogeo_state, init_mslugx, ROT0, "hack", "Metal Slug X (Plus v0.3 2020-07-26)", MACHINE_SUPPORTS_SAVE )
+ GAME( 2018, mslugxhc31, mslugx, neogeo_noslot, neogeo, neogeo_state, init_mslugx, ROT0, "hack", "Metal Slug X (Easy Mode 2018-11-26)", MACHINE_SUPPORTS_SAVE )
+ GAME( 2023, mslugxhc32, mslugx, neogeo_noslot, neogeo, neogeo_state, init_mslugx, ROT0, "hack", "Metal Slug X (Enemy Speed Up 2023-03-14)", MACHINE_SUPPORTS_SAVE )
+ GAME( 2023, mslugxhc33, mslugx, neogeo_noslot, neogeo, neogeo_state, init_mslugx, ROT0, "hack", "Metal Slug X (Survival Attack 2023-03-14)", MACHINE_SUPPORTS_SAVE )
++// HBMAME-ENHANCED END GAMES
+--- a/src/hbmame/hbmame.lst
++++ b/src/hbmame/hbmame.lst
+@@ -5616,11 +5616,13 @@
+ mslugxz59
+ mslugxz60
+ mslugxz61
++// HBMAME-ENHANCED BEGIN LIST
+ mslugxhc16
+ mslugxhc25
+ mslugxhc31
+ mslugxhc32
+ mslugxhc33
++// HBMAME-ENHANCED END LIST
+ mslugxz62
+ mslugxz63
+ mslugxz64
