@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "module": "psarcade",
+  "description": "PSArcadeClassic+ pilot - five user-tested clones",
+  "games": [
+    {
+      "id": "mslugxhc16",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2014,
+      "author": "hack",
+      "title": "Metal Slug X (Hybrid Bullets Version 2014-11-08)",
+      "status": "user-tested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc16.p1",
+          "size": 1048576,
+          "crc32": "e75a6d64",
+          "sha1": "529130f7ebb43231e6bf1b1703266b6c09356f9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc25",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "hack",
+      "title": "Metal Slug X (Plus v0.3 2020-07-26)",
+      "status": "user-tested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc25.p1",
+          "size": 1048576,
+          "crc32": "540ef88a",
+          "sha1": "4a2bab7359fc54760a8fb2dfc6fc8ed9b7b9e5a3"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc25.p2",
+          "size": 4194304,
+          "crc32": "8082b833",
+          "sha1": "78d381950bb08b51a911a72b1a1c9f14823911d1"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc31",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2018,
+      "author": "hack",
+      "title": "Metal Slug X (Easy Mode 2018-11-26)",
+      "status": "user-tested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc31.p1",
+          "size": 1048576,
+          "crc32": "b606e809",
+          "sha1": "a477647cf470a115b9df1d37ab859188de49f9a9"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc32",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "hack",
+      "title": "Metal Slug X (Enemy Speed Up 2023-03-14)",
+      "status": "user-tested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc32.p1",
+          "size": 1048576,
+          "crc32": "a7edd6ea",
+          "sha1": "d0bca9bbcfd1458ed9777b319b92fd1ebf9e5a89"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc33",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "hack",
+      "title": "Metal Slug X (Survival Attack 2023-03-14)",
+      "status": "user-tested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc33.p1",
+          "size": 1048576,
+          "crc32": "971f8454",
+          "sha1": "73033339931de870bb5a5a64f34ce51c63c4ed15"
+        }
+      ]
+    }
+  ]
+}
