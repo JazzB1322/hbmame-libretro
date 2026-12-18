@@ -1,4 +1,3 @@
-
 name: CI (Libretro - Android ARM64)
 
 on:
@@ -28,6 +27,11 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v7
+
+      - name: Validate extension manifests
+        run: |
+          python3 tools/enhanced_extensions.py --check
+          python3 -m unittest discover -s tests -p test_extensions.py -v
 
       - name: Install dependencies
         run: |
