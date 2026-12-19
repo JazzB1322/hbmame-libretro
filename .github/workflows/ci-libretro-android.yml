@@ -1,3 +1,4 @@
+
 name: CI (Libretro - Android ARM64)
 
 on:
@@ -31,7 +32,10 @@ jobs:
       - name: Validate extension manifests
         run: |
           python3 tools/enhanced_extensions.py --check
-          python3 -m unittest discover -s tests -p test_extensions.py -v
+
+      - name: Run all automated tests
+        run: |
+          python3 -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Install dependencies
         run: |
