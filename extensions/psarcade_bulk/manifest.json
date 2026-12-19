@@ -1,0 +1,3219 @@
+{
+  "schema_version": 1,
+  "module": "psarcade_bulk",
+  "description": "DAT-imported program-only candidates; gameplay untested",
+  "games": [
+    {
+      "id": "mslugxb",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 1999,
+      "author": "Bootleg",
+      "title": "Metal Slug X (Bootleg)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250b.p1",
+          "size": 1048576,
+          "crc32": "60c33b1a",
+          "sha1": "8999bfc42b233cdb58778857c87d9f3187c61025"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Infinite Firepower Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc12.p1",
+          "size": 1048576,
+          "crc32": "a507546f",
+          "sha1": "ab6e9e969c2b3728cb0b13e0b1d62bda09037ac0"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma02",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Easy Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc31.p1",
+          "size": 1048576,
+          "crc32": "b606e809",
+          "sha1": "a477647cf470a115b9df1d37ab859188de49f9a9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma03",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Burst Enhanced Custom Edition 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc14.p1",
+          "size": 1048576,
+          "crc32": "a11473d5",
+          "sha1": "83f6665e88e8b9d33545e5c57ac8a5e923787bd2"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma04",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower 1v2 Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc17.p1",
+          "size": 1048576,
+          "crc32": "0cf1f95b",
+          "sha1": "857af8721c5929ba7c60e16223cab4879ec382b9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma05",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Flame Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc18.p1",
+          "size": 1048576,
+          "crc32": "6a116211",
+          "sha1": "92b1d87248e03d21eb87201cbadc5de0eaaf4b47"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cma05.p2",
+          "size": 4194304,
+          "crc32": "036b5123",
+          "sha1": "dfdb2b3919bf3a2a1bfb90b937cce32a999d0526"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma06",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Violence Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc27.p1",
+          "size": 1048576,
+          "crc32": "a3764c51",
+          "sha1": "791e23b6953aba236fe18182efa7445291c991ba"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma07",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Enemy Speed Up Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc32.p1",
+          "size": 1048576,
+          "crc32": "a7edd6ea",
+          "sha1": "d0bca9bbcfd1458ed9777b319b92fd1ebf9e5a89"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma09",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Unity Time! Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc04.p1",
+          "size": 1048576,
+          "crc32": "36102d34",
+          "sha1": "b60d41e7cd3395910e7aa5cc0a843d68bfcc2ac6"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma10",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Survival Attack Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc33.p1",
+          "size": 1048576,
+          "crc32": "971f8454",
+          "sha1": "73033339931de870bb5a5a64f34ce51c63c4ed15"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma11",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Multi-Function Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc13.p1",
+          "size": 1048576,
+          "crc32": "f86ea146",
+          "sha1": "c30a69749da8b0bda5231ac4e121dd90a65d0a96"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cma11.p2",
+          "size": 4194304,
+          "crc32": "e7d12923",
+          "sha1": "d3a1d43d21ea78900b26578511ab612158dad801"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma12",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower War Chariot Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc09.p1",
+          "size": 1048576,
+          "crc32": "c405753d",
+          "sha1": "bed7426145fd15e972334d7ef04759edcccd8864"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma13",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Hybrid Bullets Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc16.p1",
+          "size": 1048576,
+          "crc32": "e75a6d64",
+          "sha1": "529130f7ebb43231e6bf1b1703266b6c09356f9c"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctma14",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Unlimited Firepower Change Weapon And Mummy Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc08.p1",
+          "size": 1048576,
+          "crc32": "c0911075",
+          "sha1": "2645c9d59915811addc2ab048afbfb9e605bca24"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Infinite Firepower Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc12.p1",
+          "size": 1048576,
+          "crc32": "a507546f",
+          "sha1": "ab6e9e969c2b3728cb0b13e0b1d62bda09037ac0"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb02",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Easy Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc31.p1",
+          "size": 1048576,
+          "crc32": "b606e809",
+          "sha1": "a477647cf470a115b9df1d37ab859188de49f9a9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb03",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Burst Enhanced Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc14.p1",
+          "size": 1048576,
+          "crc32": "a11473d5",
+          "sha1": "83f6665e88e8b9d33545e5c57ac8a5e923787bd2"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb04",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate 1v2 Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc17.p1",
+          "size": 1048576,
+          "crc32": "0cf1f95b",
+          "sha1": "857af8721c5929ba7c60e16223cab4879ec382b9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb05",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Flame Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc18.p1",
+          "size": 1048576,
+          "crc32": "6a116211",
+          "sha1": "92b1d87248e03d21eb87201cbadc5de0eaaf4b47"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmb05.p2",
+          "size": 4194304,
+          "crc32": "2c90a311",
+          "sha1": "610910428aa206a87d76218f6bd6fb82c60f5225"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb06",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Violence Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc27.p1",
+          "size": 1048576,
+          "crc32": "a3764c51",
+          "sha1": "791e23b6953aba236fe18182efa7445291c991ba"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb07",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Enemy Speed Up Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc32.p1",
+          "size": 1048576,
+          "crc32": "a7edd6ea",
+          "sha1": "d0bca9bbcfd1458ed9777b319b92fd1ebf9e5a89"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb09",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Unity Time! Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc04.p1",
+          "size": 1048576,
+          "crc32": "36102d34",
+          "sha1": "b60d41e7cd3395910e7aa5cc0a843d68bfcc2ac6"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb10",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Survival Attack Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc33.p1",
+          "size": 1048576,
+          "crc32": "971f8454",
+          "sha1": "73033339931de870bb5a5a64f34ce51c63c4ed15"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb11",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Multi-Function Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc13.p1",
+          "size": 1048576,
+          "crc32": "f86ea146",
+          "sha1": "c30a69749da8b0bda5231ac4e121dd90a65d0a96"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmb11.p2",
+          "size": 4194304,
+          "crc32": "753ec741",
+          "sha1": "d0375b0d00209b95924894b23098ce6bae98777a"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb12",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate War Chariot Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc09.p1",
+          "size": 1048576,
+          "crc32": "c405753d",
+          "sha1": "bed7426145fd15e972334d7ef04759edcccd8864"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb13",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Hybrid Bullets Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc16.p1",
+          "size": 1048576,
+          "crc32": "e75a6d64",
+          "sha1": "529130f7ebb43231e6bf1b1703266b6c09356f9c"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmb14",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Heavy Plate Change Weapon And Mummy Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc08.p1",
+          "size": 1048576,
+          "crc32": "c0911075",
+          "sha1": "2645c9d59915811addc2ab048afbfb9e605bca24"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Infinite Firepower Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc12.p1",
+          "size": 1048576,
+          "crc32": "a507546f",
+          "sha1": "ab6e9e969c2b3728cb0b13e0b1d62bda09037ac0"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc02",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Easy Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc31.p1",
+          "size": 1048576,
+          "crc32": "b606e809",
+          "sha1": "a477647cf470a115b9df1d37ab859188de49f9a9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc03",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Burst Enhanced Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc14.p1",
+          "size": 1048576,
+          "crc32": "a11473d5",
+          "sha1": "83f6665e88e8b9d33545e5c57ac8a5e923787bd2"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc04",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake 1v2 Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc17.p1",
+          "size": 1048576,
+          "crc32": "0cf1f95b",
+          "sha1": "857af8721c5929ba7c60e16223cab4879ec382b9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc05",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Flame Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc18.p1",
+          "size": 1048576,
+          "crc32": "6a116211",
+          "sha1": "92b1d87248e03d21eb87201cbadc5de0eaaf4b47"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmc05.p2",
+          "size": 4194304,
+          "crc32": "5391727d",
+          "sha1": "49424024ec84d7b42e1fbfb4bc49d345eaef415e"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc06",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Violence Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc27.p1",
+          "size": 1048576,
+          "crc32": "a3764c51",
+          "sha1": "791e23b6953aba236fe18182efa7445291c991ba"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc07",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Enemy Speed Up Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc32.p1",
+          "size": 1048576,
+          "crc32": "a7edd6ea",
+          "sha1": "d0bca9bbcfd1458ed9777b319b92fd1ebf9e5a89"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc09",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Unity Time! Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc04.p1",
+          "size": 1048576,
+          "crc32": "36102d34",
+          "sha1": "b60d41e7cd3395910e7aa5cc0a843d68bfcc2ac6"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc10",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Survival Attack Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc33.p1",
+          "size": 1048576,
+          "crc32": "971f8454",
+          "sha1": "73033339931de870bb5a5a64f34ce51c63c4ed15"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc11",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Multi-Function Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc13.p1",
+          "size": 1048576,
+          "crc32": "f86ea146",
+          "sha1": "c30a69749da8b0bda5231ac4e121dd90a65d0a96"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmc11.p2",
+          "size": 4194304,
+          "crc32": "c9f8fa26",
+          "sha1": "7bcbbce0fe6c09e074a5cf4160bf15ce62c75991"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc12",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake War Chariot Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc09.p1",
+          "size": 1048576,
+          "crc32": "c405753d",
+          "sha1": "bed7426145fd15e972334d7ef04759edcccd8864"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc13",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Hybrid Bullets Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc16.p1",
+          "size": 1048576,
+          "crc32": "e75a6d64",
+          "sha1": "529130f7ebb43231e6bf1b1703266b6c09356f9c"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmc14",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Remake Change Weapon And Mummy Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc08.p1",
+          "size": 1048576,
+          "crc32": "c0911075",
+          "sha1": "2645c9d59915811addc2ab048afbfb9e605bca24"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Infinite Firepower Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd01.p1",
+          "size": 1048576,
+          "crc32": "a21a958f",
+          "sha1": "26b7b4008bd42473a334636193f6ffcbd30e8180"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd02",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Easy Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd02.p1",
+          "size": 1048576,
+          "crc32": "b11b29e9",
+          "sha1": "7d8f1eee1d8417e7aa68e2894e671a4f0599da89"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd03",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Burst Enhanced Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd03.p1",
+          "size": 1048576,
+          "crc32": "a609b235",
+          "sha1": "918e94c446e1b8402cb171a7f963c1b198b0c461"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd04",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell 1v2 Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd04.p1",
+          "size": 1048576,
+          "crc32": "0bec38bb",
+          "sha1": "9f08d76e5092eb841124ec62ca16ace20a4f3fd2"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd05",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Flame Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd05.p1",
+          "size": 1048576,
+          "crc32": "6d0ca3f1",
+          "sha1": "a20da89bd13a166de4a22ecf1d77bfbc06b1a639"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd05.p2",
+          "size": 4194304,
+          "crc32": "c51f73e9",
+          "sha1": "6bdfc8742bcaadffb96308d8264c6cd523f002b5"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd06",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Violence Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd06.p1",
+          "size": 1048576,
+          "crc32": "a46b8db1",
+          "sha1": "d88155377bc88e6420df65041520b09c799cd4ed"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd07",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Enemy Speed Up Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd07.p1",
+          "size": 1048576,
+          "crc32": "a0f0170a",
+          "sha1": "094f0b2c44a8e849e4a1319aa65f2611bf95dd98"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd09",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Unity Time! Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd09.p1",
+          "size": 1048576,
+          "crc32": "310decd4",
+          "sha1": "2255205562b8ae75ae073cb5f23818586d31d65e"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd10",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Survival Attack Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd10.p1",
+          "size": 1048576,
+          "crc32": "900245b4",
+          "sha1": "30b72d81ce9bc4a8118a4d4e52a2bc09ad57c5a7"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd11",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Multi-Function Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd11.p1",
+          "size": 1048576,
+          "crc32": "ff7360a6",
+          "sha1": "97baed0d4eddb31d582319f8dd6e999b15d4e68a"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd11.p2",
+          "size": 4194304,
+          "crc32": "380d51b1",
+          "sha1": "9ededbb7d57953a614df14f7aede08fb42db7594"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd12",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell War Chariot Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd12.p1",
+          "size": 1048576,
+          "crc32": "c318b4dd",
+          "sha1": "22f0034e37eed6054fb160d68c91ff6ff571b2c3"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd13",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Hybrid Bullets Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd13.p1",
+          "size": 1048576,
+          "crc32": "e047ac84",
+          "sha1": "9fc0f53a5654c173fbb7dca99f2821d0ed14d23e"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmd14",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell Change Weapon And Mummy Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cmd14.p1",
+          "size": 1048576,
+          "crc32": "c78cd195",
+          "sha1": "55eb25ec21fededa2154e8d4745d1a71d77db612"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmd01.p2",
+          "size": 4194304,
+          "crc32": "4b2d73fb",
+          "sha1": "6db9c31083c9b94d320fd2ce051cd8dacfb077ec"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Infinite Firepower Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme01.p1",
+          "size": 1048576,
+          "crc32": "d0e07e78",
+          "sha1": "84fd2f03dda0bccac6eb70d6ec8cbfcc4bb303e6"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme02",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Easy Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme02.p1",
+          "size": 1048576,
+          "crc32": "c3e1c21e",
+          "sha1": "27bcda5d64a43be3b9818503912a81e3e87ad8d9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme03",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Burst Enhanced Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme03.p1",
+          "size": 1048576,
+          "crc32": "d4f359c2",
+          "sha1": "1ebad248946cba7bc481656c500ae2fc98e886fc"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme04",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle 1v2 Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme04.p1",
+          "size": 1048576,
+          "crc32": "7916d34c",
+          "sha1": "dd76fd36cc46e9bd2c711ca54bf72d275e8ec35d"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme05",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Flame Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme05.p1",
+          "size": 1048576,
+          "crc32": "1ff64806",
+          "sha1": "b87aa174aef575bcf7ced71724c29c55e110d20f"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme05.p2",
+          "size": 4194304,
+          "crc32": "08e3584f",
+          "sha1": "06a6deb762c707376c0e2511bd4829e7004a0d05"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme06",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Violence Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme06.p1",
+          "size": 1048576,
+          "crc32": "d6916646",
+          "sha1": "2cb32312ba9d884f2dbe1f7c90c8402146b2ee9c"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme07",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Enemy Speed Up Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme07.p1",
+          "size": 1048576,
+          "crc32": "d20afcfd",
+          "sha1": "33e796b91fda896394c22ae864a6482410836493"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme09",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Unity Time! Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme09.p1",
+          "size": 1048576,
+          "crc32": "43f70723",
+          "sha1": "5a85d5ebb8a6a239b728ee5e51add8a5136d00bc"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme10",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Survival Attack Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme10.p1",
+          "size": 1048576,
+          "crc32": "e2f8ae43",
+          "sha1": "c0de81f255dfe024d15dec3636214dbed5bbd30b"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme11",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Multi-Function Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme11.p1",
+          "size": 1048576,
+          "crc32": "f350451f",
+          "sha1": "6f64cdd06658d0124ff1e11c4c72baa6799832c6"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme11.p2",
+          "size": 4194304,
+          "crc32": "727d86e6",
+          "sha1": "860c97954dc0f037881bd40966ff4472c81b4f51"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme12",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle War Chariot Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme12.p1",
+          "size": 1048576,
+          "crc32": "b1e25f2a",
+          "sha1": "d6380b3c036b069aa7d716138d2b0b24a40d9542"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme13",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Hybrid Bullets Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme13.p1",
+          "size": 1048576,
+          "crc32": "92bd4773",
+          "sha1": "959e67c218691b19135958a29826f1c3b9d35965"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctme14",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Multi Vehicle Change Weapon And Mummy Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_cme14.p1",
+          "size": 1048576,
+          "crc32": "b5763a62",
+          "sha1": "cc3324e7ab2ac749335429fb0f13a170633a619d"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cme01.p2",
+          "size": 4194304,
+          "crc32": "86d1585d",
+          "sha1": "fd3ff56d90a9d2b02c2d96de827ac89d224ccd9c"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Infinite Firepower Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc12.p1",
+          "size": 1048576,
+          "crc32": "a507546f",
+          "sha1": "ab6e9e969c2b3728cb0b13e0b1d62bda09037ac0"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf02",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Easy Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc31.p1",
+          "size": 1048576,
+          "crc32": "b606e809",
+          "sha1": "a477647cf470a115b9df1d37ab859188de49f9a9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf03",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Burst Enhanced Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc14.p1",
+          "size": 1048576,
+          "crc32": "a11473d5",
+          "sha1": "83f6665e88e8b9d33545e5c57ac8a5e923787bd2"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf04",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special 1v2 Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc17.p1",
+          "size": 1048576,
+          "crc32": "0cf1f95b",
+          "sha1": "857af8721c5929ba7c60e16223cab4879ec382b9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf05",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Flame Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc18.p1",
+          "size": 1048576,
+          "crc32": "6a116211",
+          "sha1": "92b1d87248e03d21eb87201cbadc5de0eaaf4b47"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmf05.p2",
+          "size": 4194304,
+          "crc32": "d32e52df",
+          "sha1": "ce14485e8b89d65a623bcb95a178d72e666ea53d"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf06",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Violence Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc27.p1",
+          "size": 1048576,
+          "crc32": "a3764c51",
+          "sha1": "791e23b6953aba236fe18182efa7445291c991ba"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf07",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Enemy Speed Up Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc32.p1",
+          "size": 1048576,
+          "crc32": "a7edd6ea",
+          "sha1": "d0bca9bbcfd1458ed9777b319b92fd1ebf9e5a89"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf09",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Unity Time! Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc04.p1",
+          "size": 1048576,
+          "crc32": "36102d34",
+          "sha1": "b60d41e7cd3395910e7aa5cc0a843d68bfcc2ac6"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf10",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Survival Attack Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc33.p1",
+          "size": 1048576,
+          "crc32": "971f8454",
+          "sha1": "73033339931de870bb5a5a64f34ce51c63c4ed15"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf11",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Multi-Function Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc13.p1",
+          "size": 1048576,
+          "crc32": "f86ea146",
+          "sha1": "c30a69749da8b0bda5231ac4e121dd90a65d0a96"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmf11.p2",
+          "size": 4194304,
+          "crc32": "4977e13c",
+          "sha1": "78668f284eadc31e8304bc4ba1baff34ae85615b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf12",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special War Chariot Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc09.p1",
+          "size": 1048576,
+          "crc32": "c405753d",
+          "sha1": "bed7426145fd15e972334d7ef04759edcccd8864"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf13",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Hybrid Bullets Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc16.p1",
+          "size": 1048576,
+          "crc32": "e75a6d64",
+          "sha1": "529130f7ebb43231e6bf1b1703266b6c09356f9c"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmf14",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Level Reset Special Change Weapon And Mummy Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc08.p1",
+          "size": 1048576,
+          "crc32": "c0911075",
+          "sha1": "2645c9d59915811addc2ab048afbfb9e605bca24"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Infinite Firepower Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc12.p1",
+          "size": 1048576,
+          "crc32": "a507546f",
+          "sha1": "ab6e9e969c2b3728cb0b13e0b1d62bda09037ac0"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg02",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Easy Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc31.p1",
+          "size": 1048576,
+          "crc32": "b606e809",
+          "sha1": "a477647cf470a115b9df1d37ab859188de49f9a9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg03",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Burst Enhanced Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc14.p1",
+          "size": 1048576,
+          "crc32": "a11473d5",
+          "sha1": "83f6665e88e8b9d33545e5c57ac8a5e923787bd2"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg04",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset 1v2 Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc17.p1",
+          "size": 1048576,
+          "crc32": "0cf1f95b",
+          "sha1": "857af8721c5929ba7c60e16223cab4879ec382b9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg05",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Flame Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc18.p1",
+          "size": 1048576,
+          "crc32": "6a116211",
+          "sha1": "92b1d87248e03d21eb87201cbadc5de0eaaf4b47"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmg05.p2",
+          "size": 4194304,
+          "crc32": "80ce5d75",
+          "sha1": "4fc3dd33b0040513848574a744712abf9abd9736"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg06",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Violence Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc27.p1",
+          "size": 1048576,
+          "crc32": "a3764c51",
+          "sha1": "791e23b6953aba236fe18182efa7445291c991ba"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg07",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Enemy Speed Up Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc32.p1",
+          "size": 1048576,
+          "crc32": "a7edd6ea",
+          "sha1": "d0bca9bbcfd1458ed9777b319b92fd1ebf9e5a89"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg09",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Unity Time! Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc04.p1",
+          "size": 1048576,
+          "crc32": "36102d34",
+          "sha1": "b60d41e7cd3395910e7aa5cc0a843d68bfcc2ac6"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg10",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Survival Attack Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc33.p1",
+          "size": 1048576,
+          "crc32": "971f8454",
+          "sha1": "73033339931de870bb5a5a64f34ce51c63c4ed15"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg11",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Multi-Function Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc13.p1",
+          "size": 1048576,
+          "crc32": "f86ea146",
+          "sha1": "c30a69749da8b0bda5231ac4e121dd90a65d0a96"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmg11.p2",
+          "size": 4194304,
+          "crc32": "debe6726",
+          "sha1": "f7a6c1387952accfd86afcaa353d65ea33410cff"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg12",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset War Chariot Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc09.p1",
+          "size": 1048576,
+          "crc32": "c405753d",
+          "sha1": "bed7426145fd15e972334d7ef04759edcccd8864"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg13",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Hybrid Bullets Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc16.p1",
+          "size": 1048576,
+          "crc32": "e75a6d64",
+          "sha1": "529130f7ebb43231e6bf1b1703266b6c09356f9c"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmg14",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Enemy Soldiers Reset Change Weapon And Mummy Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc08.p1",
+          "size": 1048576,
+          "crc32": "c0911075",
+          "sha1": "2645c9d59915811addc2ab048afbfb9e605bca24"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Infinite Firepower Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc12.p1",
+          "size": 1048576,
+          "crc32": "a507546f",
+          "sha1": "ab6e9e969c2b3728cb0b13e0b1d62bda09037ac0"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh02",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Easy Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc31.p1",
+          "size": 1048576,
+          "crc32": "b606e809",
+          "sha1": "a477647cf470a115b9df1d37ab859188de49f9a9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh03",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Burst Enhanced Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc14.p1",
+          "size": 1048576,
+          "crc32": "a11473d5",
+          "sha1": "83f6665e88e8b9d33545e5c57ac8a5e923787bd2"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh04",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting 1v2 Mode Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc17.p1",
+          "size": 1048576,
+          "crc32": "0cf1f95b",
+          "sha1": "857af8721c5929ba7c60e16223cab4879ec382b9"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh05",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Flame Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc18.p1",
+          "size": 1048576,
+          "crc32": "6a116211",
+          "sha1": "92b1d87248e03d21eb87201cbadc5de0eaaf4b47"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh05.p2",
+          "size": 4194304,
+          "crc32": "dea061fd",
+          "sha1": "5acff7c0b734a80fc22434f4eba2a1490f164bcd"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh06",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Violence Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc27.p1",
+          "size": 1048576,
+          "crc32": "a3764c51",
+          "sha1": "791e23b6953aba236fe18182efa7445291c991ba"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh07",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Enemy Speed Up Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc32.p1",
+          "size": 1048576,
+          "crc32": "a7edd6ea",
+          "sha1": "d0bca9bbcfd1458ed9777b319b92fd1ebf9e5a89"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh09",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Unity Time! Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc04.p1",
+          "size": 1048576,
+          "crc32": "36102d34",
+          "sha1": "b60d41e7cd3395910e7aa5cc0a843d68bfcc2ac6"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh10",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Survival Attack Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc33.p1",
+          "size": 1048576,
+          "crc32": "971f8454",
+          "sha1": "73033339931de870bb5a5a64f34ce51c63c4ed15"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh11",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Multi-Function Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc13.p1",
+          "size": 1048576,
+          "crc32": "f86ea146",
+          "sha1": "c30a69749da8b0bda5231ac4e121dd90a65d0a96"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh11.p2",
+          "size": 4194304,
+          "crc32": "52ef6d68",
+          "sha1": "e7bb45f78565d95285972928cffb9c8ec007df78"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh12",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting War Chariot Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc09.p1",
+          "size": 1048576,
+          "crc32": "c405753d",
+          "sha1": "bed7426145fd15e972334d7ef04759edcccd8864"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh13",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Hybrid Bullets Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc16.p1",
+          "size": 1048576,
+          "crc32": "e75a6d64",
+          "sha1": "529130f7ebb43231e6bf1b1703266b6c09356f9c"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxctmh14",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PSMSlugForever",
+      "title": "Metal Slug X (Survival Enemies Resetting Change Weapon And Mummy Custom Version 2023-07-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc08.p1",
+          "size": 1048576,
+          "crc32": "c0911075",
+          "sha1": "2645c9d59915811addc2ab048afbfb9e605bca24"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_cmh01.p2",
+          "size": 4194304,
+          "crc32": "509261ef",
+          "sha1": "4c740c8cbf47d3fbd84f913944240a31c1add208"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2013,
+      "author": "GOTVG",
+      "title": "Metal Slug X (Level Reset Special Edition 2013-10-28)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc01.p1",
+          "size": 1048576,
+          "crc32": "944ac109",
+          "sha1": "4bba27627a565d60f807993e96efae2f256d1007"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc01.p2",
+          "size": 4194304,
+          "crc32": "5d1c52cd",
+          "sha1": "b2b131fa845b0098cbf0750fee20b402e276483b"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc03",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PlayerX China",
+      "title": "Metal Slug X (Enemy Soldiers Remake Version 3.1 2023-05-19)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc01.p1",
+          "size": 1048576,
+          "crc32": "944ac109",
+          "sha1": "4bba27627a565d60f807993e96efae2f256d1007"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc03.p2",
+          "size": 4194304,
+          "crc32": "dda3726f",
+          "sha1": "7bd181f10e0737e3284c787581cca5b8199485d4"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc04",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2021,
+      "author": "KofKill, Wang Hua, Czk",
+      "title": "Metal Slug X (Unity Time! 2021-01-23)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc04.p1",
+          "size": 1048576,
+          "crc32": "36102d34",
+          "sha1": "b60d41e7cd3395910e7aa5cc0a843d68bfcc2ac6"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc05",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2013,
+      "author": "GOTVG",
+      "title": "Metal Slug X (Green Edition 2013-02-27)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc05.p1",
+          "size": 1048576,
+          "crc32": "764d1bb1",
+          "sha1": "e46824646aa46121e8591865f609f457fbb6521e"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc05.p2",
+          "size": 4194304,
+          "crc32": "a51363d1",
+          "sha1": "7b6b3490a975ac1e549df60b9d70ccd6d2f2ba6e"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc07",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "PlayerX China",
+      "title": "Metal Slug X (Enemy Heavy Plate 2023-05-19)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc01.p1",
+          "size": 1048576,
+          "crc32": "944ac109",
+          "sha1": "4bba27627a565d60f807993e96efae2f256d1007"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc07.p2",
+          "size": 4194304,
+          "crc32": "a2a2a303",
+          "sha1": "0a85555253dbff4f0d2ae4edf92dd36f7c0114d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc08",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2018,
+      "author": "DDJ",
+      "title": "Metal Slug X (Change Weapon And Mummy 2018-09-26)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc08.p1",
+          "size": 1048576,
+          "crc32": "c0911075",
+          "sha1": "2645c9d59915811addc2ab048afbfb9e605bca24"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc09",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2016,
+      "author": "DDJ",
+      "title": "Metal Slug X (War Chariot 2016-03-13)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc09.p1",
+          "size": 1048576,
+          "crc32": "c405753d",
+          "sha1": "bed7426145fd15e972334d7ef04759edcccd8864"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc10",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2020,
+      "author": "GOTVG",
+      "title": "Metal Slug X (Infinite Firepower Edition 2021-03-20 )",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc12.p1",
+          "size": 1048576,
+          "crc32": "a507546f",
+          "sha1": "ab6e9e969c2b3728cb0b13e0b1d62bda09037ac0"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc10.p2",
+          "size": 4194304,
+          "crc32": "78a66189",
+          "sha1": "a0689ea58b12873c939ebe949b42145ef49aff3f"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc11",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2020,
+      "author": "GOTVG",
+      "title": "Metal Slug X (Unlimited Firepower 2020-10-18)(Earlier)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc11.p1",
+          "size": 1048576,
+          "crc32": "1ffd4613",
+          "sha1": "796c3f4af17692ef74cc9ddf771b1a23c53b914b"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc11.p2",
+          "size": 4194304,
+          "crc32": "8d595131",
+          "sha1": "523401915e5b751c9d67c169173de7e17fe7ff00"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc12",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2021,
+      "author": "GOTVG",
+      "title": "Metal Slug X (Unlimited Firepower 2021-03-20)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc12.p1",
+          "size": 1048576,
+          "crc32": "a507546f",
+          "sha1": "ab6e9e969c2b3728cb0b13e0b1d62bda09037ac0"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc12.p2",
+          "size": 4194304,
+          "crc32": "9cf91e0f",
+          "sha1": "ed094f66d5b3e231ceb709bd578b47ce436709fe"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc13",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2023,
+      "author": "GOTVG",
+      "title": "Metal Slug X (Multi-Function Version 2023-06-26)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc13.p1",
+          "size": 1048576,
+          "crc32": "f86ea146",
+          "sha1": "c30a69749da8b0bda5231ac4e121dd90a65d0a96"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc13.p2",
+          "size": 4194304,
+          "crc32": "ef0c263f",
+          "sha1": "5348c842970fe0226455a24ca52e1d7419e77420"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc14",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2022,
+      "author": "I love Nimes",
+      "title": "Metal Slug X (Burst Enhanced Edition 2022-11-03)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc14.p1",
+          "size": 1048576,
+          "crc32": "a11473d5",
+          "sha1": "83f6665e88e8b9d33545e5c57ac8a5e923787bd2"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc15",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2013,
+      "author": "GOTVG",
+      "title": "Metal Slug X (Multi Vehicle Version 2013-05-15)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc15.p1",
+          "size": 1048576,
+          "crc32": "e74f36c2",
+          "sha1": "b17d66f36e6ac31433179566ea07a0ed8790b161"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc15.p2",
+          "size": 4194304,
+          "crc32": "e954b8aa",
+          "sha1": "b339b1fd05d50ac3a9d3992bb0fc8e3fd1a95557"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc17",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2019,
+      "author": "GOTVG",
+      "title": "Metal Slug X (1v2 Mode 2019-05-11)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc17.p1",
+          "size": 1048576,
+          "crc32": "0cf1f95b",
+          "sha1": "857af8721c5929ba7c60e16223cab4879ec382b9"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc18",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2018,
+      "author": "FBN4DROID",
+      "title": "Metal Slug X (Big Heavy Machine Gun Flame Edition 2018-12-08)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc18.p1",
+          "size": 1048576,
+          "crc32": "6a116211",
+          "sha1": "92b1d87248e03d21eb87201cbadc5de0eaaf4b47"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc18.p2",
+          "size": 4194304,
+          "crc32": "91e82e00",
+          "sha1": "402790a5f99d4909d472b3ca45c8a27bf36c5de6"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc19",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2020,
+      "author": "GOTVG",
+      "title": "Metal Slug X (Enemy Soldiers Reset Version 2.7 2021-04-03)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc19.p1",
+          "size": 1048576,
+          "crc32": "bea1f7e5",
+          "sha1": "52148032328e4f2e4b6fe93f9df816891ebd50bb"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc19.p2",
+          "size": 4194304,
+          "crc32": "0efc5d67",
+          "sha1": "21a370ebc96e1b17ecfb12085732512dc51491d3"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc20",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2020,
+      "author": "GOTVG",
+      "title": "Metal Slug X (SV Generation 2021-04-03)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc20.p1",
+          "size": 1048576,
+          "crc32": "1b213460",
+          "sha1": "23f14b2e97582552e6db1e95f98b12f73140d9a5"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc20.p2",
+          "size": 4194304,
+          "crc32": "718d6d66",
+          "sha1": "d15f0394cab7c84f8434a3095b25014fd9bb3000"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc21",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2020,
+      "author": "GOTVG",
+      "title": "Metal Slug X (2R Version 2020-04-26)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc21.p1",
+          "size": 1048576,
+          "crc32": "721f11aa",
+          "sha1": "49c4c5f86f37d0e33a0ece707608de2ca1855be2"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc21.p2",
+          "size": 4194304,
+          "crc32": "4f875278",
+          "sha1": "ca6e474171e8bebc63033c883a8acfbfbce43f28"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc22",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2020,
+      "author": "GOTVG",
+      "title": "Metal Slug X (2R Blue Edition 2020-04-19)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc22.p1",
+          "size": 1048576,
+          "crc32": "dba3f1a1",
+          "sha1": "2d2a5b67bb1b23470d032dbcb6bd454a4ff86da7"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc22.p2",
+          "size": 4194304,
+          "crc32": "3866eb68",
+          "sha1": "38fb15f428388a17c70841fea9d1503dad710c90"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc23",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2020,
+      "author": "GOTVG",
+      "title": "Metal Slug X (2R 1V2 Mode 2020-05-19)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc23.p1",
+          "size": 1048576,
+          "crc32": "d13fd368",
+          "sha1": "ea2d8a78c23090ba0424ad41fcc9935bc1dcf277"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc23.p2",
+          "size": 4194304,
+          "crc32": "730e94a2",
+          "sha1": "590b5950bce33b24122dcad99c91d9bc436d16d7"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc26",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2015,
+      "author": "DDJ",
+      "title": "Metal Slug X (Jump In Mid Air 2015-08-24)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc26.p1",
+          "size": 1048576,
+          "crc32": "27d836c8",
+          "sha1": "4b110e1f1094cea607914156c69298017153a9d8"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc27",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2012,
+      "author": "lb70 (Eezezy)",
+      "title": "Metal Slug X (Violence Version 2012-01-08)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc27.p1",
+          "size": 1048576,
+          "crc32": "a3764c51",
+          "sha1": "791e23b6953aba236fe18182efa7445291c991ba"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc29",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2003,
+      "author": "Clomax & Ombra",
+      "title": "Metal Slug X (Translator to Italian 2005-01-22)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc29.p1",
+          "size": 1048576,
+          "crc32": "f3e154ea",
+          "sha1": "bb8260deefa7b048772625085e6f41cab717a147"
+        }
+      ]
+    },
+    {
+      "id": "mslugxhc30",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2021,
+      "author": "hack",
+      "title": "Metal Slug X (AzStar Soda Remix 2021-02-12)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_hc30.p1",
+          "size": 1048576,
+          "crc32": "aed327fe",
+          "sha1": "3a8888dd7752be94bce9f3f0df942d7feeff4bae"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_hc30.p2",
+          "size": 4194304,
+          "crc32": "4389f47d",
+          "sha1": "8774ed04cb5d66e6cdda2f27165e0dfcc230bd8a"
+        }
+      ]
+    },
+    {
+      "id": "mslugxtao01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2020,
+      "author": "Gaston90",
+      "title": "Metal Slug X (Allen O'Neil See You In Hell 1.0 2R Edition 2020-07-16)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_at01.p1",
+          "size": 1048576,
+          "crc32": "be79f97a",
+          "sha1": "970284113cd7683b511fa6fc562fdc17796e93cc"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_ao01.p2",
+          "size": 4194304,
+          "crc32": "ee8f9d31",
+          "sha1": "d99ca53fc94b869b4ddd2d4de633a0a78827d01e"
+        }
+      ]
+    },
+    {
+      "id": "mslugxtst01",
+      "profile": "mslugx-v1",
+      "parent": "mslugx",
+      "year": 2020,
+      "author": "Gaston90",
+      "title": "Metal Slug X (Testing My First Level 2020-04-07)",
+      "status": "untested",
+      "rom_overrides": [
+        {
+          "replaces": "250ce.p1",
+          "filename": "250_at01.p1",
+          "size": 1048576,
+          "crc32": "be79f97a",
+          "sha1": "970284113cd7683b511fa6fc562fdc17796e93cc"
+        },
+        {
+          "replaces": "250.p2",
+          "filename": "250_tst01.p2",
+          "size": 4194304,
+          "crc32": "9ddd0f21",
+          "sha1": "bbeea5ed3c4021bd14249b416e25ff88731b8a65"
+        }
+      ]
+    }
+  ]
+}
