@@ -208,7 +208,7 @@ void m68000_device::state_bus_error_if()
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -231,7 +231,7 @@ void m68000_device::state_bus_error_if()
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -253,7 +253,7 @@ void m68000_device::state_bus_error_if()
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -279,7 +279,7 @@ void m68000_device::state_bus_error_if()
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -301,7 +301,7 @@ void m68000_device::state_bus_error_if()
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -326,7 +326,7 @@ void m68000_device::state_bus_error_if()
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -349,7 +349,7 @@ void m68000_device::state_bus_error_if()
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -369,7 +369,7 @@ void m68000_device::state_bus_error_if()
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -390,7 +390,7 @@ void m68000_device::state_bus_error_if()
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -487,7 +487,7 @@ void m68000_device::state_address_error_if()
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -510,7 +510,7 @@ void m68000_device::state_address_error_if()
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -532,7 +532,7 @@ void m68000_device::state_address_error_if()
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -558,7 +558,7 @@ void m68000_device::state_address_error_if()
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -580,7 +580,7 @@ void m68000_device::state_address_error_if()
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -605,7 +605,7 @@ void m68000_device::state_address_error_if()
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -628,7 +628,7 @@ void m68000_device::state_address_error_if()
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -648,7 +648,7 @@ void m68000_device::state_address_error_if()
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -669,7 +669,7 @@ void m68000_device::state_address_error_if()
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -775,7 +775,7 @@ void m68000_device::state_interrupt_if()
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -831,7 +831,7 @@ void m68000_device::state_interrupt_if()
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -854,7 +854,7 @@ void m68000_device::state_interrupt_if()
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -874,7 +874,7 @@ void m68000_device::state_interrupt_if()
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -895,7 +895,7 @@ void m68000_device::state_interrupt_if()
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -990,7 +990,7 @@ void m68000_device::state_trace_if()
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1015,7 +1015,7 @@ void m68000_device::state_trace_if()
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1038,7 +1038,7 @@ void m68000_device::state_trace_if()
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1058,7 +1058,7 @@ void m68000_device::state_trace_if()
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1079,7 +1079,7 @@ void m68000_device::state_trace_if()
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1174,7 +1174,7 @@ void m68000_device::state_illegal_if()
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1199,7 +1199,7 @@ void m68000_device::state_illegal_if()
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1222,7 +1222,7 @@ void m68000_device::state_illegal_if()
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1242,7 +1242,7 @@ void m68000_device::state_illegal_if()
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1263,7 +1263,7 @@ void m68000_device::state_illegal_if()
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1358,7 +1358,7 @@ void m68000_device::state_priviledge_if()
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1383,7 +1383,7 @@ void m68000_device::state_priviledge_if()
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1406,7 +1406,7 @@ void m68000_device::state_priviledge_if()
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1426,7 +1426,7 @@ void m68000_device::state_priviledge_if()
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1447,7 +1447,7 @@ void m68000_device::state_priviledge_if()
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1542,7 +1542,7 @@ void m68000_device::state_linea_if()
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1567,7 +1567,7 @@ void m68000_device::state_linea_if()
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1590,7 +1590,7 @@ void m68000_device::state_linea_if()
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1610,7 +1610,7 @@ void m68000_device::state_linea_if()
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1631,7 +1631,7 @@ void m68000_device::state_linea_if()
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1726,7 +1726,7 @@ void m68000_device::state_linef_if()
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1751,7 +1751,7 @@ void m68000_device::state_linef_if()
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1774,7 +1774,7 @@ void m68000_device::state_linef_if()
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1794,7 +1794,7 @@ void m68000_device::state_linef_if()
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -1815,7 +1815,7 @@ void m68000_device::state_linef_if()
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3021,7 +3021,7 @@ void m68000_device::ori_w_imm16_ais_if() // 0050 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3071,7 +3071,7 @@ void m68000_device::ori_w_imm16_ais_if() // 0050 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3134,7 +3134,7 @@ void m68000_device::ori_w_imm16_aips_if() // 0058 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3184,7 +3184,7 @@ void m68000_device::ori_w_imm16_aips_if() // 0058 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3249,7 +3249,7 @@ void m68000_device::ori_w_imm16_pais_if() // 0060 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3299,7 +3299,7 @@ void m68000_device::ori_w_imm16_pais_if() // 0060 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3380,7 +3380,7 @@ void m68000_device::ori_w_imm16_das_if() // 0068 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3430,7 +3430,7 @@ void m68000_device::ori_w_imm16_das_if() // 0068 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3551,7 +3551,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3601,7 +3601,7 @@ adsw2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3681,7 +3681,7 @@ void m68000_device::ori_w_imm16_adr16_if() // 0078 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3731,7 +3731,7 @@ void m68000_device::ori_w_imm16_adr16_if() // 0078 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3833,7 +3833,7 @@ void m68000_device::ori_w_imm16_adr32_if() // 0079 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -3883,7 +3883,7 @@ void m68000_device::ori_w_imm16_adr32_if() // 0079 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4167,7 +4167,7 @@ void m68000_device::ori_l_imm32_ais_if() // 0090 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4191,7 +4191,7 @@ void m68000_device::ori_l_imm32_ais_if() // 0090 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4241,7 +4241,7 @@ void m68000_device::ori_l_imm32_ais_if() // 0090 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4264,7 +4264,7 @@ void m68000_device::ori_l_imm32_ais_if() // 0090 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4341,7 +4341,7 @@ void m68000_device::ori_l_imm32_aips_if() // 0098 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4369,7 +4369,7 @@ void m68000_device::ori_l_imm32_aips_if() // 0098 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4419,7 +4419,7 @@ void m68000_device::ori_l_imm32_aips_if() // 0098 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4442,7 +4442,7 @@ void m68000_device::ori_l_imm32_aips_if() // 0098 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4524,7 +4524,7 @@ void m68000_device::ori_l_imm32_pais_if() // 00a0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4548,7 +4548,7 @@ void m68000_device::ori_l_imm32_pais_if() // 00a0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4598,7 +4598,7 @@ void m68000_device::ori_l_imm32_pais_if() // 00a0 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4621,7 +4621,7 @@ void m68000_device::ori_l_imm32_pais_if() // 00a0 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4720,7 +4720,7 @@ void m68000_device::ori_l_imm32_das_if() // 00a8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4744,7 +4744,7 @@ void m68000_device::ori_l_imm32_das_if() // 00a8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4794,7 +4794,7 @@ void m68000_device::ori_l_imm32_das_if() // 00a8 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4817,7 +4817,7 @@ void m68000_device::ori_l_imm32_das_if() // 00a8 fff8
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4956,7 +4956,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -4980,7 +4980,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5030,7 +5030,7 @@ adsl2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5053,7 +5053,7 @@ adsl2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5155,7 +5155,7 @@ void m68000_device::ori_l_imm32_adr16_if() // 00b8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5179,7 +5179,7 @@ void m68000_device::ori_l_imm32_adr16_if() // 00b8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5229,7 +5229,7 @@ void m68000_device::ori_l_imm32_adr16_if() // 00b8 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5252,7 +5252,7 @@ void m68000_device::ori_l_imm32_adr16_if() // 00b8 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5376,7 +5376,7 @@ void m68000_device::ori_l_imm32_adr32_if() // 00b9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5400,7 +5400,7 @@ void m68000_device::ori_l_imm32_adr32_if() // 00b9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5450,7 +5450,7 @@ void m68000_device::ori_l_imm32_adr32_if() // 00b9 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -5473,7 +5473,7 @@ void m68000_device::ori_l_imm32_adr32_if() // 00b9 ffff
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -10450,7 +10450,7 @@ void m68000_device::andi_w_imm16_ais_if() // 0250 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -10500,7 +10500,7 @@ void m68000_device::andi_w_imm16_ais_if() // 0250 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -10563,7 +10563,7 @@ void m68000_device::andi_w_imm16_aips_if() // 0258 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -10613,7 +10613,7 @@ void m68000_device::andi_w_imm16_aips_if() // 0258 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -10678,7 +10678,7 @@ void m68000_device::andi_w_imm16_pais_if() // 0260 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -10728,7 +10728,7 @@ void m68000_device::andi_w_imm16_pais_if() // 0260 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -10809,7 +10809,7 @@ void m68000_device::andi_w_imm16_das_if() // 0268 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -10859,7 +10859,7 @@ void m68000_device::andi_w_imm16_das_if() // 0268 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -10980,7 +10980,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11030,7 +11030,7 @@ adsw2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11110,7 +11110,7 @@ void m68000_device::andi_w_imm16_adr16_if() // 0278 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11160,7 +11160,7 @@ void m68000_device::andi_w_imm16_adr16_if() // 0278 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11262,7 +11262,7 @@ void m68000_device::andi_w_imm16_adr32_if() // 0279 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11312,7 +11312,7 @@ void m68000_device::andi_w_imm16_adr32_if() // 0279 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11596,7 +11596,7 @@ void m68000_device::andi_l_imm32_ais_if() // 0290 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11620,7 +11620,7 @@ void m68000_device::andi_l_imm32_ais_if() // 0290 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11670,7 +11670,7 @@ void m68000_device::andi_l_imm32_ais_if() // 0290 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11693,7 +11693,7 @@ void m68000_device::andi_l_imm32_ais_if() // 0290 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11770,7 +11770,7 @@ void m68000_device::andi_l_imm32_aips_if() // 0298 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11798,7 +11798,7 @@ void m68000_device::andi_l_imm32_aips_if() // 0298 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11848,7 +11848,7 @@ void m68000_device::andi_l_imm32_aips_if() // 0298 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11871,7 +11871,7 @@ void m68000_device::andi_l_imm32_aips_if() // 0298 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11953,7 +11953,7 @@ void m68000_device::andi_l_imm32_pais_if() // 02a0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -11977,7 +11977,7 @@ void m68000_device::andi_l_imm32_pais_if() // 02a0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12027,7 +12027,7 @@ void m68000_device::andi_l_imm32_pais_if() // 02a0 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12050,7 +12050,7 @@ void m68000_device::andi_l_imm32_pais_if() // 02a0 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12149,7 +12149,7 @@ void m68000_device::andi_l_imm32_das_if() // 02a8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12173,7 +12173,7 @@ void m68000_device::andi_l_imm32_das_if() // 02a8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12223,7 +12223,7 @@ void m68000_device::andi_l_imm32_das_if() // 02a8 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12246,7 +12246,7 @@ void m68000_device::andi_l_imm32_das_if() // 02a8 fff8
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12385,7 +12385,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12409,7 +12409,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12459,7 +12459,7 @@ adsl2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12482,7 +12482,7 @@ adsl2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12584,7 +12584,7 @@ void m68000_device::andi_l_imm32_adr16_if() // 02b8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12608,7 +12608,7 @@ void m68000_device::andi_l_imm32_adr16_if() // 02b8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12658,7 +12658,7 @@ void m68000_device::andi_l_imm32_adr16_if() // 02b8 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12681,7 +12681,7 @@ void m68000_device::andi_l_imm32_adr16_if() // 02b8 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12805,7 +12805,7 @@ void m68000_device::andi_l_imm32_adr32_if() // 02b9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12829,7 +12829,7 @@ void m68000_device::andi_l_imm32_adr32_if() // 02b9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12879,7 +12879,7 @@ void m68000_device::andi_l_imm32_adr32_if() // 02b9 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -12902,7 +12902,7 @@ void m68000_device::andi_l_imm32_adr32_if() // 02b9 ffff
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -13918,7 +13918,7 @@ void m68000_device::subi_w_imm16_ais_if() // 0450 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -13967,7 +13967,7 @@ void m68000_device::subi_w_imm16_ais_if() // 0450 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14027,7 +14027,7 @@ void m68000_device::subi_w_imm16_aips_if() // 0458 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14076,7 +14076,7 @@ void m68000_device::subi_w_imm16_aips_if() // 0458 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14138,7 +14138,7 @@ void m68000_device::subi_w_imm16_pais_if() // 0460 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14187,7 +14187,7 @@ void m68000_device::subi_w_imm16_pais_if() // 0460 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14265,7 +14265,7 @@ void m68000_device::subi_w_imm16_das_if() // 0468 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14314,7 +14314,7 @@ void m68000_device::subi_w_imm16_das_if() // 0468 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14430,7 +14430,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14479,7 +14479,7 @@ adsw2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14556,7 +14556,7 @@ void m68000_device::subi_w_imm16_adr16_if() // 0478 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14605,7 +14605,7 @@ void m68000_device::subi_w_imm16_adr16_if() // 0478 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14703,7 +14703,7 @@ void m68000_device::subi_w_imm16_adr32_if() // 0479 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14752,7 +14752,7 @@ void m68000_device::subi_w_imm16_adr32_if() // 0479 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14919,7 +14919,7 @@ void m68000_device::subi_l_imm32_ais_if() // 0490 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14942,7 +14942,7 @@ void m68000_device::subi_l_imm32_ais_if() // 0490 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -14992,7 +14992,7 @@ void m68000_device::subi_l_imm32_ais_if() // 0490 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15014,7 +15014,7 @@ void m68000_device::subi_l_imm32_ais_if() // 0490 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15089,7 +15089,7 @@ void m68000_device::subi_l_imm32_aips_if() // 0498 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15115,7 +15115,7 @@ void m68000_device::subi_l_imm32_aips_if() // 0498 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15165,7 +15165,7 @@ void m68000_device::subi_l_imm32_aips_if() // 0498 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15187,7 +15187,7 @@ void m68000_device::subi_l_imm32_aips_if() // 0498 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15266,7 +15266,7 @@ void m68000_device::subi_l_imm32_pais_if() // 04a0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15289,7 +15289,7 @@ void m68000_device::subi_l_imm32_pais_if() // 04a0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15339,7 +15339,7 @@ void m68000_device::subi_l_imm32_pais_if() // 04a0 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15361,7 +15361,7 @@ void m68000_device::subi_l_imm32_pais_if() // 04a0 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15457,7 +15457,7 @@ void m68000_device::subi_l_imm32_das_if() // 04a8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15480,7 +15480,7 @@ void m68000_device::subi_l_imm32_das_if() // 04a8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15530,7 +15530,7 @@ void m68000_device::subi_l_imm32_das_if() // 04a8 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15552,7 +15552,7 @@ void m68000_device::subi_l_imm32_das_if() // 04a8 fff8
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15686,7 +15686,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15709,7 +15709,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15759,7 +15759,7 @@ adsl2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15781,7 +15781,7 @@ adsl2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15879,7 +15879,7 @@ void m68000_device::subi_l_imm32_adr16_if() // 04b8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15902,7 +15902,7 @@ void m68000_device::subi_l_imm32_adr16_if() // 04b8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15952,7 +15952,7 @@ void m68000_device::subi_l_imm32_adr16_if() // 04b8 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -15974,7 +15974,7 @@ void m68000_device::subi_l_imm32_adr16_if() // 04b8 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -16093,7 +16093,7 @@ void m68000_device::subi_l_imm32_adr32_if() // 04b9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -16116,7 +16116,7 @@ void m68000_device::subi_l_imm32_adr32_if() // 04b9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -16166,7 +16166,7 @@ void m68000_device::subi_l_imm32_adr32_if() // 04b9 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -16188,7 +16188,7 @@ void m68000_device::subi_l_imm32_adr32_if() // 04b9 ffff
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17204,7 +17204,7 @@ void m68000_device::addi_w_imm16_ais_if() // 0650 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17253,7 +17253,7 @@ void m68000_device::addi_w_imm16_ais_if() // 0650 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17313,7 +17313,7 @@ void m68000_device::addi_w_imm16_aips_if() // 0658 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17362,7 +17362,7 @@ void m68000_device::addi_w_imm16_aips_if() // 0658 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17424,7 +17424,7 @@ void m68000_device::addi_w_imm16_pais_if() // 0660 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17473,7 +17473,7 @@ void m68000_device::addi_w_imm16_pais_if() // 0660 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17551,7 +17551,7 @@ void m68000_device::addi_w_imm16_das_if() // 0668 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17600,7 +17600,7 @@ void m68000_device::addi_w_imm16_das_if() // 0668 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17716,7 +17716,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17765,7 +17765,7 @@ adsw2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17842,7 +17842,7 @@ void m68000_device::addi_w_imm16_adr16_if() // 0678 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17891,7 +17891,7 @@ void m68000_device::addi_w_imm16_adr16_if() // 0678 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -17989,7 +17989,7 @@ void m68000_device::addi_w_imm16_adr32_if() // 0679 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18038,7 +18038,7 @@ void m68000_device::addi_w_imm16_adr32_if() // 0679 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18205,7 +18205,7 @@ void m68000_device::addi_l_imm32_ais_if() // 0690 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18228,7 +18228,7 @@ void m68000_device::addi_l_imm32_ais_if() // 0690 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18278,7 +18278,7 @@ void m68000_device::addi_l_imm32_ais_if() // 0690 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18300,7 +18300,7 @@ void m68000_device::addi_l_imm32_ais_if() // 0690 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18375,7 +18375,7 @@ void m68000_device::addi_l_imm32_aips_if() // 0698 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18401,7 +18401,7 @@ void m68000_device::addi_l_imm32_aips_if() // 0698 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18451,7 +18451,7 @@ void m68000_device::addi_l_imm32_aips_if() // 0698 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18473,7 +18473,7 @@ void m68000_device::addi_l_imm32_aips_if() // 0698 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18552,7 +18552,7 @@ void m68000_device::addi_l_imm32_pais_if() // 06a0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18575,7 +18575,7 @@ void m68000_device::addi_l_imm32_pais_if() // 06a0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18625,7 +18625,7 @@ void m68000_device::addi_l_imm32_pais_if() // 06a0 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18647,7 +18647,7 @@ void m68000_device::addi_l_imm32_pais_if() // 06a0 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18743,7 +18743,7 @@ void m68000_device::addi_l_imm32_das_if() // 06a8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18766,7 +18766,7 @@ void m68000_device::addi_l_imm32_das_if() // 06a8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18816,7 +18816,7 @@ void m68000_device::addi_l_imm32_das_if() // 06a8 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18838,7 +18838,7 @@ void m68000_device::addi_l_imm32_das_if() // 06a8 fff8
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18972,7 +18972,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -18995,7 +18995,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19045,7 +19045,7 @@ adsl2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19067,7 +19067,7 @@ adsl2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19165,7 +19165,7 @@ void m68000_device::addi_l_imm32_adr16_if() // 06b8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19188,7 +19188,7 @@ void m68000_device::addi_l_imm32_adr16_if() // 06b8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19238,7 +19238,7 @@ void m68000_device::addi_l_imm32_adr16_if() // 06b8 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19260,7 +19260,7 @@ void m68000_device::addi_l_imm32_adr16_if() // 06b8 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19379,7 +19379,7 @@ void m68000_device::addi_l_imm32_adr32_if() // 06b9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19402,7 +19402,7 @@ void m68000_device::addi_l_imm32_adr32_if() // 06b9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19452,7 +19452,7 @@ void m68000_device::addi_l_imm32_adr32_if() // 06b9 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -19474,7 +19474,7 @@ void m68000_device::addi_l_imm32_adr32_if() // 06b9 ffff
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -24692,7 +24692,7 @@ void m68000_device::eori_w_imm16_ais_if() // 0a50 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -24742,7 +24742,7 @@ void m68000_device::eori_w_imm16_ais_if() // 0a50 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -24805,7 +24805,7 @@ void m68000_device::eori_w_imm16_aips_if() // 0a58 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -24855,7 +24855,7 @@ void m68000_device::eori_w_imm16_aips_if() // 0a58 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -24920,7 +24920,7 @@ void m68000_device::eori_w_imm16_pais_if() // 0a60 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -24970,7 +24970,7 @@ void m68000_device::eori_w_imm16_pais_if() // 0a60 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25051,7 +25051,7 @@ void m68000_device::eori_w_imm16_das_if() // 0a68 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25101,7 +25101,7 @@ void m68000_device::eori_w_imm16_das_if() // 0a68 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25222,7 +25222,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25272,7 +25272,7 @@ adsw2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25352,7 +25352,7 @@ void m68000_device::eori_w_imm16_adr16_if() // 0a78 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25402,7 +25402,7 @@ void m68000_device::eori_w_imm16_adr16_if() // 0a78 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25504,7 +25504,7 @@ void m68000_device::eori_w_imm16_adr32_if() // 0a79 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25554,7 +25554,7 @@ void m68000_device::eori_w_imm16_adr32_if() // 0a79 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25838,7 +25838,7 @@ void m68000_device::eori_l_imm32_ais_if() // 0a90 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25862,7 +25862,7 @@ void m68000_device::eori_l_imm32_ais_if() // 0a90 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25912,7 +25912,7 @@ void m68000_device::eori_l_imm32_ais_if() // 0a90 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -25935,7 +25935,7 @@ void m68000_device::eori_l_imm32_ais_if() // 0a90 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26012,7 +26012,7 @@ void m68000_device::eori_l_imm32_aips_if() // 0a98 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26040,7 +26040,7 @@ void m68000_device::eori_l_imm32_aips_if() // 0a98 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26090,7 +26090,7 @@ void m68000_device::eori_l_imm32_aips_if() // 0a98 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26113,7 +26113,7 @@ void m68000_device::eori_l_imm32_aips_if() // 0a98 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26195,7 +26195,7 @@ void m68000_device::eori_l_imm32_pais_if() // 0aa0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26219,7 +26219,7 @@ void m68000_device::eori_l_imm32_pais_if() // 0aa0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26269,7 +26269,7 @@ void m68000_device::eori_l_imm32_pais_if() // 0aa0 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26292,7 +26292,7 @@ void m68000_device::eori_l_imm32_pais_if() // 0aa0 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26391,7 +26391,7 @@ void m68000_device::eori_l_imm32_das_if() // 0aa8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26415,7 +26415,7 @@ void m68000_device::eori_l_imm32_das_if() // 0aa8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26465,7 +26465,7 @@ void m68000_device::eori_l_imm32_das_if() // 0aa8 fff8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26488,7 +26488,7 @@ void m68000_device::eori_l_imm32_das_if() // 0aa8 fff8
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26627,7 +26627,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26651,7 +26651,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26701,7 +26701,7 @@ adsl2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26724,7 +26724,7 @@ adsl2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26826,7 +26826,7 @@ void m68000_device::eori_l_imm32_adr16_if() // 0ab8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26850,7 +26850,7 @@ void m68000_device::eori_l_imm32_adr16_if() // 0ab8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26900,7 +26900,7 @@ void m68000_device::eori_l_imm32_adr16_if() // 0ab8 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -26923,7 +26923,7 @@ void m68000_device::eori_l_imm32_adr16_if() // 0ab8 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -27047,7 +27047,7 @@ void m68000_device::eori_l_imm32_adr32_if() // 0ab9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -27071,7 +27071,7 @@ void m68000_device::eori_l_imm32_adr32_if() // 0ab9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -27121,7 +27121,7 @@ void m68000_device::eori_l_imm32_adr32_if() // 0ab9 ffff
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -27144,7 +27144,7 @@ void m68000_device::eori_l_imm32_adr32_if() // 0ab9 ffff
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -28060,7 +28060,7 @@ void m68000_device::cmpi_w_imm16_ais_if() // 0c50 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -28150,7 +28150,7 @@ void m68000_device::cmpi_w_imm16_aips_if() // 0c58 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -28242,7 +28242,7 @@ void m68000_device::cmpi_w_imm16_pais_if() // 0c60 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -28350,7 +28350,7 @@ void m68000_device::cmpi_w_imm16_das_if() // 0c68 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -28496,7 +28496,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -28603,7 +28603,7 @@ void m68000_device::cmpi_w_imm16_adr16_if() // 0c78 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -28731,7 +28731,7 @@ void m68000_device::cmpi_w_imm16_adr32_if() // 0c79 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -28925,7 +28925,7 @@ void m68000_device::cmpi_l_imm32_ais_if() // 0c90 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -28948,7 +28948,7 @@ void m68000_device::cmpi_l_imm32_ais_if() // 0c90 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29056,7 +29056,7 @@ void m68000_device::cmpi_l_imm32_aips_if() // 0c98 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29082,7 +29082,7 @@ void m68000_device::cmpi_l_imm32_aips_if() // 0c98 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29194,7 +29194,7 @@ void m68000_device::cmpi_l_imm32_pais_if() // 0ca0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29217,7 +29217,7 @@ void m68000_device::cmpi_l_imm32_pais_if() // 0ca0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29346,7 +29346,7 @@ void m68000_device::cmpi_l_imm32_das_if() // 0ca8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29369,7 +29369,7 @@ void m68000_device::cmpi_l_imm32_das_if() // 0ca8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29536,7 +29536,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29559,7 +29559,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29690,7 +29690,7 @@ void m68000_device::cmpi_l_imm32_adr16_if() // 0cb8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29713,7 +29713,7 @@ void m68000_device::cmpi_l_imm32_adr16_if() // 0cb8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29865,7 +29865,7 @@ void m68000_device::cmpi_l_imm32_adr32_if() // 0cb9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -29888,7 +29888,7 @@ void m68000_device::cmpi_l_imm32_adr32_if() // 0cb9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40063,7 +40063,7 @@ void m68000_device::move_l_ais_dd_if() // 2010 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40086,7 +40086,7 @@ void m68000_device::move_l_ais_dd_if() // 2010 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40153,7 +40153,7 @@ void m68000_device::move_l_aips_dd_if() // 2018 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40179,7 +40179,7 @@ void m68000_device::move_l_aips_dd_if() // 2018 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40250,7 +40250,7 @@ void m68000_device::move_l_pais_dd_if() // 2020 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40273,7 +40273,7 @@ void m68000_device::move_l_pais_dd_if() // 2020 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40361,7 +40361,7 @@ void m68000_device::move_l_das_dd_if() // 2028 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40384,7 +40384,7 @@ void m68000_device::move_l_das_dd_if() // 2028 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40510,7 +40510,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40533,7 +40533,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40623,7 +40623,7 @@ void m68000_device::move_l_adr16_dd_if() // 2038 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40646,7 +40646,7 @@ void m68000_device::move_l_adr16_dd_if() // 2038 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40757,7 +40757,7 @@ void m68000_device::move_l_adr32_dd_if() // 2039 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -40780,7 +40780,7 @@ void m68000_device::move_l_adr32_dd_if() // 2039 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41280,7 +41280,7 @@ void m68000_device::movea_l_ais_ad_if() // 2050 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41303,7 +41303,7 @@ void m68000_device::movea_l_ais_ad_if() // 2050 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41368,7 +41368,7 @@ void m68000_device::movea_l_aips_ad_if() // 2058 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41394,7 +41394,7 @@ void m68000_device::movea_l_aips_ad_if() // 2058 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41463,7 +41463,7 @@ void m68000_device::movea_l_pais_ad_if() // 2060 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41486,7 +41486,7 @@ void m68000_device::movea_l_pais_ad_if() // 2060 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41572,7 +41572,7 @@ void m68000_device::movea_l_das_ad_if() // 2068 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41595,7 +41595,7 @@ void m68000_device::movea_l_das_ad_if() // 2068 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41719,7 +41719,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41742,7 +41742,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41830,7 +41830,7 @@ void m68000_device::movea_l_adr16_ad_if() // 2078 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41853,7 +41853,7 @@ void m68000_device::movea_l_adr16_ad_if() // 2078 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41962,7 +41962,7 @@ void m68000_device::movea_l_adr32_ad_if() // 2079 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -41985,7 +41985,7 @@ void m68000_device::movea_l_adr32_ad_if() // 2079 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42392,7 +42392,7 @@ void m68000_device::move_l_ds_aid_if() // 2080 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42416,7 +42416,7 @@ void m68000_device::move_l_ds_aid_if() // 2080 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42476,7 +42476,7 @@ void m68000_device::move_l_as_aid_if() // 2088 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42500,7 +42500,7 @@ void m68000_device::move_l_as_aid_if() // 2088 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42559,7 +42559,7 @@ void m68000_device::move_l_ais_aid_if() // 2090 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42582,7 +42582,7 @@ void m68000_device::move_l_ais_aid_if() // 2090 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42607,7 +42607,7 @@ void m68000_device::move_l_ais_aid_if() // 2090 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42631,7 +42631,7 @@ void m68000_device::move_l_ais_aid_if() // 2090 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42688,7 +42688,7 @@ void m68000_device::move_l_aips_aid_if() // 2098 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42714,7 +42714,7 @@ void m68000_device::move_l_aips_aid_if() // 2098 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42739,7 +42739,7 @@ void m68000_device::move_l_aips_aid_if() // 2098 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42763,7 +42763,7 @@ void m68000_device::move_l_aips_aid_if() // 2098 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42824,7 +42824,7 @@ void m68000_device::move_l_pais_aid_if() // 20a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42847,7 +42847,7 @@ void m68000_device::move_l_pais_aid_if() // 20a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42872,7 +42872,7 @@ void m68000_device::move_l_pais_aid_if() // 20a0 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42896,7 +42896,7 @@ void m68000_device::move_l_pais_aid_if() // 20a0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42974,7 +42974,7 @@ void m68000_device::move_l_das_aid_if() // 20a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -42997,7 +42997,7 @@ void m68000_device::move_l_das_aid_if() // 20a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43022,7 +43022,7 @@ void m68000_device::move_l_das_aid_if() // 20a8 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43046,7 +43046,7 @@ void m68000_device::move_l_das_aid_if() // 20a8 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43162,7 +43162,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43185,7 +43185,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43210,7 +43210,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43234,7 +43234,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43314,7 +43314,7 @@ void m68000_device::move_l_adr16_aid_if() // 20b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43337,7 +43337,7 @@ void m68000_device::move_l_adr16_aid_if() // 20b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43362,7 +43362,7 @@ void m68000_device::move_l_adr16_aid_if() // 20b8 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43386,7 +43386,7 @@ void m68000_device::move_l_adr16_aid_if() // 20b8 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43487,7 +43487,7 @@ void m68000_device::move_l_adr32_aid_if() // 20b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43510,7 +43510,7 @@ void m68000_device::move_l_adr32_aid_if() // 20b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43535,7 +43535,7 @@ void m68000_device::move_l_adr32_aid_if() // 20b9 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43559,7 +43559,7 @@ void m68000_device::move_l_adr32_aid_if() // 20b9 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43684,7 +43684,7 @@ void m68000_device::move_l_dpc_aid_if() // 20ba f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43708,7 +43708,7 @@ void m68000_device::move_l_dpc_aid_if() // 20ba f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43871,7 +43871,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43895,7 +43895,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -43997,7 +43997,7 @@ void m68000_device::move_l_imm32_aid_if() // 20bc f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44021,7 +44021,7 @@ void m68000_device::move_l_imm32_aid_if() // 20bc f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44081,7 +44081,7 @@ void m68000_device::move_l_ds_aipd_if() // 20c0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44105,7 +44105,7 @@ void m68000_device::move_l_ds_aipd_if() // 20c0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44165,7 +44165,7 @@ void m68000_device::move_l_as_aipd_if() // 20c8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44189,7 +44189,7 @@ void m68000_device::move_l_as_aipd_if() // 20c8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44248,7 +44248,7 @@ void m68000_device::move_l_ais_aipd_if() // 20d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44271,7 +44271,7 @@ void m68000_device::move_l_ais_aipd_if() // 20d0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44296,7 +44296,7 @@ void m68000_device::move_l_ais_aipd_if() // 20d0 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44320,7 +44320,7 @@ void m68000_device::move_l_ais_aipd_if() // 20d0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44376,7 +44376,7 @@ void m68000_device::move_l_aips_aipd_if() // 20d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44402,7 +44402,7 @@ void m68000_device::move_l_aips_aipd_if() // 20d8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44427,7 +44427,7 @@ void m68000_device::move_l_aips_aipd_if() // 20d8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44451,7 +44451,7 @@ void m68000_device::move_l_aips_aipd_if() // 20d8 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44511,7 +44511,7 @@ void m68000_device::move_l_pais_aipd_if() // 20e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44534,7 +44534,7 @@ void m68000_device::move_l_pais_aipd_if() // 20e0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44559,7 +44559,7 @@ void m68000_device::move_l_pais_aipd_if() // 20e0 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44583,7 +44583,7 @@ void m68000_device::move_l_pais_aipd_if() // 20e0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44660,7 +44660,7 @@ void m68000_device::move_l_das_aipd_if() // 20e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44683,7 +44683,7 @@ void m68000_device::move_l_das_aipd_if() // 20e8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44708,7 +44708,7 @@ void m68000_device::move_l_das_aipd_if() // 20e8 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44732,7 +44732,7 @@ void m68000_device::move_l_das_aipd_if() // 20e8 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44847,7 +44847,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44870,7 +44870,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44895,7 +44895,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44919,7 +44919,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -44998,7 +44998,7 @@ void m68000_device::move_l_adr16_aipd_if() // 20f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45021,7 +45021,7 @@ void m68000_device::move_l_adr16_aipd_if() // 20f8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45046,7 +45046,7 @@ void m68000_device::move_l_adr16_aipd_if() // 20f8 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45070,7 +45070,7 @@ void m68000_device::move_l_adr16_aipd_if() // 20f8 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45170,7 +45170,7 @@ void m68000_device::move_l_adr32_aipd_if() // 20f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45193,7 +45193,7 @@ void m68000_device::move_l_adr32_aipd_if() // 20f9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45218,7 +45218,7 @@ void m68000_device::move_l_adr32_aipd_if() // 20f9 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45242,7 +45242,7 @@ void m68000_device::move_l_adr32_aipd_if() // 20f9 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45366,7 +45366,7 @@ void m68000_device::move_l_dpc_aipd_if() // 20fa f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45390,7 +45390,7 @@ void m68000_device::move_l_dpc_aipd_if() // 20fa f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45552,7 +45552,7 @@ adsl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45576,7 +45576,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45677,7 +45677,7 @@ void m68000_device::move_l_imm32_aipd_if() // 20fc f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45701,7 +45701,7 @@ void m68000_device::move_l_imm32_aipd_if() // 20fc f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45788,7 +45788,7 @@ void m68000_device::move_l_ds_paid_if() // 2100 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45811,7 +45811,7 @@ void m68000_device::move_l_ds_paid_if() // 2100 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45871,7 +45871,7 @@ void m68000_device::move_l_as_paid_if() // 2108 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45894,7 +45894,7 @@ void m68000_device::move_l_as_paid_if() // 2108 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45926,7 +45926,7 @@ void m68000_device::move_l_ais_paid_if() // 2110 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45949,7 +45949,7 @@ void m68000_device::move_l_ais_paid_if() // 2110 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -45999,7 +45999,7 @@ void m68000_device::move_l_ais_paid_if() // 2110 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46022,7 +46022,7 @@ void m68000_device::move_l_ais_paid_if() // 2110 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46054,7 +46054,7 @@ void m68000_device::move_l_aips_paid_if() // 2118 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46080,7 +46080,7 @@ void m68000_device::move_l_aips_paid_if() // 2118 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46130,7 +46130,7 @@ void m68000_device::move_l_aips_paid_if() // 2118 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46153,7 +46153,7 @@ void m68000_device::move_l_aips_paid_if() // 2118 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46189,7 +46189,7 @@ void m68000_device::move_l_pais_paid_if() // 2120 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46212,7 +46212,7 @@ void m68000_device::move_l_pais_paid_if() // 2120 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46262,7 +46262,7 @@ void m68000_device::move_l_pais_paid_if() // 2120 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46285,7 +46285,7 @@ void m68000_device::move_l_pais_paid_if() // 2120 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46338,7 +46338,7 @@ void m68000_device::move_l_das_paid_if() // 2128 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46361,7 +46361,7 @@ void m68000_device::move_l_das_paid_if() // 2128 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46411,7 +46411,7 @@ void m68000_device::move_l_das_paid_if() // 2128 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46434,7 +46434,7 @@ void m68000_device::move_l_das_paid_if() // 2128 f1f8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46525,7 +46525,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46548,7 +46548,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46598,7 +46598,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46621,7 +46621,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46676,7 +46676,7 @@ void m68000_device::move_l_adr16_paid_if() // 2138 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46699,7 +46699,7 @@ void m68000_device::move_l_adr16_paid_if() // 2138 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46749,7 +46749,7 @@ void m68000_device::move_l_adr16_paid_if() // 2138 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46772,7 +46772,7 @@ void m68000_device::move_l_adr16_paid_if() // 2138 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46848,7 +46848,7 @@ void m68000_device::move_l_adr32_paid_if() // 2139 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46871,7 +46871,7 @@ void m68000_device::move_l_adr32_paid_if() // 2139 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46921,7 +46921,7 @@ void m68000_device::move_l_adr32_paid_if() // 2139 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -46944,7 +46944,7 @@ void m68000_device::move_l_adr32_paid_if() // 2139 f1ff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47069,7 +47069,7 @@ void m68000_device::move_l_dpc_paid_if() // 213a f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47092,7 +47092,7 @@ void m68000_device::move_l_dpc_paid_if() // 213a f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47255,7 +47255,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47278,7 +47278,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47382,7 +47382,7 @@ void m68000_device::move_l_imm32_paid_if() // 213c f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47405,7 +47405,7 @@ void m68000_device::move_l_imm32_paid_if() // 213c f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47461,7 +47461,7 @@ void m68000_device::move_l_ds_dad_if() // 2140 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47485,7 +47485,7 @@ void m68000_device::move_l_ds_dad_if() // 2140 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47568,7 +47568,7 @@ void m68000_device::move_l_as_dad_if() // 2148 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47592,7 +47592,7 @@ void m68000_device::move_l_as_dad_if() // 2148 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47651,7 +47651,7 @@ void m68000_device::move_l_ais_dad_if() // 2150 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47674,7 +47674,7 @@ void m68000_device::move_l_ais_dad_if() // 2150 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47723,7 +47723,7 @@ void m68000_device::move_l_ais_dad_if() // 2150 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47745,7 +47745,7 @@ void m68000_device::move_l_ais_dad_if() // 2150 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47806,7 +47806,7 @@ void m68000_device::move_l_aips_dad_if() // 2158 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47832,7 +47832,7 @@ void m68000_device::move_l_aips_dad_if() // 2158 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47881,7 +47881,7 @@ void m68000_device::move_l_aips_dad_if() // 2158 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47903,7 +47903,7 @@ void m68000_device::move_l_aips_dad_if() // 2158 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47968,7 +47968,7 @@ void m68000_device::move_l_pais_dad_if() // 2160 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -47991,7 +47991,7 @@ void m68000_device::move_l_pais_dad_if() // 2160 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48040,7 +48040,7 @@ void m68000_device::move_l_pais_dad_if() // 2160 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48062,7 +48062,7 @@ void m68000_device::move_l_pais_dad_if() // 2160 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48144,7 +48144,7 @@ void m68000_device::move_l_das_dad_if() // 2168 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48167,7 +48167,7 @@ void m68000_device::move_l_das_dad_if() // 2168 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48216,7 +48216,7 @@ void m68000_device::move_l_das_dad_if() // 2168 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48238,7 +48238,7 @@ void m68000_device::move_l_das_dad_if() // 2168 f1f8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48358,7 +48358,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48381,7 +48381,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48430,7 +48430,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48452,7 +48452,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48536,7 +48536,7 @@ void m68000_device::move_l_adr16_dad_if() // 2178 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48559,7 +48559,7 @@ void m68000_device::move_l_adr16_dad_if() // 2178 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48608,7 +48608,7 @@ void m68000_device::move_l_adr16_dad_if() // 2178 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48630,7 +48630,7 @@ void m68000_device::move_l_adr16_dad_if() // 2178 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48735,7 +48735,7 @@ void m68000_device::move_l_adr32_dad_if() // 2179 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48758,7 +48758,7 @@ void m68000_device::move_l_adr32_dad_if() // 2179 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48807,7 +48807,7 @@ void m68000_device::move_l_adr32_dad_if() // 2179 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48829,7 +48829,7 @@ void m68000_device::move_l_adr32_dad_if() // 2179 f1ff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -48982,7 +48982,7 @@ void m68000_device::move_l_dpc_dad_if() // 217a f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49004,7 +49004,7 @@ void m68000_device::move_l_dpc_dad_if() // 217a f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49195,7 +49195,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49217,7 +49217,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49346,7 +49346,7 @@ void m68000_device::move_l_imm32_dad_if() // 217c f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49370,7 +49370,7 @@ void m68000_device::move_l_imm32_dad_if() // 217c f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49492,7 +49492,7 @@ rmdl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49516,7 +49516,7 @@ rmdl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49638,7 +49638,7 @@ rmdl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49662,7 +49662,7 @@ rmdl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49721,7 +49721,7 @@ void m68000_device::move_l_ais_daid_if() // 2190 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49744,7 +49744,7 @@ void m68000_device::move_l_ais_daid_if() // 2190 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49831,7 +49831,7 @@ mawl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49853,7 +49853,7 @@ mawl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49914,7 +49914,7 @@ void m68000_device::move_l_aips_daid_if() // 2198 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -49940,7 +49940,7 @@ void m68000_device::move_l_aips_daid_if() // 2198 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50027,7 +50027,7 @@ mawl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50049,7 +50049,7 @@ mawl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50114,7 +50114,7 @@ void m68000_device::move_l_pais_daid_if() // 21a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50137,7 +50137,7 @@ void m68000_device::move_l_pais_daid_if() // 21a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50224,7 +50224,7 @@ mawl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50246,7 +50246,7 @@ mawl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50328,7 +50328,7 @@ void m68000_device::move_l_das_daid_if() // 21a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50351,7 +50351,7 @@ void m68000_device::move_l_das_daid_if() // 21a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50438,7 +50438,7 @@ mawl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50460,7 +50460,7 @@ mawl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50580,7 +50580,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50603,7 +50603,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50690,7 +50690,7 @@ mawl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50712,7 +50712,7 @@ mawl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50796,7 +50796,7 @@ void m68000_device::move_l_adr16_daid_if() // 21b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50819,7 +50819,7 @@ void m68000_device::move_l_adr16_daid_if() // 21b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50906,7 +50906,7 @@ mawl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -50928,7 +50928,7 @@ mawl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51033,7 +51033,7 @@ void m68000_device::move_l_adr32_daid_if() // 21b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51056,7 +51056,7 @@ void m68000_device::move_l_adr32_daid_if() // 21b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51143,7 +51143,7 @@ mawl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51165,7 +51165,7 @@ mawl2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51356,7 +51356,7 @@ mawl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51378,7 +51378,7 @@ mawl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51607,7 +51607,7 @@ mawl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51629,7 +51629,7 @@ mawl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51797,7 +51797,7 @@ rmdl2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51821,7 +51821,7 @@ rmdl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51907,7 +51907,7 @@ void m68000_device::move_l_ds_adr16_if() // 21c0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -51929,7 +51929,7 @@ void m68000_device::move_l_ds_adr16_if() // 21c0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52017,7 +52017,7 @@ void m68000_device::move_l_as_adr16_if() // 21c8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52039,7 +52039,7 @@ void m68000_device::move_l_as_adr16_if() // 21c8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52099,7 +52099,7 @@ void m68000_device::move_l_ais_adr16_if() // 21d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52122,7 +52122,7 @@ void m68000_device::move_l_ais_adr16_if() // 21d0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52171,7 +52171,7 @@ void m68000_device::move_l_ais_adr16_if() // 21d0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52193,7 +52193,7 @@ void m68000_device::move_l_ais_adr16_if() // 21d0 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52253,7 +52253,7 @@ void m68000_device::move_l_aips_adr16_if() // 21d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52279,7 +52279,7 @@ void m68000_device::move_l_aips_adr16_if() // 21d8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52328,7 +52328,7 @@ void m68000_device::move_l_aips_adr16_if() // 21d8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52350,7 +52350,7 @@ void m68000_device::move_l_aips_adr16_if() // 21d8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52414,7 +52414,7 @@ void m68000_device::move_l_pais_adr16_if() // 21e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52437,7 +52437,7 @@ void m68000_device::move_l_pais_adr16_if() // 21e0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52486,7 +52486,7 @@ void m68000_device::move_l_pais_adr16_if() // 21e0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52508,7 +52508,7 @@ void m68000_device::move_l_pais_adr16_if() // 21e0 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52589,7 +52589,7 @@ void m68000_device::move_l_das_adr16_if() // 21e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52612,7 +52612,7 @@ void m68000_device::move_l_das_adr16_if() // 21e8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52661,7 +52661,7 @@ void m68000_device::move_l_das_adr16_if() // 21e8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52683,7 +52683,7 @@ void m68000_device::move_l_das_adr16_if() // 21e8 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52802,7 +52802,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52825,7 +52825,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52874,7 +52874,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52896,7 +52896,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -52979,7 +52979,7 @@ void m68000_device::move_l_adr16_adr16_if() // 21f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53002,7 +53002,7 @@ void m68000_device::move_l_adr16_adr16_if() // 21f8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53051,7 +53051,7 @@ void m68000_device::move_l_adr16_adr16_if() // 21f8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53073,7 +53073,7 @@ void m68000_device::move_l_adr16_adr16_if() // 21f8 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53177,7 +53177,7 @@ void m68000_device::move_l_adr32_adr16_if() // 21f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53200,7 +53200,7 @@ void m68000_device::move_l_adr32_adr16_if() // 21f9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53249,7 +53249,7 @@ void m68000_device::move_l_adr32_adr16_if() // 21f9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53271,7 +53271,7 @@ void m68000_device::move_l_adr32_adr16_if() // 21f9 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53423,7 +53423,7 @@ void m68000_device::move_l_dpc_adr16_if() // 21fa ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53445,7 +53445,7 @@ void m68000_device::move_l_dpc_adr16_if() // 21fa ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53635,7 +53635,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53657,7 +53657,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53789,7 +53789,7 @@ void m68000_device::move_l_imm32_adr16_if() // 21fc ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53811,7 +53811,7 @@ void m68000_device::move_l_imm32_adr16_if() // 21fc ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53920,7 +53920,7 @@ void m68000_device::move_l_ds_adr32_if() // 23c0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -53942,7 +53942,7 @@ void m68000_device::move_l_ds_adr32_if() // 23c0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54051,7 +54051,7 @@ void m68000_device::move_l_as_adr32_if() // 23c8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54073,7 +54073,7 @@ void m68000_device::move_l_as_adr32_if() // 23c8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54133,7 +54133,7 @@ void m68000_device::move_l_ais_adr32_if() // 23d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54156,7 +54156,7 @@ void m68000_device::move_l_ais_adr32_if() // 23d0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54204,7 +54204,7 @@ void m68000_device::move_l_ais_adr32_if() // 23d0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54228,7 +54228,7 @@ void m68000_device::move_l_ais_adr32_if() // 23d0 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54309,7 +54309,7 @@ void m68000_device::move_l_aips_adr32_if() // 23d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54335,7 +54335,7 @@ void m68000_device::move_l_aips_adr32_if() // 23d8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54383,7 +54383,7 @@ void m68000_device::move_l_aips_adr32_if() // 23d8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54407,7 +54407,7 @@ void m68000_device::move_l_aips_adr32_if() // 23d8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54492,7 +54492,7 @@ void m68000_device::move_l_pais_adr32_if() // 23e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54515,7 +54515,7 @@ void m68000_device::move_l_pais_adr32_if() // 23e0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54563,7 +54563,7 @@ void m68000_device::move_l_pais_adr32_if() // 23e0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54587,7 +54587,7 @@ void m68000_device::move_l_pais_adr32_if() // 23e0 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54689,7 +54689,7 @@ void m68000_device::move_l_das_adr32_if() // 23e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54712,7 +54712,7 @@ void m68000_device::move_l_das_adr32_if() // 23e8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54760,7 +54760,7 @@ void m68000_device::move_l_das_adr32_if() // 23e8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54784,7 +54784,7 @@ void m68000_device::move_l_das_adr32_if() // 23e8 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54924,7 +54924,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54947,7 +54947,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -54995,7 +54995,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55019,7 +55019,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55123,7 +55123,7 @@ void m68000_device::move_l_adr16_adr32_if() // 23f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55146,7 +55146,7 @@ void m68000_device::move_l_adr16_adr32_if() // 23f8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55194,7 +55194,7 @@ void m68000_device::move_l_adr16_adr32_if() // 23f8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55218,7 +55218,7 @@ void m68000_device::move_l_adr16_adr32_if() // 23f8 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55343,7 +55343,7 @@ void m68000_device::move_l_adr32_adr32_if() // 23f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55366,7 +55366,7 @@ void m68000_device::move_l_adr32_adr32_if() // 23f9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55414,7 +55414,7 @@ void m68000_device::move_l_adr32_adr32_if() // 23f9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55438,7 +55438,7 @@ void m68000_device::move_l_adr32_adr32_if() // 23f9 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55610,7 +55610,7 @@ void m68000_device::move_l_dpc_adr32_if() // 23fa ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55634,7 +55634,7 @@ void m68000_device::move_l_dpc_adr32_if() // 23fa ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55844,7 +55844,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -55868,7 +55868,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -56042,7 +56042,7 @@ void m68000_device::move_l_imm32_adr32_if() // 23fc ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -56064,7 +56064,7 @@ void m68000_device::move_l_imm32_adr32_if() // 23fc ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -56213,7 +56213,7 @@ void m68000_device::move_w_ais_dd_if() // 3010 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -56282,7 +56282,7 @@ void m68000_device::move_w_aips_dd_if() // 3018 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -56353,7 +56353,7 @@ void m68000_device::move_w_pais_dd_if() // 3020 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -56440,7 +56440,7 @@ void m68000_device::move_w_das_dd_if() // 3028 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -56565,7 +56565,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -56651,7 +56651,7 @@ void m68000_device::move_w_adr16_dd_if() // 3038 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -56758,7 +56758,7 @@ void m68000_device::move_w_adr32_dd_if() // 3039 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -57181,7 +57181,7 @@ void m68000_device::movea_w_ais_ad_if() // 3050 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -57247,7 +57247,7 @@ void m68000_device::movea_w_aips_ad_if() // 3058 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -57315,7 +57315,7 @@ void m68000_device::movea_w_pais_ad_if() // 3060 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -57399,7 +57399,7 @@ void m68000_device::movea_w_das_ad_if() // 3068 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -57521,7 +57521,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -57604,7 +57604,7 @@ void m68000_device::movea_w_adr16_ad_if() // 3078 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -57708,7 +57708,7 @@ void m68000_device::movea_w_adr32_ad_if() // 3079 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58040,7 +58040,7 @@ void m68000_device::move_w_ds_aid_if() // 3080 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58101,7 +58101,7 @@ void m68000_device::move_w_as_aid_if() // 3088 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58160,7 +58160,7 @@ void m68000_device::move_w_ais_aid_if() // 3090 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58185,7 +58185,7 @@ void m68000_device::move_w_ais_aid_if() // 3090 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58248,7 +58248,7 @@ void m68000_device::move_w_aips_aid_if() // 3098 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58273,7 +58273,7 @@ void m68000_device::move_w_aips_aid_if() // 3098 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58338,7 +58338,7 @@ void m68000_device::move_w_pais_aid_if() // 30a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58363,7 +58363,7 @@ void m68000_device::move_w_pais_aid_if() // 30a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58444,7 +58444,7 @@ void m68000_device::move_w_das_aid_if() // 30a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58469,7 +58469,7 @@ void m68000_device::move_w_das_aid_if() // 30a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58588,7 +58588,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58613,7 +58613,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58693,7 +58693,7 @@ void m68000_device::move_w_adr16_aid_if() // 30b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58718,7 +58718,7 @@ void m68000_device::move_w_adr16_aid_if() // 30b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58819,7 +58819,7 @@ void m68000_device::move_w_adr32_aid_if() // 30b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58844,7 +58844,7 @@ void m68000_device::move_w_adr32_aid_if() // 30b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -58949,7 +58949,7 @@ void m68000_device::move_w_dpc_aid_if() // 30ba f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59092,7 +59092,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59176,7 +59176,7 @@ void m68000_device::move_w_imm16_aid_if() // 30bc f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59237,7 +59237,7 @@ void m68000_device::move_w_ds_aipd_if() // 30c0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59297,7 +59297,7 @@ void m68000_device::move_w_as_aipd_if() // 30c8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59355,7 +59355,7 @@ void m68000_device::move_w_ais_aipd_if() // 30d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59381,7 +59381,7 @@ void m68000_device::move_w_ais_aipd_if() // 30d0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59443,7 +59443,7 @@ void m68000_device::move_w_aips_aipd_if() // 30d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59469,7 +59469,7 @@ void m68000_device::move_w_aips_aipd_if() // 30d8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59533,7 +59533,7 @@ void m68000_device::move_w_pais_aipd_if() // 30e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59559,7 +59559,7 @@ void m68000_device::move_w_pais_aipd_if() // 30e0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59639,7 +59639,7 @@ void m68000_device::move_w_das_aipd_if() // 30e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59665,7 +59665,7 @@ void m68000_device::move_w_das_aipd_if() // 30e8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59783,7 +59783,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59809,7 +59809,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59888,7 +59888,7 @@ void m68000_device::move_w_adr16_aipd_if() // 30f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -59914,7 +59914,7 @@ void m68000_device::move_w_adr16_aipd_if() // 30f8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60014,7 +60014,7 @@ void m68000_device::move_w_adr32_aipd_if() // 30f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60040,7 +60040,7 @@ void m68000_device::move_w_adr32_aipd_if() // 30f9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60145,7 +60145,7 @@ void m68000_device::move_w_dpc_aipd_if() // 30fa f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60288,7 +60288,7 @@ adsw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60371,7 +60371,7 @@ void m68000_device::move_w_imm16_aipd_if() // 30fc f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60455,7 +60455,7 @@ void m68000_device::move_w_ds_paid_if() // 3100 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60515,7 +60515,7 @@ void m68000_device::move_w_as_paid_if() // 3108 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60549,7 +60549,7 @@ void m68000_device::move_w_ais_paid_if() // 3110 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60599,7 +60599,7 @@ void m68000_device::move_w_ais_paid_if() // 3110 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60637,7 +60637,7 @@ void m68000_device::move_w_aips_paid_if() // 3118 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60687,7 +60687,7 @@ void m68000_device::move_w_aips_paid_if() // 3118 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60727,7 +60727,7 @@ void m68000_device::move_w_pais_paid_if() // 3120 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60777,7 +60777,7 @@ void m68000_device::move_w_pais_paid_if() // 3120 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60833,7 +60833,7 @@ void m68000_device::move_w_das_paid_if() // 3128 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60883,7 +60883,7 @@ void m68000_device::move_w_das_paid_if() // 3128 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -60977,7 +60977,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61027,7 +61027,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61082,7 +61082,7 @@ void m68000_device::move_w_adr16_paid_if() // 3138 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61132,7 +61132,7 @@ void m68000_device::move_w_adr16_paid_if() // 3138 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61208,7 +61208,7 @@ void m68000_device::move_w_adr32_paid_if() // 3139 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61258,7 +61258,7 @@ void m68000_device::move_w_adr32_paid_if() // 3139 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61363,7 +61363,7 @@ void m68000_device::move_w_dpc_paid_if() // 313a f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61506,7 +61506,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61589,7 +61589,7 @@ void m68000_device::move_w_imm16_paid_if() // 313c f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61645,7 +61645,7 @@ void m68000_device::move_w_ds_dad_if() // 3140 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61727,7 +61727,7 @@ void m68000_device::move_w_as_dad_if() // 3148 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61787,7 +61787,7 @@ void m68000_device::move_w_ais_dad_if() // 3150 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61834,7 +61834,7 @@ void m68000_device::move_w_ais_dad_if() // 3150 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61901,7 +61901,7 @@ void m68000_device::move_w_aips_dad_if() // 3158 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -61948,7 +61948,7 @@ void m68000_device::move_w_aips_dad_if() // 3158 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62017,7 +62017,7 @@ void m68000_device::move_w_pais_dad_if() // 3160 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62064,7 +62064,7 @@ void m68000_device::move_w_pais_dad_if() // 3160 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62149,7 +62149,7 @@ void m68000_device::move_w_das_dad_if() // 3168 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62196,7 +62196,7 @@ void m68000_device::move_w_das_dad_if() // 3168 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62319,7 +62319,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62366,7 +62366,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62450,7 +62450,7 @@ void m68000_device::move_w_adr16_dad_if() // 3178 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62497,7 +62497,7 @@ void m68000_device::move_w_adr16_dad_if() // 3178 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62602,7 +62602,7 @@ void m68000_device::move_w_adr32_dad_if() // 3179 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62649,7 +62649,7 @@ void m68000_device::move_w_adr32_dad_if() // 3179 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62780,7 +62780,7 @@ void m68000_device::move_w_dpc_dad_if() // 317a f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -62949,7 +62949,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63057,7 +63057,7 @@ void m68000_device::move_w_imm16_dad_if() // 317c f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63178,7 +63178,7 @@ rmdw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63299,7 +63299,7 @@ rmdw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63359,7 +63359,7 @@ void m68000_device::move_w_ais_daid_if() // 3190 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63444,7 +63444,7 @@ maww2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63511,7 +63511,7 @@ void m68000_device::move_w_aips_daid_if() // 3198 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63596,7 +63596,7 @@ maww2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63665,7 +63665,7 @@ void m68000_device::move_w_pais_daid_if() // 31a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63750,7 +63750,7 @@ maww2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63835,7 +63835,7 @@ void m68000_device::move_w_das_daid_if() // 31a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -63920,7 +63920,7 @@ maww2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -64043,7 +64043,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -64128,7 +64128,7 @@ maww2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -64212,7 +64212,7 @@ void m68000_device::move_w_adr16_daid_if() // 31b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -64297,7 +64297,7 @@ maww2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -64402,7 +64402,7 @@ void m68000_device::move_w_adr32_daid_if() // 31b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -64487,7 +64487,7 @@ maww2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -64656,7 +64656,7 @@ maww2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -64863,7 +64863,7 @@ maww2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65010,7 +65010,7 @@ rmdw2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65093,7 +65093,7 @@ void m68000_device::move_w_ds_adr16_if() // 31c0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65179,7 +65179,7 @@ void m68000_device::move_w_as_adr16_if() // 31c8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65241,7 +65241,7 @@ void m68000_device::move_w_ais_adr16_if() // 31d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65288,7 +65288,7 @@ void m68000_device::move_w_ais_adr16_if() // 31d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65354,7 +65354,7 @@ void m68000_device::move_w_aips_adr16_if() // 31d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65401,7 +65401,7 @@ void m68000_device::move_w_aips_adr16_if() // 31d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65469,7 +65469,7 @@ void m68000_device::move_w_pais_adr16_if() // 31e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65516,7 +65516,7 @@ void m68000_device::move_w_pais_adr16_if() // 31e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65600,7 +65600,7 @@ void m68000_device::move_w_das_adr16_if() // 31e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65647,7 +65647,7 @@ void m68000_device::move_w_das_adr16_if() // 31e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65769,7 +65769,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65816,7 +65816,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65899,7 +65899,7 @@ void m68000_device::move_w_adr16_adr16_if() // 31f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -65946,7 +65946,7 @@ void m68000_device::move_w_adr16_adr16_if() // 31f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66050,7 +66050,7 @@ void m68000_device::move_w_adr32_adr16_if() // 31f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66097,7 +66097,7 @@ void m68000_device::move_w_adr32_adr16_if() // 31f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66227,7 +66227,7 @@ void m68000_device::move_w_dpc_adr16_if() // 31fa ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66395,7 +66395,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66504,7 +66504,7 @@ void m68000_device::move_w_imm16_adr16_if() // 31fc ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66611,7 +66611,7 @@ void m68000_device::move_w_ds_adr32_if() // 33c0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66718,7 +66718,7 @@ void m68000_device::move_w_as_adr32_if() // 33c8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66780,7 +66780,7 @@ void m68000_device::move_w_ais_adr32_if() // 33d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66826,7 +66826,7 @@ void m68000_device::move_w_ais_adr32_if() // 33d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66913,7 +66913,7 @@ void m68000_device::move_w_aips_adr32_if() // 33d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -66959,7 +66959,7 @@ void m68000_device::move_w_aips_adr32_if() // 33d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67048,7 +67048,7 @@ void m68000_device::move_w_pais_adr32_if() // 33e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67094,7 +67094,7 @@ void m68000_device::move_w_pais_adr32_if() // 33e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67199,7 +67199,7 @@ void m68000_device::move_w_das_adr32_if() // 33e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67245,7 +67245,7 @@ void m68000_device::move_w_das_adr32_if() // 33e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67388,7 +67388,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67434,7 +67434,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67538,7 +67538,7 @@ void m68000_device::move_w_adr16_adr32_if() // 33f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67584,7 +67584,7 @@ void m68000_device::move_w_adr16_adr32_if() // 33f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67709,7 +67709,7 @@ void m68000_device::move_w_adr32_adr32_if() // 33f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67755,7 +67755,7 @@ void m68000_device::move_w_adr32_adr32_if() // 33f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -67905,7 +67905,7 @@ void m68000_device::move_w_dpc_adr32_if() // 33fa ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -68093,7 +68093,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -68244,7 +68244,7 @@ void m68000_device::move_w_imm16_adr32_if() // 33fc ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69061,7 +69061,7 @@ void m68000_device::negx_w_ais_if() // 4050 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69110,7 +69110,7 @@ void m68000_device::negx_w_ais_if() // 4050 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69147,7 +69147,7 @@ void m68000_device::negx_w_aips_if() // 4058 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69196,7 +69196,7 @@ void m68000_device::negx_w_aips_if() // 4058 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69235,7 +69235,7 @@ void m68000_device::negx_w_pais_if() // 4060 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69284,7 +69284,7 @@ void m68000_device::negx_w_pais_if() // 4060 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69339,7 +69339,7 @@ void m68000_device::negx_w_das_if() // 4068 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69388,7 +69388,7 @@ void m68000_device::negx_w_das_if() // 4068 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69481,7 +69481,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69530,7 +69530,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69584,7 +69584,7 @@ void m68000_device::negx_w_adr16_if() // 4078 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69633,7 +69633,7 @@ void m68000_device::negx_w_adr16_if() // 4078 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69708,7 +69708,7 @@ void m68000_device::negx_w_adr32_if() // 4079 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69757,7 +69757,7 @@ void m68000_device::negx_w_adr32_if() // 4079 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69835,7 +69835,7 @@ void m68000_device::negx_l_ais_if() // 4090 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69858,7 +69858,7 @@ void m68000_device::negx_l_ais_if() // 4090 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69908,7 +69908,7 @@ void m68000_device::negx_l_ais_if() // 4090 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69930,7 +69930,7 @@ void m68000_device::negx_l_ais_if() // 4090 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69961,7 +69961,7 @@ void m68000_device::negx_l_aips_if() // 4098 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -69987,7 +69987,7 @@ void m68000_device::negx_l_aips_if() // 4098 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70037,7 +70037,7 @@ void m68000_device::negx_l_aips_if() // 4098 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70059,7 +70059,7 @@ void m68000_device::negx_l_aips_if() // 4098 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70094,7 +70094,7 @@ void m68000_device::negx_l_pais_if() // 40a0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70117,7 +70117,7 @@ void m68000_device::negx_l_pais_if() // 40a0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70167,7 +70167,7 @@ void m68000_device::negx_l_pais_if() // 40a0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70189,7 +70189,7 @@ void m68000_device::negx_l_pais_if() // 40a0 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70241,7 +70241,7 @@ void m68000_device::negx_l_das_if() // 40a8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70264,7 +70264,7 @@ void m68000_device::negx_l_das_if() // 40a8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70314,7 +70314,7 @@ void m68000_device::negx_l_das_if() // 40a8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70336,7 +70336,7 @@ void m68000_device::negx_l_das_if() // 40a8 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70426,7 +70426,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70449,7 +70449,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70499,7 +70499,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70521,7 +70521,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70575,7 +70575,7 @@ void m68000_device::negx_l_adr16_if() // 40b8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70598,7 +70598,7 @@ void m68000_device::negx_l_adr16_if() // 40b8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70648,7 +70648,7 @@ void m68000_device::negx_l_adr16_if() // 40b8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70670,7 +70670,7 @@ void m68000_device::negx_l_adr16_if() // 40b8 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70745,7 +70745,7 @@ void m68000_device::negx_l_adr32_if() // 40b9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70768,7 +70768,7 @@ void m68000_device::negx_l_adr32_if() // 40b9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70818,7 +70818,7 @@ void m68000_device::negx_l_adr32_if() // 40b9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70840,7 +70840,7 @@ void m68000_device::negx_l_adr32_if() // 40b9 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70913,7 +70913,7 @@ void m68000_device::move_sr_ais_if() // 40d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -70963,7 +70963,7 @@ void m68000_device::move_sr_ais_if() // 40d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71000,7 +71000,7 @@ void m68000_device::move_sr_aips_if() // 40d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71050,7 +71050,7 @@ void m68000_device::move_sr_aips_if() // 40d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71089,7 +71089,7 @@ void m68000_device::move_sr_pais_if() // 40e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71139,7 +71139,7 @@ void m68000_device::move_sr_pais_if() // 40e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71194,7 +71194,7 @@ void m68000_device::move_sr_das_if() // 40e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71244,7 +71244,7 @@ void m68000_device::move_sr_das_if() // 40e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71337,7 +71337,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71387,7 +71387,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71441,7 +71441,7 @@ void m68000_device::move_sr_adr16_if() // 40f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71491,7 +71491,7 @@ void m68000_device::move_sr_adr16_if() // 40f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71566,7 +71566,7 @@ void m68000_device::move_sr_adr32_if() // 40f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71616,7 +71616,7 @@ void m68000_device::move_sr_adr32_if() // 40f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71681,7 +71681,7 @@ trap1:
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71706,7 +71706,7 @@ trap1:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71729,7 +71729,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71749,7 +71749,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71770,7 +71770,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71870,7 +71870,7 @@ void m68000_device::chk_w_ais_dd_if() // 4190 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71925,7 +71925,7 @@ trap1:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71950,7 +71950,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71973,7 +71973,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -71993,7 +71993,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72014,7 +72014,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72118,7 +72118,7 @@ void m68000_device::chk_w_aips_dd_if() // 4198 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72173,7 +72173,7 @@ trap1:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72198,7 +72198,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72221,7 +72221,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72241,7 +72241,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72262,7 +72262,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72368,7 +72368,7 @@ void m68000_device::chk_w_pais_dd_if() // 41a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72423,7 +72423,7 @@ trap1:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72448,7 +72448,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72471,7 +72471,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72491,7 +72491,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72512,7 +72512,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72634,7 +72634,7 @@ void m68000_device::chk_w_das_dd_if() // 41a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72689,7 +72689,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72714,7 +72714,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72737,7 +72737,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72757,7 +72757,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72778,7 +72778,7 @@ trap1:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72938,7 +72938,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -72993,7 +72993,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73018,7 +73018,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73041,7 +73041,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73061,7 +73061,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73082,7 +73082,7 @@ trap1:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73203,7 +73203,7 @@ void m68000_device::chk_w_adr16_dd_if() // 41b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73258,7 +73258,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73283,7 +73283,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73306,7 +73306,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73326,7 +73326,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73347,7 +73347,7 @@ trap1:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73489,7 +73489,7 @@ void m68000_device::chk_w_adr32_dd_if() // 41b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73544,7 +73544,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73569,7 +73569,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73592,7 +73592,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73612,7 +73612,7 @@ trap1:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73633,7 +73633,7 @@ trap1:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73809,7 +73809,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73834,7 +73834,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73857,7 +73857,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73877,7 +73877,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -73898,7 +73898,7 @@ trap1:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74112,7 +74112,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74137,7 +74137,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74160,7 +74160,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74180,7 +74180,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74201,7 +74201,7 @@ trap1:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74355,7 +74355,7 @@ trap1:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74380,7 +74380,7 @@ trap1:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74403,7 +74403,7 @@ trap1:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74423,7 +74423,7 @@ trap1:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -74444,7 +74444,7 @@ trap1:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -75820,7 +75820,7 @@ void m68000_device::clr_w_ais_if() // 4250 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -75870,7 +75870,7 @@ void m68000_device::clr_w_ais_if() // 4250 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -75909,7 +75909,7 @@ void m68000_device::clr_w_aips_if() // 4258 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -75959,7 +75959,7 @@ void m68000_device::clr_w_aips_if() // 4258 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76000,7 +76000,7 @@ void m68000_device::clr_w_pais_if() // 4260 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76050,7 +76050,7 @@ void m68000_device::clr_w_pais_if() // 4260 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76107,7 +76107,7 @@ void m68000_device::clr_w_das_if() // 4268 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76157,7 +76157,7 @@ void m68000_device::clr_w_das_if() // 4268 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76254,7 +76254,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76304,7 +76304,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76360,7 +76360,7 @@ void m68000_device::clr_w_adr16_if() // 4278 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76410,7 +76410,7 @@ void m68000_device::clr_w_adr16_if() // 4278 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76488,7 +76488,7 @@ void m68000_device::clr_w_adr32_if() // 4279 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76538,7 +76538,7 @@ void m68000_device::clr_w_adr32_if() // 4279 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76617,7 +76617,7 @@ void m68000_device::clr_l_ais_if() // 4290 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76641,7 +76641,7 @@ void m68000_device::clr_l_ais_if() // 4290 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76691,7 +76691,7 @@ void m68000_device::clr_l_ais_if() // 4290 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76714,7 +76714,7 @@ void m68000_device::clr_l_ais_if() // 4290 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76745,7 +76745,7 @@ void m68000_device::clr_l_aips_if() // 4298 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76773,7 +76773,7 @@ void m68000_device::clr_l_aips_if() // 4298 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76823,7 +76823,7 @@ void m68000_device::clr_l_aips_if() // 4298 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76846,7 +76846,7 @@ void m68000_device::clr_l_aips_if() // 4298 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76882,7 +76882,7 @@ void m68000_device::clr_l_pais_if() // 42a0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76906,7 +76906,7 @@ void m68000_device::clr_l_pais_if() // 42a0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76956,7 +76956,7 @@ void m68000_device::clr_l_pais_if() // 42a0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -76979,7 +76979,7 @@ void m68000_device::clr_l_pais_if() // 42a0 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77032,7 +77032,7 @@ void m68000_device::clr_l_das_if() // 42a8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77056,7 +77056,7 @@ void m68000_device::clr_l_das_if() // 42a8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77106,7 +77106,7 @@ void m68000_device::clr_l_das_if() // 42a8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77129,7 +77129,7 @@ void m68000_device::clr_l_das_if() // 42a8 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77222,7 +77222,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77246,7 +77246,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77296,7 +77296,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77319,7 +77319,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77375,7 +77375,7 @@ void m68000_device::clr_l_adr16_if() // 42b8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77399,7 +77399,7 @@ void m68000_device::clr_l_adr16_if() // 42b8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77449,7 +77449,7 @@ void m68000_device::clr_l_adr16_if() // 42b8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77472,7 +77472,7 @@ void m68000_device::clr_l_adr16_if() // 42b8 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77550,7 +77550,7 @@ void m68000_device::clr_l_adr32_if() // 42b9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77574,7 +77574,7 @@ void m68000_device::clr_l_adr32_if() // 42b9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77624,7 +77624,7 @@ void m68000_device::clr_l_adr32_if() // 42b9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -77647,7 +77647,7 @@ void m68000_device::clr_l_adr32_if() // 42b9 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78435,7 +78435,7 @@ void m68000_device::neg_w_ais_if() // 4450 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78484,7 +78484,7 @@ void m68000_device::neg_w_ais_if() // 4450 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78521,7 +78521,7 @@ void m68000_device::neg_w_aips_if() // 4458 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78570,7 +78570,7 @@ void m68000_device::neg_w_aips_if() // 4458 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78609,7 +78609,7 @@ void m68000_device::neg_w_pais_if() // 4460 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78658,7 +78658,7 @@ void m68000_device::neg_w_pais_if() // 4460 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78713,7 +78713,7 @@ void m68000_device::neg_w_das_if() // 4468 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78762,7 +78762,7 @@ void m68000_device::neg_w_das_if() // 4468 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78855,7 +78855,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78904,7 +78904,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -78958,7 +78958,7 @@ void m68000_device::neg_w_adr16_if() // 4478 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79007,7 +79007,7 @@ void m68000_device::neg_w_adr16_if() // 4478 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79082,7 +79082,7 @@ void m68000_device::neg_w_adr32_if() // 4479 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79131,7 +79131,7 @@ void m68000_device::neg_w_adr32_if() // 4479 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79209,7 +79209,7 @@ void m68000_device::neg_l_ais_if() // 4490 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79232,7 +79232,7 @@ void m68000_device::neg_l_ais_if() // 4490 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79282,7 +79282,7 @@ void m68000_device::neg_l_ais_if() // 4490 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79304,7 +79304,7 @@ void m68000_device::neg_l_ais_if() // 4490 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79335,7 +79335,7 @@ void m68000_device::neg_l_aips_if() // 4498 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79361,7 +79361,7 @@ void m68000_device::neg_l_aips_if() // 4498 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79411,7 +79411,7 @@ void m68000_device::neg_l_aips_if() // 4498 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79433,7 +79433,7 @@ void m68000_device::neg_l_aips_if() // 4498 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79468,7 +79468,7 @@ void m68000_device::neg_l_pais_if() // 44a0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79491,7 +79491,7 @@ void m68000_device::neg_l_pais_if() // 44a0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79541,7 +79541,7 @@ void m68000_device::neg_l_pais_if() // 44a0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79563,7 +79563,7 @@ void m68000_device::neg_l_pais_if() // 44a0 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79615,7 +79615,7 @@ void m68000_device::neg_l_das_if() // 44a8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79638,7 +79638,7 @@ void m68000_device::neg_l_das_if() // 44a8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79688,7 +79688,7 @@ void m68000_device::neg_l_das_if() // 44a8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79710,7 +79710,7 @@ void m68000_device::neg_l_das_if() // 44a8 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79800,7 +79800,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79823,7 +79823,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79873,7 +79873,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79895,7 +79895,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79949,7 +79949,7 @@ void m68000_device::neg_l_adr16_if() // 44b8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -79972,7 +79972,7 @@ void m68000_device::neg_l_adr16_if() // 44b8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80022,7 +80022,7 @@ void m68000_device::neg_l_adr16_if() // 44b8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80044,7 +80044,7 @@ void m68000_device::neg_l_adr16_if() // 44b8 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80119,7 +80119,7 @@ void m68000_device::neg_l_adr32_if() // 44b9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80142,7 +80142,7 @@ void m68000_device::neg_l_adr32_if() // 44b9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80192,7 +80192,7 @@ void m68000_device::neg_l_adr32_if() // 44b9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80214,7 +80214,7 @@ void m68000_device::neg_l_adr32_if() // 44b9 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80315,7 +80315,7 @@ void m68000_device::move_ais_ccr_if() // 44d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80411,7 +80411,7 @@ void m68000_device::move_aips_ccr_if() // 44d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80509,7 +80509,7 @@ void m68000_device::move_pais_ccr_if() // 44e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80623,7 +80623,7 @@ void m68000_device::move_das_ccr_if() // 44e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80775,7 +80775,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -80888,7 +80888,7 @@ void m68000_device::move_adr16_ccr_if() // 44f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -81022,7 +81022,7 @@ void m68000_device::move_adr32_ccr_if() // 44f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82224,7 +82224,7 @@ void m68000_device::not_w_ais_if() // 4650 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82273,7 +82273,7 @@ void m68000_device::not_w_ais_if() // 4650 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82310,7 +82310,7 @@ void m68000_device::not_w_aips_if() // 4658 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82359,7 +82359,7 @@ void m68000_device::not_w_aips_if() // 4658 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82398,7 +82398,7 @@ void m68000_device::not_w_pais_if() // 4660 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82447,7 +82447,7 @@ void m68000_device::not_w_pais_if() // 4660 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82502,7 +82502,7 @@ void m68000_device::not_w_das_if() // 4668 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82551,7 +82551,7 @@ void m68000_device::not_w_das_if() // 4668 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82644,7 +82644,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82693,7 +82693,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82747,7 +82747,7 @@ void m68000_device::not_w_adr16_if() // 4678 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82796,7 +82796,7 @@ void m68000_device::not_w_adr16_if() // 4678 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82871,7 +82871,7 @@ void m68000_device::not_w_adr32_if() // 4679 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82920,7 +82920,7 @@ void m68000_device::not_w_adr32_if() // 4679 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -82998,7 +82998,7 @@ void m68000_device::not_l_ais_if() // 4690 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83021,7 +83021,7 @@ void m68000_device::not_l_ais_if() // 4690 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83071,7 +83071,7 @@ void m68000_device::not_l_ais_if() // 4690 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83093,7 +83093,7 @@ void m68000_device::not_l_ais_if() // 4690 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83124,7 +83124,7 @@ void m68000_device::not_l_aips_if() // 4698 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83150,7 +83150,7 @@ void m68000_device::not_l_aips_if() // 4698 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83200,7 +83200,7 @@ void m68000_device::not_l_aips_if() // 4698 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83222,7 +83222,7 @@ void m68000_device::not_l_aips_if() // 4698 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83257,7 +83257,7 @@ void m68000_device::not_l_pais_if() // 46a0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83280,7 +83280,7 @@ void m68000_device::not_l_pais_if() // 46a0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83330,7 +83330,7 @@ void m68000_device::not_l_pais_if() // 46a0 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83352,7 +83352,7 @@ void m68000_device::not_l_pais_if() // 46a0 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83404,7 +83404,7 @@ void m68000_device::not_l_das_if() // 46a8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83427,7 +83427,7 @@ void m68000_device::not_l_das_if() // 46a8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83477,7 +83477,7 @@ void m68000_device::not_l_das_if() // 46a8 fff8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83499,7 +83499,7 @@ void m68000_device::not_l_das_if() // 46a8 fff8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83589,7 +83589,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83612,7 +83612,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83662,7 +83662,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83684,7 +83684,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83738,7 +83738,7 @@ void m68000_device::not_l_adr16_if() // 46b8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83761,7 +83761,7 @@ void m68000_device::not_l_adr16_if() // 46b8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83811,7 +83811,7 @@ void m68000_device::not_l_adr16_if() // 46b8 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83833,7 +83833,7 @@ void m68000_device::not_l_adr16_if() // 46b8 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83908,7 +83908,7 @@ void m68000_device::not_l_adr32_if() // 46b9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83931,7 +83931,7 @@ void m68000_device::not_l_adr32_if() // 46b9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -83981,7 +83981,7 @@ void m68000_device::not_l_adr32_if() // 46b9 ffff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -84003,7 +84003,7 @@ void m68000_device::not_l_adr32_if() // 46b9 ffff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -84114,7 +84114,7 @@ void m68000_device::move_ais_sr_if() // 46d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -84216,7 +84216,7 @@ void m68000_device::move_aips_sr_if() // 46d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -84320,7 +84320,7 @@ void m68000_device::move_pais_sr_if() // 46e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -84440,7 +84440,7 @@ void m68000_device::move_das_sr_if() // 46e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -84598,7 +84598,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -84717,7 +84717,7 @@ void m68000_device::move_adr16_sr_if() // 46f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -84857,7 +84857,7 @@ void m68000_device::move_adr32_sr_if() // 46f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86125,7 +86125,7 @@ void m68000_device::pea_ais_if() // 4850 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86147,7 +86147,7 @@ void m68000_device::pea_ais_if() // 4850 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86230,7 +86230,7 @@ void m68000_device::pea_das_if() // 4868 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86252,7 +86252,7 @@ void m68000_device::pea_das_if() // 4868 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86371,7 +86371,7 @@ peax4:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86393,7 +86393,7 @@ peax4:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86445,7 +86445,7 @@ void m68000_device::pea_adr16_if() // 4878 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86467,7 +86467,7 @@ void m68000_device::pea_adr16_if() // 4878 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86569,7 +86569,7 @@ void m68000_device::pea_adr32_if() // 4879 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86591,7 +86591,7 @@ void m68000_device::pea_adr32_if() // 4879 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86702,7 +86702,7 @@ void m68000_device::pea_dpc_if() // 487a ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86724,7 +86724,7 @@ void m68000_device::pea_dpc_if() // 487a ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86842,7 +86842,7 @@ peax4:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86864,7 +86864,7 @@ peax4:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -86968,7 +86968,7 @@ stmr5:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87064,7 +87064,7 @@ push5:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87182,7 +87182,7 @@ stmr5:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87337,7 +87337,7 @@ stmr5:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87454,7 +87454,7 @@ stmr5:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87592,7 +87592,7 @@ stmr5:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87726,7 +87726,7 @@ stmr4:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87747,7 +87747,7 @@ stmr4:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87842,7 +87842,7 @@ push4:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87864,7 +87864,7 @@ push4:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -87981,7 +87981,7 @@ stmr4:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -88002,7 +88002,7 @@ stmr4:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -88156,7 +88156,7 @@ stmr4:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -88177,7 +88177,7 @@ stmr4:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -88293,7 +88293,7 @@ stmr4:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -88314,7 +88314,7 @@ stmr4:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -88451,7 +88451,7 @@ stmr4:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -88472,7 +88472,7 @@ stmr4:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89217,7 +89217,7 @@ void m68000_device::tst_w_ais_if() // 4a50 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89287,7 +89287,7 @@ void m68000_device::tst_w_aips_if() // 4a58 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89359,7 +89359,7 @@ void m68000_device::tst_w_pais_if() // 4a60 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89447,7 +89447,7 @@ void m68000_device::tst_w_das_if() // 4a68 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89575,7 +89575,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89662,7 +89662,7 @@ void m68000_device::tst_w_adr16_if() // 4a78 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89771,7 +89771,7 @@ void m68000_device::tst_w_adr32_if() // 4a79 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89876,7 +89876,7 @@ void m68000_device::tst_l_ais_if() // 4a90 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89900,7 +89900,7 @@ void m68000_device::tst_l_ais_if() // 4a90 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89964,7 +89964,7 @@ void m68000_device::tst_l_aips_if() // 4a98 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -89992,7 +89992,7 @@ void m68000_device::tst_l_aips_if() // 4a98 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90061,7 +90061,7 @@ void m68000_device::tst_l_pais_if() // 4aa0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90085,7 +90085,7 @@ void m68000_device::tst_l_pais_if() // 4aa0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90171,7 +90171,7 @@ void m68000_device::tst_l_das_if() // 4aa8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90195,7 +90195,7 @@ void m68000_device::tst_l_das_if() // 4aa8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90321,7 +90321,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90345,7 +90345,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90434,7 +90434,7 @@ void m68000_device::tst_l_adr16_if() // 4ab8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90458,7 +90458,7 @@ void m68000_device::tst_l_adr16_if() // 4ab8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90569,7 +90569,7 @@ void m68000_device::tst_l_adr32_if() // 4ab9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -90593,7 +90593,7 @@ void m68000_device::tst_l_adr32_if() // 4ab9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -91476,7 +91476,7 @@ void m68000_device::movem_w_ais_list_if() // 4c90 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -91505,7 +91505,7 @@ ldmr4:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -91593,7 +91593,7 @@ void m68000_device::movem_w_aips_list_if() // 4c98 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -91622,7 +91622,7 @@ popm4:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -91732,7 +91732,7 @@ void m68000_device::movem_w_das_list_if() // 4ca8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -91761,7 +91761,7 @@ ldmr4:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -91908,7 +91908,7 @@ ldmx5:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -91937,7 +91937,7 @@ ldmr4:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92045,7 +92045,7 @@ void m68000_device::movem_w_adr16_list_if() // 4cb8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92074,7 +92074,7 @@ ldmr4:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92206,7 +92206,7 @@ void m68000_device::movem_w_adr32_list_if() // 4cb9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92235,7 +92235,7 @@ ldmr4:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92635,7 +92635,7 @@ void m68000_device::movem_l_ais_list_if() // 4cd0 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92662,7 +92662,7 @@ ldmr3:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92685,7 +92685,7 @@ ldmr3:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92773,7 +92773,7 @@ void m68000_device::movem_l_aips_list_if() // 4cd8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92800,7 +92800,7 @@ popm3:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92823,7 +92823,7 @@ popm3:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92933,7 +92933,7 @@ void m68000_device::movem_l_das_list_if() // 4ce8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92960,7 +92960,7 @@ ldmr3:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -92983,7 +92983,7 @@ ldmr3:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93130,7 +93130,7 @@ ldmx5:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93157,7 +93157,7 @@ ldmr3:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93180,7 +93180,7 @@ ldmr3:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93288,7 +93288,7 @@ void m68000_device::movem_l_adr16_list_if() // 4cf8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93315,7 +93315,7 @@ ldmr3:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93338,7 +93338,7 @@ ldmr3:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93470,7 +93470,7 @@ void m68000_device::movem_l_adr32_list_if() // 4cf9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93497,7 +93497,7 @@ ldmr3:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93520,7 +93520,7 @@ ldmr3:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93950,7 +93950,7 @@ void m68000_device::trap_imm4_if() // 4e40 fff0
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93975,7 +93975,7 @@ void m68000_device::trap_imm4_if() // 4e40 fff0
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -93998,7 +93998,7 @@ void m68000_device::trap_imm4_if() // 4e40 fff0
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94018,7 +94018,7 @@ void m68000_device::trap_imm4_if() // 4e40 fff0
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94039,7 +94039,7 @@ void m68000_device::trap_imm4_if() // 4e40 fff0
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94146,7 +94146,7 @@ void m68000_device::link_as_imm16_if() // 4e50 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94166,7 +94166,7 @@ void m68000_device::link_as_imm16_if() // 4e50 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94221,7 +94221,7 @@ void m68000_device::unlk_as_if() // 4e58 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94244,7 +94244,7 @@ void m68000_device::unlk_as_if() // 4e58 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94524,7 +94524,7 @@ void m68000_device::rte_if() // 4e73 ffff
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94546,7 +94546,7 @@ void m68000_device::rte_if() // 4e73 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94575,7 +94575,7 @@ void m68000_device::rte_if() // 4e73 ffff
 	m_sr = m_new_sr;
 	update_user_super();
 	update_interrupt();
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94652,7 +94652,7 @@ void m68000_device::rts_if() // 4e75 ffff
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94673,7 +94673,7 @@ void m68000_device::rts_if() // 4e75 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94816,7 +94816,7 @@ trpv3:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94841,7 +94841,7 @@ trpv3:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94864,7 +94864,7 @@ trpv3:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94884,7 +94884,7 @@ trpv3:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94905,7 +94905,7 @@ trpv3:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -94984,7 +94984,7 @@ void m68000_device::rtr_if() // 4e77 ffff
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95006,7 +95006,7 @@ void m68000_device::rtr_if() // 4e77 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95032,7 +95032,7 @@ void m68000_device::rtr_if() // 4e77 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95131,7 +95131,7 @@ void m68000_device::jsr_ais_if() // 4e90 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95152,7 +95152,7 @@ void m68000_device::jsr_ais_if() // 4e90 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95236,7 +95236,7 @@ void m68000_device::jsr_das_if() // 4ea8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95257,7 +95257,7 @@ void m68000_device::jsr_das_if() // 4ea8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95361,7 +95361,7 @@ jsrd2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95382,7 +95382,7 @@ jsrd2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95462,7 +95462,7 @@ void m68000_device::jsr_adr16_if() // 4eb8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95483,7 +95483,7 @@ void m68000_device::jsr_adr16_if() // 4eb8 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95582,7 +95582,7 @@ void m68000_device::jsr_adr32_if() // 4eb9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95603,7 +95603,7 @@ void m68000_device::jsr_adr32_if() // 4eb9 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95686,7 +95686,7 @@ void m68000_device::jsr_dpc_if() // 4eba ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95707,7 +95707,7 @@ void m68000_device::jsr_dpc_if() // 4eba ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95810,7 +95810,7 @@ jsrd2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -95831,7 +95831,7 @@ jsrd2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97167,7 +97167,7 @@ void m68000_device::addq_w_imm3_ais_if() // 5050 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97217,7 +97217,7 @@ void m68000_device::addq_w_imm3_ais_if() // 5050 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97254,7 +97254,7 @@ void m68000_device::addq_w_imm3_aips_if() // 5058 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97304,7 +97304,7 @@ void m68000_device::addq_w_imm3_aips_if() // 5058 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97343,7 +97343,7 @@ void m68000_device::addq_w_imm3_pais_if() // 5060 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97393,7 +97393,7 @@ void m68000_device::addq_w_imm3_pais_if() // 5060 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97448,7 +97448,7 @@ void m68000_device::addq_w_imm3_das_if() // 5068 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97498,7 +97498,7 @@ void m68000_device::addq_w_imm3_das_if() // 5068 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97591,7 +97591,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97641,7 +97641,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97695,7 +97695,7 @@ void m68000_device::addq_w_imm3_adr16_if() // 5078 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97745,7 +97745,7 @@ void m68000_device::addq_w_imm3_adr16_if() // 5078 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97820,7 +97820,7 @@ void m68000_device::addq_w_imm3_adr32_if() // 5079 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97870,7 +97870,7 @@ void m68000_device::addq_w_imm3_adr32_if() // 5079 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -97997,7 +97997,7 @@ void m68000_device::addq_l_imm3_ais_if() // 5090 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98020,7 +98020,7 @@ void m68000_device::addq_l_imm3_ais_if() // 5090 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98071,7 +98071,7 @@ void m68000_device::addq_l_imm3_ais_if() // 5090 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98093,7 +98093,7 @@ void m68000_device::addq_l_imm3_ais_if() // 5090 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98124,7 +98124,7 @@ void m68000_device::addq_l_imm3_aips_if() // 5098 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98150,7 +98150,7 @@ void m68000_device::addq_l_imm3_aips_if() // 5098 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98201,7 +98201,7 @@ void m68000_device::addq_l_imm3_aips_if() // 5098 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98223,7 +98223,7 @@ void m68000_device::addq_l_imm3_aips_if() // 5098 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98258,7 +98258,7 @@ void m68000_device::addq_l_imm3_pais_if() // 50a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98281,7 +98281,7 @@ void m68000_device::addq_l_imm3_pais_if() // 50a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98332,7 +98332,7 @@ void m68000_device::addq_l_imm3_pais_if() // 50a0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98354,7 +98354,7 @@ void m68000_device::addq_l_imm3_pais_if() // 50a0 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98406,7 +98406,7 @@ void m68000_device::addq_l_imm3_das_if() // 50a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98429,7 +98429,7 @@ void m68000_device::addq_l_imm3_das_if() // 50a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98480,7 +98480,7 @@ void m68000_device::addq_l_imm3_das_if() // 50a8 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98502,7 +98502,7 @@ void m68000_device::addq_l_imm3_das_if() // 50a8 f1f8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98592,7 +98592,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98615,7 +98615,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98666,7 +98666,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98688,7 +98688,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98742,7 +98742,7 @@ void m68000_device::addq_l_imm3_adr16_if() // 50b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98765,7 +98765,7 @@ void m68000_device::addq_l_imm3_adr16_if() // 50b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98816,7 +98816,7 @@ void m68000_device::addq_l_imm3_adr16_if() // 50b8 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98838,7 +98838,7 @@ void m68000_device::addq_l_imm3_adr16_if() // 50b8 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98913,7 +98913,7 @@ void m68000_device::addq_l_imm3_adr32_if() // 50b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98936,7 +98936,7 @@ void m68000_device::addq_l_imm3_adr32_if() // 50b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -98987,7 +98987,7 @@ void m68000_device::addq_l_imm3_adr32_if() // 50b9 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -99009,7 +99009,7 @@ void m68000_device::addq_l_imm3_adr32_if() // 50b9 f1ff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101052,7 +101052,7 @@ void m68000_device::subq_w_imm3_ais_if() // 5150 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101102,7 +101102,7 @@ void m68000_device::subq_w_imm3_ais_if() // 5150 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101139,7 +101139,7 @@ void m68000_device::subq_w_imm3_aips_if() // 5158 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101189,7 +101189,7 @@ void m68000_device::subq_w_imm3_aips_if() // 5158 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101228,7 +101228,7 @@ void m68000_device::subq_w_imm3_pais_if() // 5160 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101278,7 +101278,7 @@ void m68000_device::subq_w_imm3_pais_if() // 5160 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101333,7 +101333,7 @@ void m68000_device::subq_w_imm3_das_if() // 5168 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101383,7 +101383,7 @@ void m68000_device::subq_w_imm3_das_if() // 5168 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101476,7 +101476,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101526,7 +101526,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101580,7 +101580,7 @@ void m68000_device::subq_w_imm3_adr16_if() // 5178 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101630,7 +101630,7 @@ void m68000_device::subq_w_imm3_adr16_if() // 5178 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101705,7 +101705,7 @@ void m68000_device::subq_w_imm3_adr32_if() // 5179 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101755,7 +101755,7 @@ void m68000_device::subq_w_imm3_adr32_if() // 5179 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101882,7 +101882,7 @@ void m68000_device::subq_l_imm3_ais_if() // 5190 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101905,7 +101905,7 @@ void m68000_device::subq_l_imm3_ais_if() // 5190 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101956,7 +101956,7 @@ void m68000_device::subq_l_imm3_ais_if() // 5190 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -101978,7 +101978,7 @@ void m68000_device::subq_l_imm3_ais_if() // 5190 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102009,7 +102009,7 @@ void m68000_device::subq_l_imm3_aips_if() // 5198 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102035,7 +102035,7 @@ void m68000_device::subq_l_imm3_aips_if() // 5198 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102086,7 +102086,7 @@ void m68000_device::subq_l_imm3_aips_if() // 5198 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102108,7 +102108,7 @@ void m68000_device::subq_l_imm3_aips_if() // 5198 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102143,7 +102143,7 @@ void m68000_device::subq_l_imm3_pais_if() // 51a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102166,7 +102166,7 @@ void m68000_device::subq_l_imm3_pais_if() // 51a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102217,7 +102217,7 @@ void m68000_device::subq_l_imm3_pais_if() // 51a0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102239,7 +102239,7 @@ void m68000_device::subq_l_imm3_pais_if() // 51a0 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102291,7 +102291,7 @@ void m68000_device::subq_l_imm3_das_if() // 51a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102314,7 +102314,7 @@ void m68000_device::subq_l_imm3_das_if() // 51a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102365,7 +102365,7 @@ void m68000_device::subq_l_imm3_das_if() // 51a8 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102387,7 +102387,7 @@ void m68000_device::subq_l_imm3_das_if() // 51a8 f1f8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102477,7 +102477,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102500,7 +102500,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102551,7 +102551,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102573,7 +102573,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102627,7 +102627,7 @@ void m68000_device::subq_l_imm3_adr16_if() // 51b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102650,7 +102650,7 @@ void m68000_device::subq_l_imm3_adr16_if() // 51b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102701,7 +102701,7 @@ void m68000_device::subq_l_imm3_adr16_if() // 51b8 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102723,7 +102723,7 @@ void m68000_device::subq_l_imm3_adr16_if() // 51b8 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102798,7 +102798,7 @@ void m68000_device::subq_l_imm3_adr32_if() // 51b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102821,7 +102821,7 @@ void m68000_device::subq_l_imm3_adr32_if() // 51b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102872,7 +102872,7 @@ void m68000_device::subq_l_imm3_adr32_if() // 51b9 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -102894,7 +102894,7 @@ void m68000_device::subq_l_imm3_adr32_if() // 51b9 f1ff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -121123,7 +121123,7 @@ void m68000_device::bsr_rel16_if() // 6100 ffff
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -121143,7 +121143,7 @@ void m68000_device::bsr_rel16_if() // 6100 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -121229,7 +121229,7 @@ void m68000_device::bsr_rel8_if() // 6100 ff00
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -121249,7 +121249,7 @@ void m68000_device::bsr_rel8_if() // 6100 ff00
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -124852,7 +124852,7 @@ void m68000_device::or_w_ais_dd_if() // 8050 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -124925,7 +124925,7 @@ void m68000_device::or_w_aips_dd_if() // 8058 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -125000,7 +125000,7 @@ void m68000_device::or_w_pais_dd_if() // 8060 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -125091,7 +125091,7 @@ void m68000_device::or_w_das_dd_if() // 8068 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -125222,7 +125222,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -125312,7 +125312,7 @@ void m68000_device::or_w_adr16_dd_if() // 8078 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -125424,7 +125424,7 @@ void m68000_device::or_w_adr32_dd_if() // 8079 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -125828,7 +125828,7 @@ void m68000_device::or_l_ais_dd_if() // 8090 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -125852,7 +125852,7 @@ void m68000_device::or_l_ais_dd_if() // 8090 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -125923,7 +125923,7 @@ void m68000_device::or_l_aips_dd_if() // 8098 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -125951,7 +125951,7 @@ void m68000_device::or_l_aips_dd_if() // 8098 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126027,7 +126027,7 @@ void m68000_device::or_l_pais_dd_if() // 80a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126051,7 +126051,7 @@ void m68000_device::or_l_pais_dd_if() // 80a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126144,7 +126144,7 @@ void m68000_device::or_l_das_dd_if() // 80a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126168,7 +126168,7 @@ void m68000_device::or_l_das_dd_if() // 80a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126301,7 +126301,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126325,7 +126325,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126421,7 +126421,7 @@ void m68000_device::or_l_adr16_dd_if() // 80b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126445,7 +126445,7 @@ void m68000_device::or_l_adr16_dd_if() // 80b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126563,7 +126563,7 @@ void m68000_device::or_l_adr32_dd_if() // 80b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -126587,7 +126587,7 @@ void m68000_device::or_l_adr32_dd_if() // 80b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127075,7 +127075,7 @@ dvur2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127100,7 +127100,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127123,7 +127123,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127143,7 +127143,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127164,7 +127164,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127410,7 +127410,7 @@ void m68000_device::divu_w_ais_dd_if() // 80d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127479,7 +127479,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127504,7 +127504,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127527,7 +127527,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127547,7 +127547,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127568,7 +127568,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127818,7 +127818,7 @@ void m68000_device::divu_w_aips_dd_if() // 80d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127887,7 +127887,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127912,7 +127912,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127935,7 +127935,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127955,7 +127955,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -127976,7 +127976,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128228,7 +128228,7 @@ void m68000_device::divu_w_pais_dd_if() // 80e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128297,7 +128297,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128322,7 +128322,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128345,7 +128345,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128365,7 +128365,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128386,7 +128386,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128654,7 +128654,7 @@ void m68000_device::divu_w_das_dd_if() // 80e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128723,7 +128723,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128748,7 +128748,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128771,7 +128771,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128791,7 +128791,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -128812,7 +128812,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129118,7 +129118,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129187,7 +129187,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129212,7 +129212,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129235,7 +129235,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129255,7 +129255,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129276,7 +129276,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129543,7 +129543,7 @@ void m68000_device::divu_w_adr16_dd_if() // 80f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129612,7 +129612,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129637,7 +129637,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129660,7 +129660,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129680,7 +129680,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129701,7 +129701,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -129989,7 +129989,7 @@ void m68000_device::divu_w_adr32_dd_if() // 80f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130058,7 +130058,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130083,7 +130083,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130106,7 +130106,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130126,7 +130126,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130147,7 +130147,7 @@ dvur2:
 			m_inst_substate = 20;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130483,7 +130483,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130508,7 +130508,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130531,7 +130531,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130551,7 +130551,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130572,7 +130572,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130946,7 +130946,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130971,7 +130971,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -130994,7 +130994,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -131014,7 +131014,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -131035,7 +131035,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -131349,7 +131349,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -131374,7 +131374,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -131397,7 +131397,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -131417,7 +131417,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -131438,7 +131438,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -132535,7 +132535,7 @@ void m68000_device::or_w_dd_ais_if() // 8150 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -132585,7 +132585,7 @@ void m68000_device::or_w_dd_ais_if() // 8150 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -132625,7 +132625,7 @@ void m68000_device::or_w_dd_aips_if() // 8158 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -132675,7 +132675,7 @@ void m68000_device::or_w_dd_aips_if() // 8158 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -132717,7 +132717,7 @@ void m68000_device::or_w_dd_pais_if() // 8160 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -132767,7 +132767,7 @@ void m68000_device::or_w_dd_pais_if() // 8160 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -132825,7 +132825,7 @@ void m68000_device::or_w_dd_das_if() // 8168 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -132875,7 +132875,7 @@ void m68000_device::or_w_dd_das_if() // 8168 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -132973,7 +132973,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133023,7 +133023,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133080,7 +133080,7 @@ void m68000_device::or_w_dd_adr16_if() // 8178 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133130,7 +133130,7 @@ void m68000_device::or_w_dd_adr16_if() // 8178 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133209,7 +133209,7 @@ void m68000_device::or_w_dd_adr32_if() // 8179 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133259,7 +133259,7 @@ void m68000_device::or_w_dd_adr32_if() // 8179 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133291,7 +133291,7 @@ void m68000_device::or_l_dd_ais_if() // 8190 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133315,7 +133315,7 @@ void m68000_device::or_l_dd_ais_if() // 8190 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133365,7 +133365,7 @@ void m68000_device::or_l_dd_ais_if() // 8190 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133388,7 +133388,7 @@ void m68000_device::or_l_dd_ais_if() // 8190 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133420,7 +133420,7 @@ void m68000_device::or_l_dd_aips_if() // 8198 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133448,7 +133448,7 @@ void m68000_device::or_l_dd_aips_if() // 8198 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133498,7 +133498,7 @@ void m68000_device::or_l_dd_aips_if() // 8198 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133521,7 +133521,7 @@ void m68000_device::or_l_dd_aips_if() // 8198 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133558,7 +133558,7 @@ void m68000_device::or_l_dd_pais_if() // 81a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133582,7 +133582,7 @@ void m68000_device::or_l_dd_pais_if() // 81a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133632,7 +133632,7 @@ void m68000_device::or_l_dd_pais_if() // 81a0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133655,7 +133655,7 @@ void m68000_device::or_l_dd_pais_if() // 81a0 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133709,7 +133709,7 @@ void m68000_device::or_l_dd_das_if() // 81a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133733,7 +133733,7 @@ void m68000_device::or_l_dd_das_if() // 81a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133783,7 +133783,7 @@ void m68000_device::or_l_dd_das_if() // 81a8 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133806,7 +133806,7 @@ void m68000_device::or_l_dd_das_if() // 81a8 f1f8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133900,7 +133900,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133924,7 +133924,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133974,7 +133974,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -133997,7 +133997,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134054,7 +134054,7 @@ void m68000_device::or_l_dd_adr16_if() // 81b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134078,7 +134078,7 @@ void m68000_device::or_l_dd_adr16_if() // 81b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134128,7 +134128,7 @@ void m68000_device::or_l_dd_adr16_if() // 81b8 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134151,7 +134151,7 @@ void m68000_device::or_l_dd_adr16_if() // 81b8 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134230,7 +134230,7 @@ void m68000_device::or_l_dd_adr32_if() // 81b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134254,7 +134254,7 @@ void m68000_device::or_l_dd_adr32_if() // 81b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134304,7 +134304,7 @@ void m68000_device::or_l_dd_adr32_if() // 81b9 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134327,7 +134327,7 @@ void m68000_device::or_l_dd_adr32_if() // 81b9 f1ff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134414,7 +134414,7 @@ dvur2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134439,7 +134439,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134462,7 +134462,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134482,7 +134482,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134503,7 +134503,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134874,7 +134874,7 @@ void m68000_device::divs_w_ais_dd_if() // 81d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134951,7 +134951,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134976,7 +134976,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -134999,7 +134999,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -135019,7 +135019,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -135040,7 +135040,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -135415,7 +135415,7 @@ void m68000_device::divs_w_aips_dd_if() // 81d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -135492,7 +135492,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -135517,7 +135517,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -135540,7 +135540,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -135560,7 +135560,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -135581,7 +135581,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -135958,7 +135958,7 @@ void m68000_device::divs_w_pais_dd_if() // 81e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136035,7 +136035,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136060,7 +136060,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136083,7 +136083,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136103,7 +136103,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136124,7 +136124,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136517,7 +136517,7 @@ void m68000_device::divs_w_das_dd_if() // 81e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136594,7 +136594,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136619,7 +136619,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136642,7 +136642,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136662,7 +136662,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -136683,7 +136683,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137114,7 +137114,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137191,7 +137191,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137216,7 +137216,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137239,7 +137239,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137259,7 +137259,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137280,7 +137280,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137672,7 +137672,7 @@ void m68000_device::divs_w_adr16_dd_if() // 81f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137749,7 +137749,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137774,7 +137774,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137797,7 +137797,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137817,7 +137817,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -137838,7 +137838,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138251,7 +138251,7 @@ void m68000_device::divs_w_adr32_dd_if() // 81f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138328,7 +138328,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138353,7 +138353,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138376,7 +138376,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138396,7 +138396,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138417,7 +138417,7 @@ dvur2:
 			m_inst_substate = 20;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138886,7 +138886,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138911,7 +138911,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138934,7 +138934,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138954,7 +138954,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -138975,7 +138975,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -139482,7 +139482,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -139507,7 +139507,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -139530,7 +139530,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -139550,7 +139550,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -139571,7 +139571,7 @@ dvur2:
 			m_inst_substate = 18;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -140018,7 +140018,7 @@ dvur2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -140043,7 +140043,7 @@ dvur2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -140066,7 +140066,7 @@ dvur2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -140086,7 +140086,7 @@ dvur2:
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -140107,7 +140107,7 @@ dvur2:
 			m_inst_substate = 16;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -141471,7 +141471,7 @@ void m68000_device::sub_w_ais_dd_if() // 9050 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -141541,7 +141541,7 @@ void m68000_device::sub_w_aips_dd_if() // 9058 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -141613,7 +141613,7 @@ void m68000_device::sub_w_pais_dd_if() // 9060 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -141701,7 +141701,7 @@ void m68000_device::sub_w_das_dd_if() // 9068 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -141827,7 +141827,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -141914,7 +141914,7 @@ void m68000_device::sub_w_adr16_dd_if() // 9078 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142022,7 +142022,7 @@ void m68000_device::sub_w_adr32_dd_if() // 9079 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142463,7 +142463,7 @@ void m68000_device::sub_l_ais_dd_if() // 9090 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142486,7 +142486,7 @@ void m68000_device::sub_l_ais_dd_if() // 9090 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142556,7 +142556,7 @@ void m68000_device::sub_l_aips_dd_if() // 9098 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142582,7 +142582,7 @@ void m68000_device::sub_l_aips_dd_if() // 9098 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142656,7 +142656,7 @@ void m68000_device::sub_l_pais_dd_if() // 90a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142679,7 +142679,7 @@ void m68000_device::sub_l_pais_dd_if() // 90a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142770,7 +142770,7 @@ void m68000_device::sub_l_das_dd_if() // 90a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142793,7 +142793,7 @@ void m68000_device::sub_l_das_dd_if() // 90a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142922,7 +142922,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -142945,7 +142945,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -143038,7 +143038,7 @@ void m68000_device::sub_l_adr16_dd_if() // 90b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -143061,7 +143061,7 @@ void m68000_device::sub_l_adr16_dd_if() // 90b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -143175,7 +143175,7 @@ void m68000_device::sub_l_adr32_dd_if() // 90b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -143198,7 +143198,7 @@ void m68000_device::sub_l_adr32_dd_if() // 90b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -143724,7 +143724,7 @@ void m68000_device::suba_w_ais_ad_if() // 90d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -143800,7 +143800,7 @@ void m68000_device::suba_w_aips_ad_if() // 90d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -143878,7 +143878,7 @@ void m68000_device::suba_w_pais_ad_if() // 90e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -143972,7 +143972,7 @@ void m68000_device::suba_w_das_ad_if() // 90e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -144104,7 +144104,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -144197,7 +144197,7 @@ void m68000_device::suba_w_adr16_ad_if() // 90f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -144311,7 +144311,7 @@ void m68000_device::suba_w_adr32_ad_if() // 90f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145547,7 +145547,7 @@ void m68000_device::subx_w_pais_paid_if() // 9148 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145570,7 +145570,7 @@ void m68000_device::subx_w_pais_paid_if() // 9148 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145617,7 +145617,7 @@ void m68000_device::subx_w_pais_paid_if() // 9148 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145651,7 +145651,7 @@ void m68000_device::sub_w_dd_ais_if() // 9150 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145700,7 +145700,7 @@ void m68000_device::sub_w_dd_ais_if() // 9150 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145738,7 +145738,7 @@ void m68000_device::sub_w_dd_aips_if() // 9158 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145787,7 +145787,7 @@ void m68000_device::sub_w_dd_aips_if() // 9158 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145827,7 +145827,7 @@ void m68000_device::sub_w_dd_pais_if() // 9160 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145876,7 +145876,7 @@ void m68000_device::sub_w_dd_pais_if() // 9160 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145932,7 +145932,7 @@ void m68000_device::sub_w_dd_das_if() // 9168 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -145981,7 +145981,7 @@ void m68000_device::sub_w_dd_das_if() // 9168 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146075,7 +146075,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146124,7 +146124,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146179,7 +146179,7 @@ void m68000_device::sub_w_dd_adr16_if() // 9178 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146228,7 +146228,7 @@ void m68000_device::sub_w_dd_adr16_if() // 9178 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146304,7 +146304,7 @@ void m68000_device::sub_w_dd_adr32_if() // 9179 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146353,7 +146353,7 @@ void m68000_device::sub_w_dd_adr32_if() // 9179 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146440,7 +146440,7 @@ void m68000_device::subx_l_pais_paid_if() // 9188 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146464,7 +146464,7 @@ void m68000_device::subx_l_pais_paid_if() // 9188 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146485,7 +146485,7 @@ void m68000_device::subx_l_pais_paid_if() // 9188 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146510,7 +146510,7 @@ void m68000_device::subx_l_pais_paid_if() // 9188 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146532,7 +146532,7 @@ void m68000_device::subx_l_pais_paid_if() // 9188 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146578,7 +146578,7 @@ void m68000_device::subx_l_pais_paid_if() // 9188 f1f8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146610,7 +146610,7 @@ void m68000_device::sub_l_dd_ais_if() // 9190 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146633,7 +146633,7 @@ void m68000_device::sub_l_dd_ais_if() // 9190 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146683,7 +146683,7 @@ void m68000_device::sub_l_dd_ais_if() // 9190 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146705,7 +146705,7 @@ void m68000_device::sub_l_dd_ais_if() // 9190 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146737,7 +146737,7 @@ void m68000_device::sub_l_dd_aips_if() // 9198 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146763,7 +146763,7 @@ void m68000_device::sub_l_dd_aips_if() // 9198 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146813,7 +146813,7 @@ void m68000_device::sub_l_dd_aips_if() // 9198 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146835,7 +146835,7 @@ void m68000_device::sub_l_dd_aips_if() // 9198 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146871,7 +146871,7 @@ void m68000_device::sub_l_dd_pais_if() // 91a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146894,7 +146894,7 @@ void m68000_device::sub_l_dd_pais_if() // 91a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146944,7 +146944,7 @@ void m68000_device::sub_l_dd_pais_if() // 91a0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -146966,7 +146966,7 @@ void m68000_device::sub_l_dd_pais_if() // 91a0 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147019,7 +147019,7 @@ void m68000_device::sub_l_dd_das_if() // 91a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147042,7 +147042,7 @@ void m68000_device::sub_l_dd_das_if() // 91a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147092,7 +147092,7 @@ void m68000_device::sub_l_dd_das_if() // 91a8 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147114,7 +147114,7 @@ void m68000_device::sub_l_dd_das_if() // 91a8 f1f8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147205,7 +147205,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147228,7 +147228,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147278,7 +147278,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147300,7 +147300,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147355,7 +147355,7 @@ void m68000_device::sub_l_dd_adr16_if() // 91b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147378,7 +147378,7 @@ void m68000_device::sub_l_dd_adr16_if() // 91b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147428,7 +147428,7 @@ void m68000_device::sub_l_dd_adr16_if() // 91b8 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147450,7 +147450,7 @@ void m68000_device::sub_l_dd_adr16_if() // 91b8 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147526,7 +147526,7 @@ void m68000_device::sub_l_dd_adr32_if() // 91b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147549,7 +147549,7 @@ void m68000_device::sub_l_dd_adr32_if() // 91b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147599,7 +147599,7 @@ void m68000_device::sub_l_dd_adr32_if() // 91b9 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147621,7 +147621,7 @@ void m68000_device::sub_l_dd_adr32_if() // 91b9 f1ff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147749,7 +147749,7 @@ void m68000_device::suba_l_ais_ad_if() // 91d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147772,7 +147772,7 @@ void m68000_device::suba_l_ais_ad_if() // 91d0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147840,7 +147840,7 @@ void m68000_device::suba_l_aips_ad_if() // 91d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147866,7 +147866,7 @@ void m68000_device::suba_l_aips_ad_if() // 91d8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147938,7 +147938,7 @@ void m68000_device::suba_l_pais_ad_if() // 91e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -147961,7 +147961,7 @@ void m68000_device::suba_l_pais_ad_if() // 91e0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -148050,7 +148050,7 @@ void m68000_device::suba_l_das_ad_if() // 91e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -148073,7 +148073,7 @@ void m68000_device::suba_l_das_ad_if() // 91e8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -148200,7 +148200,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -148223,7 +148223,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -148314,7 +148314,7 @@ void m68000_device::suba_l_adr16_ad_if() // 91f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -148337,7 +148337,7 @@ void m68000_device::suba_l_adr16_ad_if() // 91f8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -148449,7 +148449,7 @@ void m68000_device::suba_l_adr32_ad_if() // 91f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -148472,7 +148472,7 @@ void m68000_device::suba_l_adr32_ad_if() // 91f9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -149874,7 +149874,7 @@ void m68000_device::cmp_w_ais_dd_if() // b050 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -149943,7 +149943,7 @@ void m68000_device::cmp_w_aips_dd_if() // b058 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -150014,7 +150014,7 @@ void m68000_device::cmp_w_pais_dd_if() // b060 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -150101,7 +150101,7 @@ void m68000_device::cmp_w_das_dd_if() // b068 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -150226,7 +150226,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -150312,7 +150312,7 @@ void m68000_device::cmp_w_adr16_dd_if() // b078 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -150419,7 +150419,7 @@ void m68000_device::cmp_w_adr32_dd_if() // b079 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -150848,7 +150848,7 @@ void m68000_device::cmp_l_ais_dd_if() // b090 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -150871,7 +150871,7 @@ void m68000_device::cmp_l_ais_dd_if() // b090 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -150939,7 +150939,7 @@ void m68000_device::cmp_l_aips_dd_if() // b098 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -150965,7 +150965,7 @@ void m68000_device::cmp_l_aips_dd_if() // b098 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151037,7 +151037,7 @@ void m68000_device::cmp_l_pais_dd_if() // b0a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151060,7 +151060,7 @@ void m68000_device::cmp_l_pais_dd_if() // b0a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151149,7 +151149,7 @@ void m68000_device::cmp_l_das_dd_if() // b0a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151172,7 +151172,7 @@ void m68000_device::cmp_l_das_dd_if() // b0a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151299,7 +151299,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151322,7 +151322,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151413,7 +151413,7 @@ void m68000_device::cmp_l_adr16_dd_if() // b0b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151436,7 +151436,7 @@ void m68000_device::cmp_l_adr16_dd_if() // b0b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151548,7 +151548,7 @@ void m68000_device::cmp_l_adr32_dd_if() // b0b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -151571,7 +151571,7 @@ void m68000_device::cmp_l_adr32_dd_if() // b0b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -152083,7 +152083,7 @@ void m68000_device::cmpa_w_ais_ad_if() // b0d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -152157,7 +152157,7 @@ void m68000_device::cmpa_w_aips_ad_if() // b0d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -152233,7 +152233,7 @@ void m68000_device::cmpa_w_pais_ad_if() // b0e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -152325,7 +152325,7 @@ void m68000_device::cmpa_w_das_ad_if() // b0e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -152455,7 +152455,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -152546,7 +152546,7 @@ void m68000_device::cmpa_w_adr16_ad_if() // b0f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -152658,7 +152658,7 @@ void m68000_device::cmpa_w_adr32_ad_if() // b0f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -153885,7 +153885,7 @@ void m68000_device::cmpm_w_aips_aipd_if() // b148 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -153908,7 +153908,7 @@ void m68000_device::cmpm_w_aips_aipd_if() // b148 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -153971,7 +153971,7 @@ void m68000_device::eor_w_dd_ais_if() // b150 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154021,7 +154021,7 @@ void m68000_device::eor_w_dd_ais_if() // b150 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154061,7 +154061,7 @@ void m68000_device::eor_w_dd_aips_if() // b158 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154111,7 +154111,7 @@ void m68000_device::eor_w_dd_aips_if() // b158 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154153,7 +154153,7 @@ void m68000_device::eor_w_dd_pais_if() // b160 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154203,7 +154203,7 @@ void m68000_device::eor_w_dd_pais_if() // b160 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154261,7 +154261,7 @@ void m68000_device::eor_w_dd_das_if() // b168 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154311,7 +154311,7 @@ void m68000_device::eor_w_dd_das_if() // b168 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154409,7 +154409,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154459,7 +154459,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154516,7 +154516,7 @@ void m68000_device::eor_w_dd_adr16_if() // b178 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154566,7 +154566,7 @@ void m68000_device::eor_w_dd_adr16_if() // b178 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154645,7 +154645,7 @@ void m68000_device::eor_w_dd_adr32_if() // b179 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154695,7 +154695,7 @@ void m68000_device::eor_w_dd_adr32_if() // b179 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154781,7 +154781,7 @@ void m68000_device::cmpm_l_aips_aipd_if() // b188 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154802,7 +154802,7 @@ void m68000_device::cmpm_l_aips_aipd_if() // b188 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154825,7 +154825,7 @@ void m68000_device::cmpm_l_aips_aipd_if() // b188 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154846,7 +154846,7 @@ void m68000_device::cmpm_l_aips_aipd_if() // b188 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154910,7 +154910,7 @@ void m68000_device::eor_l_dd_ais_if() // b190 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154934,7 +154934,7 @@ void m68000_device::eor_l_dd_ais_if() // b190 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -154984,7 +154984,7 @@ void m68000_device::eor_l_dd_ais_if() // b190 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155007,7 +155007,7 @@ void m68000_device::eor_l_dd_ais_if() // b190 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155039,7 +155039,7 @@ void m68000_device::eor_l_dd_aips_if() // b198 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155067,7 +155067,7 @@ void m68000_device::eor_l_dd_aips_if() // b198 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155117,7 +155117,7 @@ void m68000_device::eor_l_dd_aips_if() // b198 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155140,7 +155140,7 @@ void m68000_device::eor_l_dd_aips_if() // b198 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155177,7 +155177,7 @@ void m68000_device::eor_l_dd_pais_if() // b1a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155201,7 +155201,7 @@ void m68000_device::eor_l_dd_pais_if() // b1a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155251,7 +155251,7 @@ void m68000_device::eor_l_dd_pais_if() // b1a0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155274,7 +155274,7 @@ void m68000_device::eor_l_dd_pais_if() // b1a0 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155328,7 +155328,7 @@ void m68000_device::eor_l_dd_das_if() // b1a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155352,7 +155352,7 @@ void m68000_device::eor_l_dd_das_if() // b1a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155402,7 +155402,7 @@ void m68000_device::eor_l_dd_das_if() // b1a8 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155425,7 +155425,7 @@ void m68000_device::eor_l_dd_das_if() // b1a8 f1f8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155519,7 +155519,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155543,7 +155543,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155593,7 +155593,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155616,7 +155616,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155673,7 +155673,7 @@ void m68000_device::eor_l_dd_adr16_if() // b1b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155697,7 +155697,7 @@ void m68000_device::eor_l_dd_adr16_if() // b1b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155747,7 +155747,7 @@ void m68000_device::eor_l_dd_adr16_if() // b1b8 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155770,7 +155770,7 @@ void m68000_device::eor_l_dd_adr16_if() // b1b8 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155849,7 +155849,7 @@ void m68000_device::eor_l_dd_adr32_if() // b1b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155873,7 +155873,7 @@ void m68000_device::eor_l_dd_adr32_if() // b1b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155923,7 +155923,7 @@ void m68000_device::eor_l_dd_adr32_if() // b1b9 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -155946,7 +155946,7 @@ void m68000_device::eor_l_dd_adr32_if() // b1b9 f1ff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156070,7 +156070,7 @@ void m68000_device::cmpa_l_ais_ad_if() // b1d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156093,7 +156093,7 @@ void m68000_device::cmpa_l_ais_ad_if() // b1d0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156161,7 +156161,7 @@ void m68000_device::cmpa_l_aips_ad_if() // b1d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156187,7 +156187,7 @@ void m68000_device::cmpa_l_aips_ad_if() // b1d8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156259,7 +156259,7 @@ void m68000_device::cmpa_l_pais_ad_if() // b1e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156282,7 +156282,7 @@ void m68000_device::cmpa_l_pais_ad_if() // b1e0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156371,7 +156371,7 @@ void m68000_device::cmpa_l_das_ad_if() // b1e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156394,7 +156394,7 @@ void m68000_device::cmpa_l_das_ad_if() // b1e8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156521,7 +156521,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156544,7 +156544,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156635,7 +156635,7 @@ void m68000_device::cmpa_l_adr16_ad_if() // b1f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156658,7 +156658,7 @@ void m68000_device::cmpa_l_adr16_ad_if() // b1f8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156770,7 +156770,7 @@ void m68000_device::cmpa_l_adr32_ad_if() // b1f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -156793,7 +156793,7 @@ void m68000_device::cmpa_l_adr32_ad_if() // b1f9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -158200,7 +158200,7 @@ void m68000_device::and_w_ais_dd_if() // c050 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -158273,7 +158273,7 @@ void m68000_device::and_w_aips_dd_if() // c058 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -158348,7 +158348,7 @@ void m68000_device::and_w_pais_dd_if() // c060 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -158439,7 +158439,7 @@ void m68000_device::and_w_das_dd_if() // c068 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -158570,7 +158570,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -158660,7 +158660,7 @@ void m68000_device::and_w_adr16_dd_if() // c078 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -158772,7 +158772,7 @@ void m68000_device::and_w_adr32_dd_if() // c079 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159176,7 +159176,7 @@ void m68000_device::and_l_ais_dd_if() // c090 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159200,7 +159200,7 @@ void m68000_device::and_l_ais_dd_if() // c090 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159271,7 +159271,7 @@ void m68000_device::and_l_aips_dd_if() // c098 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159299,7 +159299,7 @@ void m68000_device::and_l_aips_dd_if() // c098 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159375,7 +159375,7 @@ void m68000_device::and_l_pais_dd_if() // c0a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159399,7 +159399,7 @@ void m68000_device::and_l_pais_dd_if() // c0a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159492,7 +159492,7 @@ void m68000_device::and_l_das_dd_if() // c0a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159516,7 +159516,7 @@ void m68000_device::and_l_das_dd_if() // c0a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159649,7 +159649,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159673,7 +159673,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159769,7 +159769,7 @@ void m68000_device::and_l_adr16_dd_if() // c0b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159793,7 +159793,7 @@ void m68000_device::and_l_adr16_dd_if() // c0b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159911,7 +159911,7 @@ void m68000_device::and_l_adr32_dd_if() // c0b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -159935,7 +159935,7 @@ void m68000_device::and_l_adr32_dd_if() // c0b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -160457,7 +160457,7 @@ void m68000_device::mulu_w_ais_dd_if() // c0d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -160564,7 +160564,7 @@ void m68000_device::mulu_w_aips_dd_if() // c0d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -160673,7 +160673,7 @@ void m68000_device::mulu_w_pais_dd_if() // c0e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -160798,7 +160798,7 @@ void m68000_device::mulu_w_das_dd_if() // c0e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -160961,7 +160961,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -161085,7 +161085,7 @@ void m68000_device::mulu_w_adr16_dd_if() // c0f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -161230,7 +161230,7 @@ void m68000_device::mulu_w_adr32_dd_if() // c0f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -162660,7 +162660,7 @@ void m68000_device::and_w_dd_ais_if() // c150 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -162710,7 +162710,7 @@ void m68000_device::and_w_dd_ais_if() // c150 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -162750,7 +162750,7 @@ void m68000_device::and_w_dd_aips_if() // c158 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -162800,7 +162800,7 @@ void m68000_device::and_w_dd_aips_if() // c158 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -162842,7 +162842,7 @@ void m68000_device::and_w_dd_pais_if() // c160 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -162892,7 +162892,7 @@ void m68000_device::and_w_dd_pais_if() // c160 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -162950,7 +162950,7 @@ void m68000_device::and_w_dd_das_if() // c168 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163000,7 +163000,7 @@ void m68000_device::and_w_dd_das_if() // c168 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163098,7 +163098,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163148,7 +163148,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163205,7 +163205,7 @@ void m68000_device::and_w_dd_adr16_if() // c178 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163255,7 +163255,7 @@ void m68000_device::and_w_dd_adr16_if() // c178 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163334,7 +163334,7 @@ void m68000_device::and_w_dd_adr32_if() // c179 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163384,7 +163384,7 @@ void m68000_device::and_w_dd_adr32_if() // c179 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163460,7 +163460,7 @@ void m68000_device::and_l_dd_ais_if() // c190 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163484,7 +163484,7 @@ void m68000_device::and_l_dd_ais_if() // c190 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163534,7 +163534,7 @@ void m68000_device::and_l_dd_ais_if() // c190 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163557,7 +163557,7 @@ void m68000_device::and_l_dd_ais_if() // c190 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163589,7 +163589,7 @@ void m68000_device::and_l_dd_aips_if() // c198 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163617,7 +163617,7 @@ void m68000_device::and_l_dd_aips_if() // c198 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163667,7 +163667,7 @@ void m68000_device::and_l_dd_aips_if() // c198 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163690,7 +163690,7 @@ void m68000_device::and_l_dd_aips_if() // c198 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163727,7 +163727,7 @@ void m68000_device::and_l_dd_pais_if() // c1a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163751,7 +163751,7 @@ void m68000_device::and_l_dd_pais_if() // c1a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163801,7 +163801,7 @@ void m68000_device::and_l_dd_pais_if() // c1a0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163824,7 +163824,7 @@ void m68000_device::and_l_dd_pais_if() // c1a0 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163878,7 +163878,7 @@ void m68000_device::and_l_dd_das_if() // c1a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163902,7 +163902,7 @@ void m68000_device::and_l_dd_das_if() // c1a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163952,7 +163952,7 @@ void m68000_device::and_l_dd_das_if() // c1a8 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -163975,7 +163975,7 @@ void m68000_device::and_l_dd_das_if() // c1a8 f1f8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164069,7 +164069,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164093,7 +164093,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164143,7 +164143,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164166,7 +164166,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164223,7 +164223,7 @@ void m68000_device::and_l_dd_adr16_if() // c1b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164247,7 +164247,7 @@ void m68000_device::and_l_dd_adr16_if() // c1b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164297,7 +164297,7 @@ void m68000_device::and_l_dd_adr16_if() // c1b8 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164320,7 +164320,7 @@ void m68000_device::and_l_dd_adr16_if() // c1b8 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164399,7 +164399,7 @@ void m68000_device::and_l_dd_adr32_if() // c1b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164423,7 +164423,7 @@ void m68000_device::and_l_dd_adr32_if() // c1b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164473,7 +164473,7 @@ void m68000_device::and_l_dd_adr32_if() // c1b9 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164496,7 +164496,7 @@ void m68000_device::and_l_dd_adr32_if() // c1b9 f1ff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164618,7 +164618,7 @@ void m68000_device::muls_w_ais_dd_if() // c1d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164734,7 +164734,7 @@ void m68000_device::muls_w_aips_dd_if() // c1d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164852,7 +164852,7 @@ void m68000_device::muls_w_pais_dd_if() // c1e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -164986,7 +164986,7 @@ void m68000_device::muls_w_das_dd_if() // c1e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -165158,7 +165158,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -165291,7 +165291,7 @@ void m68000_device::muls_w_adr16_dd_if() // c1f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -165445,7 +165445,7 @@ void m68000_device::muls_w_adr32_dd_if() // c1f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -166965,7 +166965,7 @@ void m68000_device::add_w_ais_dd_if() // d050 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -167035,7 +167035,7 @@ void m68000_device::add_w_aips_dd_if() // d058 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -167107,7 +167107,7 @@ void m68000_device::add_w_pais_dd_if() // d060 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -167195,7 +167195,7 @@ void m68000_device::add_w_das_dd_if() // d068 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -167321,7 +167321,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -167408,7 +167408,7 @@ void m68000_device::add_w_adr16_dd_if() // d078 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -167516,7 +167516,7 @@ void m68000_device::add_w_adr32_dd_if() // d079 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -167957,7 +167957,7 @@ void m68000_device::add_l_ais_dd_if() // d090 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -167980,7 +167980,7 @@ void m68000_device::add_l_ais_dd_if() // d090 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168050,7 +168050,7 @@ void m68000_device::add_l_aips_dd_if() // d098 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168076,7 +168076,7 @@ void m68000_device::add_l_aips_dd_if() // d098 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168150,7 +168150,7 @@ void m68000_device::add_l_pais_dd_if() // d0a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168173,7 +168173,7 @@ void m68000_device::add_l_pais_dd_if() // d0a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168264,7 +168264,7 @@ void m68000_device::add_l_das_dd_if() // d0a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168287,7 +168287,7 @@ void m68000_device::add_l_das_dd_if() // d0a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168416,7 +168416,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168439,7 +168439,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168532,7 +168532,7 @@ void m68000_device::add_l_adr16_dd_if() // d0b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168555,7 +168555,7 @@ void m68000_device::add_l_adr16_dd_if() // d0b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168669,7 +168669,7 @@ void m68000_device::add_l_adr32_dd_if() // d0b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -168692,7 +168692,7 @@ void m68000_device::add_l_adr32_dd_if() // d0b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -169218,7 +169218,7 @@ void m68000_device::adda_w_ais_ad_if() // d0d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -169294,7 +169294,7 @@ void m68000_device::adda_w_aips_ad_if() // d0d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -169372,7 +169372,7 @@ void m68000_device::adda_w_pais_ad_if() // d0e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -169466,7 +169466,7 @@ void m68000_device::adda_w_das_ad_if() // d0e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -169598,7 +169598,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -169691,7 +169691,7 @@ void m68000_device::adda_w_adr16_ad_if() // d0f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -169805,7 +169805,7 @@ void m68000_device::adda_w_adr32_ad_if() // d0f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171049,7 +171049,7 @@ void m68000_device::addx_w_pais_paid_if() // d148 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171073,7 +171073,7 @@ void m68000_device::addx_w_pais_paid_if() // d148 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171121,7 +171121,7 @@ void m68000_device::addx_w_pais_paid_if() // d148 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171155,7 +171155,7 @@ void m68000_device::add_w_dd_ais_if() // d150 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171204,7 +171204,7 @@ void m68000_device::add_w_dd_ais_if() // d150 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171242,7 +171242,7 @@ void m68000_device::add_w_dd_aips_if() // d158 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171291,7 +171291,7 @@ void m68000_device::add_w_dd_aips_if() // d158 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171331,7 +171331,7 @@ void m68000_device::add_w_dd_pais_if() // d160 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171380,7 +171380,7 @@ void m68000_device::add_w_dd_pais_if() // d160 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171436,7 +171436,7 @@ void m68000_device::add_w_dd_das_if() // d168 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171485,7 +171485,7 @@ void m68000_device::add_w_dd_das_if() // d168 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171579,7 +171579,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171628,7 +171628,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171683,7 +171683,7 @@ void m68000_device::add_w_dd_adr16_if() // d178 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171732,7 +171732,7 @@ void m68000_device::add_w_dd_adr16_if() // d178 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171808,7 +171808,7 @@ void m68000_device::add_w_dd_adr32_if() // d179 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171857,7 +171857,7 @@ void m68000_device::add_w_dd_adr32_if() // d179 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171948,7 +171948,7 @@ void m68000_device::addx_l_pais_paid_if() // d188 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171973,7 +171973,7 @@ void m68000_device::addx_l_pais_paid_if() // d188 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -171995,7 +171995,7 @@ void m68000_device::addx_l_pais_paid_if() // d188 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172020,7 +172020,7 @@ void m68000_device::addx_l_pais_paid_if() // d188 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172043,7 +172043,7 @@ void m68000_device::addx_l_pais_paid_if() // d188 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172090,7 +172090,7 @@ void m68000_device::addx_l_pais_paid_if() // d188 f1f8
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172122,7 +172122,7 @@ void m68000_device::add_l_dd_ais_if() // d190 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172145,7 +172145,7 @@ void m68000_device::add_l_dd_ais_if() // d190 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172195,7 +172195,7 @@ void m68000_device::add_l_dd_ais_if() // d190 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172217,7 +172217,7 @@ void m68000_device::add_l_dd_ais_if() // d190 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172249,7 +172249,7 @@ void m68000_device::add_l_dd_aips_if() // d198 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172275,7 +172275,7 @@ void m68000_device::add_l_dd_aips_if() // d198 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172325,7 +172325,7 @@ void m68000_device::add_l_dd_aips_if() // d198 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172347,7 +172347,7 @@ void m68000_device::add_l_dd_aips_if() // d198 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172383,7 +172383,7 @@ void m68000_device::add_l_dd_pais_if() // d1a0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172406,7 +172406,7 @@ void m68000_device::add_l_dd_pais_if() // d1a0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172456,7 +172456,7 @@ void m68000_device::add_l_dd_pais_if() // d1a0 f1f8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172478,7 +172478,7 @@ void m68000_device::add_l_dd_pais_if() // d1a0 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172531,7 +172531,7 @@ void m68000_device::add_l_dd_das_if() // d1a8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172554,7 +172554,7 @@ void m68000_device::add_l_dd_das_if() // d1a8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172604,7 +172604,7 @@ void m68000_device::add_l_dd_das_if() // d1a8 f1f8
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172626,7 +172626,7 @@ void m68000_device::add_l_dd_das_if() // d1a8 f1f8
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172717,7 +172717,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172740,7 +172740,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172790,7 +172790,7 @@ adsl2:
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172812,7 +172812,7 @@ adsl2:
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172867,7 +172867,7 @@ void m68000_device::add_l_dd_adr16_if() // d1b8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172890,7 +172890,7 @@ void m68000_device::add_l_dd_adr16_if() // d1b8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172940,7 +172940,7 @@ void m68000_device::add_l_dd_adr16_if() // d1b8 f1ff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -172962,7 +172962,7 @@ void m68000_device::add_l_dd_adr16_if() // d1b8 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173038,7 +173038,7 @@ void m68000_device::add_l_dd_adr32_if() // d1b9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173061,7 +173061,7 @@ void m68000_device::add_l_dd_adr32_if() // d1b9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173111,7 +173111,7 @@ void m68000_device::add_l_dd_adr32_if() // d1b9 f1ff
 			m_inst_substate = 12;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173133,7 +173133,7 @@ void m68000_device::add_l_dd_adr32_if() // d1b9 f1ff
 			m_inst_substate = 14;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173261,7 +173261,7 @@ void m68000_device::adda_l_ais_ad_if() // d1d0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173284,7 +173284,7 @@ void m68000_device::adda_l_ais_ad_if() // d1d0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173352,7 +173352,7 @@ void m68000_device::adda_l_aips_ad_if() // d1d8 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173378,7 +173378,7 @@ void m68000_device::adda_l_aips_ad_if() // d1d8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173450,7 +173450,7 @@ void m68000_device::adda_l_pais_ad_if() // d1e0 f1f8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173473,7 +173473,7 @@ void m68000_device::adda_l_pais_ad_if() // d1e0 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173562,7 +173562,7 @@ void m68000_device::adda_l_das_ad_if() // d1e8 f1f8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173585,7 +173585,7 @@ void m68000_device::adda_l_das_ad_if() // d1e8 f1f8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173712,7 +173712,7 @@ adsl2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173735,7 +173735,7 @@ adsl2:
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173826,7 +173826,7 @@ void m68000_device::adda_l_adr16_ad_if() // d1f8 f1ff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173849,7 +173849,7 @@ void m68000_device::adda_l_adr16_ad_if() // d1f8 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173961,7 +173961,7 @@ void m68000_device::adda_l_adr32_ad_if() // d1f9 f1ff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -173984,7 +173984,7 @@ void m68000_device::adda_l_adr32_ad_if() // d1f9 f1ff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176026,7 +176026,7 @@ void m68000_device::asr_ais_if() // e0d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176080,7 +176080,7 @@ void m68000_device::asr_ais_if() // e0d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176118,7 +176118,7 @@ void m68000_device::asr_aips_if() // e0d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176172,7 +176172,7 @@ void m68000_device::asr_aips_if() // e0d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176212,7 +176212,7 @@ void m68000_device::asr_pais_if() // e0e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176266,7 +176266,7 @@ void m68000_device::asr_pais_if() // e0e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176322,7 +176322,7 @@ void m68000_device::asr_das_if() // e0e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176376,7 +176376,7 @@ void m68000_device::asr_das_if() // e0e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176470,7 +176470,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176524,7 +176524,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176579,7 +176579,7 @@ void m68000_device::asr_adr16_if() // e0f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176633,7 +176633,7 @@ void m68000_device::asr_adr16_if() // e0f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176709,7 +176709,7 @@ void m68000_device::asr_adr32_if() // e0f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -176763,7 +176763,7 @@ void m68000_device::asr_adr32_if() // e0f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178425,7 +178425,7 @@ void m68000_device::asl_ais_if() // e1d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178479,7 +178479,7 @@ void m68000_device::asl_ais_if() // e1d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178517,7 +178517,7 @@ void m68000_device::asl_aips_if() // e1d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178571,7 +178571,7 @@ void m68000_device::asl_aips_if() // e1d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178611,7 +178611,7 @@ void m68000_device::asl_pais_if() // e1e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178665,7 +178665,7 @@ void m68000_device::asl_pais_if() // e1e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178721,7 +178721,7 @@ void m68000_device::asl_das_if() // e1e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178775,7 +178775,7 @@ void m68000_device::asl_das_if() // e1e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178869,7 +178869,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178923,7 +178923,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -178978,7 +178978,7 @@ void m68000_device::asl_adr16_if() // e1f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179032,7 +179032,7 @@ void m68000_device::asl_adr16_if() // e1f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179108,7 +179108,7 @@ void m68000_device::asl_adr32_if() // e1f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179162,7 +179162,7 @@ void m68000_device::asl_adr32_if() // e1f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179196,7 +179196,7 @@ void m68000_device::lsr_ais_if() // e2d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179250,7 +179250,7 @@ void m68000_device::lsr_ais_if() // e2d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179288,7 +179288,7 @@ void m68000_device::lsr_aips_if() // e2d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179342,7 +179342,7 @@ void m68000_device::lsr_aips_if() // e2d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179382,7 +179382,7 @@ void m68000_device::lsr_pais_if() // e2e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179436,7 +179436,7 @@ void m68000_device::lsr_pais_if() // e2e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179492,7 +179492,7 @@ void m68000_device::lsr_das_if() // e2e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179546,7 +179546,7 @@ void m68000_device::lsr_das_if() // e2e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179640,7 +179640,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179694,7 +179694,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179749,7 +179749,7 @@ void m68000_device::lsr_adr16_if() // e2f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179803,7 +179803,7 @@ void m68000_device::lsr_adr16_if() // e2f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179879,7 +179879,7 @@ void m68000_device::lsr_adr32_if() // e2f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179933,7 +179933,7 @@ void m68000_device::lsr_adr32_if() // e2f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -179968,7 +179968,7 @@ void m68000_device::lsl_ais_if() // e3d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180023,7 +180023,7 @@ void m68000_device::lsl_ais_if() // e3d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180063,7 +180063,7 @@ void m68000_device::lsl_aips_if() // e3d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180118,7 +180118,7 @@ void m68000_device::lsl_aips_if() // e3d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180160,7 +180160,7 @@ void m68000_device::lsl_pais_if() // e3e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180215,7 +180215,7 @@ void m68000_device::lsl_pais_if() // e3e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180273,7 +180273,7 @@ void m68000_device::lsl_das_if() // e3e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180328,7 +180328,7 @@ void m68000_device::lsl_das_if() // e3e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180426,7 +180426,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180481,7 +180481,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180538,7 +180538,7 @@ void m68000_device::lsl_adr16_if() // e3f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180593,7 +180593,7 @@ void m68000_device::lsl_adr16_if() // e3f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180672,7 +180672,7 @@ void m68000_device::lsl_adr32_if() // e3f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180727,7 +180727,7 @@ void m68000_device::lsl_adr32_if() // e3f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180761,7 +180761,7 @@ void m68000_device::roxr_ais_if() // e4d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180815,7 +180815,7 @@ void m68000_device::roxr_ais_if() // e4d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180853,7 +180853,7 @@ void m68000_device::roxr_aips_if() // e4d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180907,7 +180907,7 @@ void m68000_device::roxr_aips_if() // e4d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -180947,7 +180947,7 @@ void m68000_device::roxr_pais_if() // e4e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181001,7 +181001,7 @@ void m68000_device::roxr_pais_if() // e4e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181057,7 +181057,7 @@ void m68000_device::roxr_das_if() // e4e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181111,7 +181111,7 @@ void m68000_device::roxr_das_if() // e4e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181205,7 +181205,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181259,7 +181259,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181314,7 +181314,7 @@ void m68000_device::roxr_adr16_if() // e4f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181368,7 +181368,7 @@ void m68000_device::roxr_adr16_if() // e4f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181444,7 +181444,7 @@ void m68000_device::roxr_adr32_if() // e4f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181498,7 +181498,7 @@ void m68000_device::roxr_adr32_if() // e4f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181532,7 +181532,7 @@ void m68000_device::roxl_ais_if() // e5d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181586,7 +181586,7 @@ void m68000_device::roxl_ais_if() // e5d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181624,7 +181624,7 @@ void m68000_device::roxl_aips_if() // e5d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181678,7 +181678,7 @@ void m68000_device::roxl_aips_if() // e5d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181718,7 +181718,7 @@ void m68000_device::roxl_pais_if() // e5e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181772,7 +181772,7 @@ void m68000_device::roxl_pais_if() // e5e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181828,7 +181828,7 @@ void m68000_device::roxl_das_if() // e5e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181882,7 +181882,7 @@ void m68000_device::roxl_das_if() // e5e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -181976,7 +181976,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182030,7 +182030,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182085,7 +182085,7 @@ void m68000_device::roxl_adr16_if() // e5f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182139,7 +182139,7 @@ void m68000_device::roxl_adr16_if() // e5f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182215,7 +182215,7 @@ void m68000_device::roxl_adr32_if() // e5f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182269,7 +182269,7 @@ void m68000_device::roxl_adr32_if() // e5f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182303,7 +182303,7 @@ void m68000_device::ror_ais_if() // e6d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182357,7 +182357,7 @@ void m68000_device::ror_ais_if() // e6d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182395,7 +182395,7 @@ void m68000_device::ror_aips_if() // e6d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182449,7 +182449,7 @@ void m68000_device::ror_aips_if() // e6d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182489,7 +182489,7 @@ void m68000_device::ror_pais_if() // e6e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182543,7 +182543,7 @@ void m68000_device::ror_pais_if() // e6e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182599,7 +182599,7 @@ void m68000_device::ror_das_if() // e6e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182653,7 +182653,7 @@ void m68000_device::ror_das_if() // e6e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182747,7 +182747,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182801,7 +182801,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182856,7 +182856,7 @@ void m68000_device::ror_adr16_if() // e6f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182910,7 +182910,7 @@ void m68000_device::ror_adr16_if() // e6f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -182986,7 +182986,7 @@ void m68000_device::ror_adr32_if() // e6f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183040,7 +183040,7 @@ void m68000_device::ror_adr32_if() // e6f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183074,7 +183074,7 @@ void m68000_device::rol_ais_if() // e7d0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183128,7 +183128,7 @@ void m68000_device::rol_ais_if() // e7d0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183166,7 +183166,7 @@ void m68000_device::rol_aips_if() // e7d8 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183220,7 +183220,7 @@ void m68000_device::rol_aips_if() // e7d8 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183260,7 +183260,7 @@ void m68000_device::rol_pais_if() // e7e0 fff8
 			m_inst_substate = 2;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183314,7 +183314,7 @@ void m68000_device::rol_pais_if() // e7e0 fff8
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183370,7 +183370,7 @@ void m68000_device::rol_das_if() // e7e8 fff8
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183424,7 +183424,7 @@ void m68000_device::rol_das_if() // e7e8 fff8
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183518,7 +183518,7 @@ adsw2:
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183572,7 +183572,7 @@ adsw2:
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183627,7 +183627,7 @@ void m68000_device::rol_adr16_if() // e7f8 ffff
 			m_inst_substate = 4;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183681,7 +183681,7 @@ void m68000_device::rol_adr16_if() // e7f8 ffff
 			m_inst_substate = 8;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183757,7 +183757,7 @@ void m68000_device::rol_adr32_if() // e7f9 ffff
 			m_inst_substate = 6;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;
@@ -183811,7 +183811,7 @@ void m68000_device::rol_adr32_if() // e7f9 ffff
 			m_inst_substate = 10;
 		return;
 	}
-	if(m_aob & 1) {
+	if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {
 		m_icount -= 4;
 		m_inst_state = S_ADDRESS_ERROR;
 		return;

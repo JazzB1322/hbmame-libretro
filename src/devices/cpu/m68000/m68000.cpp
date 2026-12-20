@@ -4,6 +4,7 @@
 #include "emu.h"
 #include "m68000.h"
 #include "m68kdasm.h"
+#include "psarcade_compatibility.h"
 
 DEFINE_DEVICE_TYPE(M68000,      m68000_device,      "m68000",       "Motorola MC68000")
 
@@ -220,6 +221,12 @@ void m68000_device::default_autovectors_map(address_map &map)
 
 void m68000_device::device_start()
 {
+	const std::string_view game(machine().system().name);
+	m_psarcade_relaxed_data_alignment =
+		type() == M68000 && std::string_view(tag()) == ":maincpu" &&
+		psarcade_compatibility::relaxed_data_alignment(game);
+	if (m_psarcade_relaxed_data_alignment)
+		logerror("PSArcade compatibility: relaxed noncritical data alignment for %s\n", machine().system().name);
 	init_decode_table();
 
 	m_cmpild_instr_callback.resolve();

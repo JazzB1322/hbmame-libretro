@@ -2236,7 +2236,10 @@ def generate_source_from_code(code, gen_mode):
                 if is_interrupt_vector_lookup:
                     source.append("\tend_interrupt_vector_lookup();")
                 if not ci[3] and (ci[2] != 2 or not (gen_mode & GEN.m68008)):
-                    source.append("\tif(m_aob & 1) {")
+                    if ci[2] == 1 and not ci[8] and not (gen_mode & (GEN.mcu | GEN.m68008)):
+                        source.append("\tif((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {")
+                    else:
+                        source.append("\tif(m_aob & 1) {")
                     source.append("\t\tm_icount -= 4;")
                     source.append("\t\tm_inst_state = %s;" % ("S_DOUBLE_FAULT" if ci[8] else "S_ADDRESS_ERROR"));
                     if not (gen_mode & GEN.full):

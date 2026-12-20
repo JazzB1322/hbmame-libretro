@@ -166,6 +166,8 @@ protected:
 
 	bool m_disable_spaces;
 	bool m_disable_specifics;
+	// Per-title PSArcade data alignment compatibility; strict by default.
+	bool m_psarcade_relaxed_data_alignment = false;
 
 	// Internal processor state, in inverse size order
 

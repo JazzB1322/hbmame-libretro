@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "relaxed_noncritical_data_alignment_v1": {
+      "games": [
+        "mslugxctme01",
+        "mslugxctme02",
+        "mslugxctme03",
+        "mslugxctme04",
+        "mslugxctme06",
+        "mslugxctme07",
+        "mslugxctme09",
+        "mslugxctme10",
+        "mslugxctme12",
+        "mslugxctme13",
+        "mslugxctme14"
+      ]
+    }
+  }
+}
