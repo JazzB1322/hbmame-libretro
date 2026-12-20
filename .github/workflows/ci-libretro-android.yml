@@ -114,7 +114,7 @@ jobs:
           anchor = '                    source.append("\\tif(m_aob & 1) {")'
           guard = (
               '                    if ci[2] == 1 and not ci[8] and not (gen_mode & (GEN.mcu | GEN.m68008)):\n'
-              '                        source.append("\\tif((m_aob & 1) && !m_psarcade_relaxed_data_alignment) {")\n'
+              '                        source.append("\\tif((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {")\n'
               '                    else:\n'
               '                        source.append("\\tif(m_aob & 1) {")'
           )
@@ -125,7 +125,7 @@ jobs:
           # HBMAME may carry edits to checked-in generated files, so transplant
           # only verified guard changes instead of replacing those files.
           old_check = 'if(m_aob & 1) {'
-          new_check = 'if((m_aob & 1) && !m_psarcade_relaxed_data_alignment) {'
+          new_check = 'if((m_aob & 1) && (!m_psarcade_relaxed_data_alignment || (m_base_ssw & SSW_CRITICAL) || m_inst_state < S_first_instruction)) {'
           signature = re.compile(r'^\s*void\s+m68000_device::([A-Za-z_]\w*)\s*\(')
 
           def split_handlers(text):
@@ -145,12 +145,18 @@ jobs:
           def guard_positions(lines, bounds, guard):
               return [i for i in range(*bounds) if lines[i].strip() == guard]
 
+          def relevant(line):
+              # Python versions print enum values differently in generated
+              # ALU annotations. Keep all C++ and any continued comments.
+              line = line.strip()
+              return line and not (line.startswith('// alu ') and not line.endswith(chr(92)))
+
           def context(lines, position, bounds):
               # Preserve the handler's instruction / access sequence, not just
               # the wording of a common guard. Ignore indentation and blanks.
               start, end = bounds
-              before = [x.strip() for x in lines[max(start, position - 20):position] if x.strip()]
-              after = [x.strip() for x in lines[position + 1:min(end, position + 12)] if x.strip()]
+              before = [x.strip() for x in lines[max(start, position - 20):position] if relevant(x)]
+              after = [x.strip() for x in lines[position + 1:min(end, position + 12)] if relevant(x)]
               return before, after
 
           def transplant(pristine, experimental, original, name):
@@ -224,7 +230,7 @@ jobs:
           PY
           git diff --check -- src/devices/cpu/m68000
           git diff --stat -- src/devices/cpu/m68000
-          echo 'PSARCADE_COMPAT=experimental selective data alignment (11 titles)' >> "$GITHUB_ENV"
+          echo 'PSARCADE_COMPAT=v3 experimental selective data alignment (11 titles)' >> "$GITHUB_ENV"
 
       - name: Upload compatibility diagnostics on failed patch
         if: failure() && github.ref_name == 'psarcade-compat-test'
