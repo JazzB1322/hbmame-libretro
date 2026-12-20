@@ -47,6 +47,7 @@ jobs:
           mkdir -p artifacts
           python3 - <<'PY' | tee artifacts/COMPAT-PATCH.txt
           import json
+          import re
           import shutil
           import subprocess
           import sys
@@ -120,11 +121,79 @@ jobs:
           new_gen = once(old_gen, anchor, guard, 'CPU generator')
           compile(new_gen, str(generator), 'exec')
 
-          # Regenerate pristine and experimental handlers separately. Refuse
-          # to overwrite checked-in sources unless pristine generation agrees.
-          # Only the intended conditional is permitted to differ.
+          # Regenerate the upstream and experimental handlers separately.
+          # HBMAME may carry edits to checked-in generated files, so transplant
+          # only verified guard changes instead of replacing those files.
           old_check = 'if(m_aob & 1) {'
           new_check = 'if((m_aob & 1) && !m_psarcade_relaxed_data_alignment) {'
+          signature = re.compile(r'^\s*void\s+m68000_device::([A-Za-z_]\w*)\s*\(')
+
+          def split_handlers(text):
+              lines = text.splitlines(keepends=True)
+              starts = [(i, match.group(1)) for i, line in enumerate(lines)
+                        if (match := signature.match(line))]
+              if not starts:
+                  raise SystemExit('Could not identify generated 68000 handlers')
+              ranges = {}
+              for j, (start, name) in enumerate(starts):
+                  end = starts[j + 1][0] if j + 1 < len(starts) else len(lines)
+                  if name in ranges:
+                      raise SystemExit(f'Duplicate generated handler {name}')
+                  ranges[name] = (start, end)
+              return lines, ranges
+
+          def guard_positions(lines, bounds, guard):
+              return [i for i in range(*bounds) if lines[i].strip() == guard]
+
+          def context(lines, position, bounds):
+              # Preserve the handler's instruction / access sequence, not just
+              # the wording of a common guard. Ignore indentation and blanks.
+              start, end = bounds
+              before = [x.strip() for x in lines[max(start, position - 20):position] if x.strip()]
+              after = [x.strip() for x in lines[position + 1:min(end, position + 12)] if x.strip()]
+              return before, after
+
+          def transplant(pristine, experimental, original, name):
+              if not experimental.count(new_check) or experimental.replace(new_check, old_check) != pristine:
+                  raise SystemExit(f'{name}: generator changed more than the intended guard')
+              baseline_lines, baseline_ranges = split_handlers(pristine)
+              modified_lines, modified_ranges = split_handlers(experimental)
+              tracked_lines, tracked_ranges = split_handlers(original)
+              if baseline_ranges != modified_ranges:
+                  raise SystemExit(f'{name}: generator changed handler layout')
+              if len(baseline_lines) != len(modified_lines):
+                  raise SystemExit(f'{name}: generator changed line count')
+              changed = set()
+              for handler, bounds in baseline_ranges.items():
+                  wanted = guard_positions(modified_lines, bounds, new_check)
+                  if not wanted:
+                      continue
+                  if handler not in tracked_ranges:
+                      raise SystemExit(f'{name}: missing handler {handler}')
+                  tracked_bounds = tracked_ranges[handler]
+                  base_guards = guard_positions(baseline_lines, bounds, old_check)
+                  tracked_guards = guard_positions(tracked_lines, tracked_bounds, old_check)
+                  if len(base_guards) != len(tracked_guards):
+                      raise SystemExit(f'{name}: guard count mismatch in {handler}: generated={len(base_guards)} tracked={len(tracked_guards)}')
+                  # Match by named handler and guard ordinal, then validate
+                  # the local context for every guard in that handler.
+                  for base_index, tracked_index in zip(base_guards, tracked_guards):
+                      if context(baseline_lines, base_index, bounds) != context(tracked_lines, tracked_index, tracked_bounds):
+                          print(f'{name}: {handler} guard context differs (generated line {base_index + 1}, checked-in line {tracked_index + 1})', flush=True)
+                          print('Generated context:', context(baseline_lines, base_index, bounds), flush=True)
+                          print('Checked-in context:', context(tracked_lines, tracked_index, tracked_bounds), flush=True)
+                          raise SystemExit('Cannot safely transplant this handler; refusing to patch')
+                      if base_index in wanted:
+                          changed.add(tracked_index)
+              if len(changed) != experimental.count(new_check):
+                  raise SystemExit(f'{name}: not all selected guards matched')
+              for index in changed:
+                  tracked_lines[index] = tracked_lines[index].replace(old_check, new_check, 1)
+              patched = ''.join(tracked_lines)
+              if patched.replace(new_check, old_check) != original:
+                  raise SystemExit(f'{name}: non-guard changes detected')
+              return patched, len(changed)
+
           generated = {}
           with tempfile.TemporaryDirectory(prefix='psarcade-align-') as directory:
               temp = Path(directory)
@@ -134,33 +203,17 @@ jobs:
                   name = f'm68000-{mode}.cpp'
                   subprocess.run([sys.executable, generator.name, mode, source_list.name, name],
                                  cwd=temp, check=True)
-                  pristine = (temp / name).read_text(encoding='utf-8')
-                  original = (cpu / name).read_text(encoding='utf-8')
-                  # Generated-file command comments may differ by path.
-                  if pristine != original:
-                      p_lines, o_lines = pristine.splitlines(), original.splitlines()
-                      if (not p_lines or not o_lines
-                          or not p_lines[0].startswith('// Generated by m68000gen.py')
-                          or not o_lines[0].startswith('// Generated by m68000gen.py')
-                          or p_lines[1:] != o_lines[1:]):
-                          raise SystemExit(f'{name}: pristine generator output differs from repository; refusing to patch')
-                  generated[name] = (pristine, original)
+                  generated[name] = (temp / name).read_text(encoding='utf-8')
 
               (temp / generator.name).write_text(new_gen, encoding='utf-8')
               for mode in modes:
                   name = f'm68000-{mode}.cpp'
                   subprocess.run([sys.executable, generator.name, mode, source_list.name, name],
                                  cwd=temp, check=True)
-                  patched = (temp / name).read_text(encoding='utf-8')
-                  pristine, original = generated[name]
-                  count = patched.count(new_check)
-                  if not count or patched.replace(new_check, old_check) != pristine:
-                      raise SystemExit(f'{name}: generated changes were not limited to the intended guard')
-                  # Preserve the repository's original generated-file header.
-                  if pristine != original:
-                      patched = original.split('\n', 1)[0] + '\n' + patched.split('\n', 1)[1]
-                  generated[name] = patched
-                  print(f'{name}: {count} selective data-alignment guards; all other generated code unchanged', flush=True)
+                  experimental = (temp / name).read_text(encoding='utf-8')
+                  original = (cpu / name).read_text(encoding='utf-8')
+                  generated[name], count = transplant(generated[name], experimental, original, name)
+                  print(f'{name}: {count} selective data-alignment guards; all other checked-in code unchanged', flush=True)
 
           header.write_text(new_header, encoding='utf-8')
           implementation.write_text(new_impl, encoding='utf-8')
@@ -172,6 +225,15 @@ jobs:
           git diff --check -- src/devices/cpu/m68000
           git diff --stat -- src/devices/cpu/m68000
           echo 'PSARCADE_COMPAT=experimental selective data alignment (11 titles)' >> "$GITHUB_ENV"
+
+      - name: Upload compatibility diagnostics on failed patch
+        if: failure() && github.ref_name == 'psarcade-compat-test'
+        uses: actions/upload-artifact@v6
+        with:
+          name: HBMAME-compat-diagnostics-${{ github.run_number }}
+          path: artifacts/COMPAT-PATCH.txt
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Install dependencies
         run: |
@@ -259,8 +321,12 @@ jobs:
       - name: Display compiler cache statistics
         if: always()
         run: |
-          ccache --show-stats
-          du -sh "$CCACHE_DIR" || true
+          if command -v ccache >/dev/null 2>&1; then
+            ccache --show-stats
+            du -sh "$CCACHE_DIR" || true
+          else
+            echo "Compiler cache not installed: build stopped before setup."
+          fi
 
       - name: Locate and package compiled core
         shell: bash
