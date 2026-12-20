@@ -512,7 +512,9 @@ jobs:
           MIGRATION_FILE
           python3 tools/m68000_compatibility.py --write
           python3 tools/m68000_compatibility.py --check
-          git add -- \
+          # The upstream ignore rules cover compatibility/ and tools/.
+          # Force-add only the explicit reviewed migration paths.
+          git add -f -- \
             compatibility/m68000.json \
             docs/M68000-COMPATIBILITY.md \
             tools/m68000_compatibility.py \
