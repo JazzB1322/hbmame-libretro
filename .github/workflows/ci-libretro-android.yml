@@ -95,6 +95,29 @@ jobs:
                   names=set(re.findall(r'(?m)^([a-z0-9_]+)\b',body))
                   existing.update(names)
                   if re.fullmatch(r'[a-z0-9_]+\.cpp',filename):files[filename]=names
+              # Run 15 linked neogeo_noslot.cpp even for IDs absent from hbmame.lst.
+              # Only suppress generated duplicates. Leave all original registrations alone.
+              reserved=set("aof3k burningfh kof95h kof96h kof97h lastbladh lastsold rbff2h rbff2k rbffspeck shocktroa".split())
+              candidates={g[0] for family in data.values() for g in family["games"]}
+              hits={}
+              registration=re.compile(rb'\b(?:GAME[A-Z0-9_]*|CONS|COMP|SYST)\s*\(\s*[^,()\n]+,\s*([a-z0-9_]+)\s*,')
+              for directory in (Path('src/mame'),root):
+                  for file in sorted(directory.rglob('*')):
+                      if file.suffix not in ('.cpp','.inc','.ipp','.h','.hxx','.cxx') or not file.is_file():continue
+                      raw=file.read_bytes()
+                      if not any(token in raw for token in (b'GAME',b'CONS(',b'COMP(',b'SYST(')):continue
+                      for match in registration.finditer(raw):
+                          name=match[1].decode('ascii')
+                          if name in candidates:
+                              hits.setdefault(name,set()).add(file.as_posix())
+              # Conservative scan includes conditional and commented declarations.
+              with (out/'driver-collisions.csv').open('w',newline='') as fh:
+                  writer=csv.writer(fh)
+                  writer.writerow(['id','duplicate_linked_run_15','possible_source_registrations'])
+                  for name in sorted((reserved|set(hits))&candidates):
+                      writer.writerow([name,name in reserved,' | '.join(sorted(hits.get(name,())))])
+              print('Run 15 duplicates excluded:',sorted(reserved & candidates))
+              print('Additional source matches held for review:',sorted(set(hits)-reserved))
               for f in sorted(files):
                   if not any(n.startswith(tuple(data)) for n in files[f]) and not f.startswith(('neo','ng')):continue
                   path=drivers/f
@@ -116,7 +139,9 @@ jobs:
                       if not re.fullmatch('[a-z0-9_]{1,16}',p):raise ValueError(p)
                       if not re.fullmatch('[a-z0-9_]{1,16}',n) or not re.fullmatch('[12][0-9]{3}',year):raise ValueError(n)
                       reason='no verified standard clone template'
-                      if n in existing or n in ids:reason='existing ID retained'
+                      if n in reserved:reason='duplicate linked driver in run 15'
+                      elif n in existing or n in ids:reason='existing ID retained'
+                      elif n in hits:reason='possible existing source registration'
                       elif p not in existing:reason='parent absent from driver list'
                       elif p in templates:
                           f,anchor,lines=templates[p]
@@ -136,6 +161,7 @@ jobs:
                           names.setdefault(f,[]).append(n);ids.add(n)
                           reason='staged'
                       rows.append((n,p,reason,*templates.get(p,('','',None))[:2],'untested'))
+              if ids.intersection(reserved | set(hits) | existing):raise ValueError('Driver name collision')
               for f,items in blocks.items():
                   path=drivers/f
                   key='@source:'+f+'\n'
@@ -1051,7 +1077,7 @@ jobs:
               if missing or not staged: raise SystemExit(f'Check compiled IDs: {missing}')
               print(len(staged),'identifiers found. Gameplay untested.')
           PY
-          cp report/build-review.csv artifacts/
+          cp report/build-review.csv report/driver-collisions.csv artifacts/
 
       - name: Upload Android ARM64 core
         uses: actions/upload-artifact@v6
