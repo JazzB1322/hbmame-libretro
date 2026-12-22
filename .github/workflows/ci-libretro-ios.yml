@@ -1,22 +1,127 @@
 name: CI (Libretro - iOS)
 
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
+    timeout-minutes: 360
+
+    env:
+      BUILD_TARGET: iOS-arm64
+      TARGET_ARCH: arm64
+      LIB_EXT: dylib
+      CORE_FILE: hbmame_libretro.dylib
+      APPLE_PLATFORM: IOS
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - name: Select Xcode
+      - name: Validate extension and compatibility manifests
         run: |
+          python3 tools/enhanced_extensions.py --check
+          python3 tools/m68000_compatibility.py --check
+
+      - name: Run automated tests
+        run: |
+          python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Select Xcode and inspect SDKs
+        shell: bash
+        run: |
+          set -euo pipefail
           sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcrun --sdk macosx --show-sdk-path
 
-      - name: Build
+      - name: Build core
+        shell: bash
         run: |
-          make -f Makefile.libretro \
-            platform=ios \
-            -j$(sysctl -n hw.ncpu)
+          set -euo pipefail
+          xcrun --sdk iphoneos --show-sdk-path
+          # The actual Makefile.libretro device target is ios-arm64, not ios.
+          make -j2 -f Makefile.libretro platform=ios-arm64
+
+      - name: Validate and package compiled core
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          CORE=$(python3 - "$LIB_EXT" <<'PYLOCATE'
+          from pathlib import Path
+          import hashlib
+          import sys
+
+          ext = sys.argv[1]
+          root = Path('.')
+          matches = sorted(
+              p for p in root.rglob('hbmame*libretro*.' + ext)
+              if p.is_file() and not any(part in ('.git', 'artifacts', '.ccache') for part in p.parts)
+          )
+          if not matches:
+              raise SystemExit('ERROR: no HBMAME Libretro .' + ext + ' found')
+          preferred = [p for p in matches if p.parent == root]
+          if len(preferred) == 1:
+              selected = preferred[0]
+          else:
+              def digest(path):
+                  h = hashlib.sha256()
+                  with path.open('rb') as f:
+                      for chunk in iter(lambda: f.read(4 * 1024 * 1024), b''):
+                          h.update(chunk)
+                  return h.hexdigest()
+              if len({digest(p) for p in matches}) != 1:
+                  raise SystemExit('ERROR: ambiguous core candidates: ' + ', '.join(map(str, matches)))
+              selected = matches[0]
+          print(selected)
+          PYLOCATE
+          )
+          echo "Compiled core: $CORE"
+          ls -lh "$CORE"
+          OUTPUT="artifacts/$CORE_FILE"
+          cp "$CORE" "$OUTPUT"
+          file "$OUTPUT" | tee artifacts/BINARY-TYPE.txt
+          xcrun lipo -archs "$OUTPUT" | tee artifacts/ARCHITECTURE.txt
+          test "$(cat artifacts/ARCHITECTURE.txt)" = "$TARGET_ARCH"
+          xcrun otool -hv "$OUTPUT" | tee artifacts/MACHO-header.txt
+          grep -q 'DYLIB' artifacts/MACHO-header.txt
+          xcrun vtool -show-build "$OUTPUT" | tee artifacts/MACHO-build.txt
+          grep -Eiq "^[[:space:]]*platform[[:space:]]+${APPLE_PLATFORM}[[:space:]]*$" artifacts/MACHO-build.txt
+          xcrun nm -gU "$OUTPUT" > artifacts/exported-symbols.txt
+          for symbol in retro_init retro_run retro_load_game retro_api_version; do
+            grep -Eq "[[:space:]]_${symbol}$" artifacts/exported-symbols.txt
+          done
+          ls -lh "$OUTPUT"
+          cd artifacts
+          shasum -a 256 "$CORE_FILE" > SHA256SUMS.txt
+          {
+            echo "HBMAME Libretro"
+            echo "Target: $BUILD_TARGET"
+            echo "Architecture: $TARGET_ARCH"
+            echo "Branch: $GITHUB_REF_NAME"
+            echo "Source commit: $GITHUB_SHA"
+            echo "Build: $GITHUB_RUN_NUMBER"
+            echo "Compatibility: manifest-controlled permanent source"
+            echo "Build date: $(date -u)"
+          } > BUILD-INFO.txt
+
+      - name: Upload compiled core
+        uses: actions/upload-artifact@v6
+        with:
+          name: HBMAME-${{ env.BUILD_TARGET }}-${{ github.ref_name }}-${{ github.run_number }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
