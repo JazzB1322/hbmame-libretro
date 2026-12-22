@@ -1,37 +1,125 @@
 name: CI (Libretro - Linux x86_64)
 
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    env:
+      BUILD_TARGET: Linux-x86_64
+      TARGET_ARCH: x86_64
+      LIB_EXT: so
+      CORE_FILE: hbmame_libretro.so
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate extension and compatibility manifests
+        run: |
+          python3 tools/enhanced_extensions.py --check
+          python3 tools/m68000_compatibility.py --check
+
+      - name: Run automated tests
+        run: |
+          python3 -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Install dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential \
-            python3 \
-            libgl1-mesa-dev \
-            libglu1-mesa-dev \
-            libegl1-mesa-dev \
-            libx11-dev \
-            libxext-dev \
-            libxrandr-dev \
-            libxinerama-dev \
-            libxcursor-dev \
-            libxi-dev \
-            libxxf86vm-dev \
-            mesa-common-dev
+            build-essential python3 file binutils \
+            libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev \
+            libx11-dev libxext-dev libxrandr-dev libxinerama-dev \
+            libxcursor-dev libxi-dev libxxf86vm-dev mesa-common-dev
 
-      - name: Build
+      - name: Build core
+        shell: bash
         run: |
-          make -f Makefile.libretro \
-            platform=linux \
-            -j$(nproc)
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          JOBS=$(nproc)
+          if [ "$JOBS" -gt 4 ]; then JOBS=4; fi
+          make -j"$JOBS" -f Makefile.libretro platform=linux
 
+      - name: Validate and package compiled core
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          CORE=$(python3 - "$LIB_EXT" <<'PYLOCATE'
+          from pathlib import Path
+          import hashlib
+          import sys
+
+          ext = sys.argv[1]
+          root = Path('.')
+          matches = sorted(
+              p for p in root.rglob('hbmame*libretro*.' + ext)
+              if p.is_file() and not any(part in ('.git', 'artifacts', '.ccache') for part in p.parts)
+          )
+          if not matches:
+              raise SystemExit('ERROR: no HBMAME Libretro .' + ext + ' found')
+          preferred = [p for p in matches if p.parent == root]
+          if len(preferred) == 1:
+              selected = preferred[0]
+          else:
+              def digest(path):
+                  h = hashlib.sha256()
+                  with path.open('rb') as f:
+                      for chunk in iter(lambda: f.read(4 * 1024 * 1024), b''):
+                          h.update(chunk)
+                  return h.hexdigest()
+              if len({digest(p) for p in matches}) != 1:
+                  raise SystemExit('ERROR: ambiguous core candidates: ' + ', '.join(map(str, matches)))
+              selected = matches[0]
+          print(selected)
+          PYLOCATE
+          )
+          echo "Compiled core: $CORE"
+          ls -lh "$CORE"
+          OUTPUT="artifacts/$CORE_FILE"
+          cp "$CORE" "$OUTPUT"
+          strip --strip-debug "$OUTPUT"
+          file "$OUTPUT" | tee artifacts/BINARY-TYPE.txt
+          readelf -h "$OUTPUT" | tee artifacts/ELF-header.txt
+          grep -q 'Advanced Micro Devices X86-64' artifacts/ELF-header.txt
+          grep -Eq 'Type:[[:space:]]+DYN' artifacts/ELF-header.txt
+          nm -D --defined-only "$OUTPUT" > artifacts/exported-symbols.txt
+          for symbol in retro_init retro_run retro_load_game retro_api_version; do
+            grep -Eq "[[:space:]]${symbol}$" artifacts/exported-symbols.txt
+          done
+          ls -lh "$OUTPUT"
+          cd artifacts
+          shasum -a 256 "$CORE_FILE" > SHA256SUMS.txt
+          {
+            echo "HBMAME Libretro"
+            echo "Target: $BUILD_TARGET"
+            echo "Architecture: $TARGET_ARCH"
+            echo "Branch: $GITHUB_REF_NAME"
+            echo "Source commit: $GITHUB_SHA"
+            echo "Build: $GITHUB_RUN_NUMBER"
+            echo "Compatibility: manifest-controlled permanent source"
+            echo "Build date: $(date -u)"
+          } > BUILD-INFO.txt
+
+      - name: Upload compiled core
+        uses: actions/upload-artifact@v6
+        with:
+          name: HBMAME-${{ env.BUILD_TARGET }}-${{ github.ref_name }}-${{ github.run_number }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
