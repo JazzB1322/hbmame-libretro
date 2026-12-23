@@ -2,6 +2,15 @@ name: CI (Libretro - Android ARM64)
 
 on:
   workflow_dispatch:
+    inputs:
+      operation:
+        description: "Choose CPS discovery or regular Android compilation"
+        required: true
+        default: cps-discovery
+        type: choice
+        options:
+          - cps-discovery
+          - android-build
 
 permissions:
   contents: read
@@ -11,7 +20,297 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  discover-cps:
+    if: inputs.operation == 'cps-discovery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Confirm expansion branch
+        shell: bash
+        run: |
+          test "$GITHUB_REF_NAME" = "psarcade-neogeo-expansion" || {
+            echo "Select the psarcade-neogeo-expansion branch."
+            exit 1
+          }
+
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate existing compatibility
+        run: |
+          python3 tools/enhanced_extensions.py --check
+          python3 tools/m68000_compatibility.py --check
+          python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Collect CPS sources and driver inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY_CPS_INVENTORY'
+          """Read-only CPS inventory. No game code or ROMs modified."""
+          import csv, json, re, shutil, subprocess
+          from collections import defaultdict
+          from pathlib import Path
+          
+          wanted = set("""1941 1941j 1941r1 1941u 1944 1944d 1944hc01 1944hc02 1944j 1944n 1944u 19xx 19xxa 19xxar1 19xxb
+          19xxd 19xxh 19xxhc01 19xxhc02 19xxj 19xxjr1 19xxjr2 19xxu 3wonders 3wondersb 3wondersh 3wondersha
+          3wondersr1 3wondersu 3wondrud area88 area88k area88r area88rk armwar armwar1d armwara armwarar1
+          armwarb armwarhc01 armwarhc02 armwarr1 armwaru armwaru1 avsp avspa avspd avsph avsphc01 avsphc02
+          avsphc03 avsphc04 avsphc05 avspj avspjk avspn avspu avspud batcir batcira batcird batcirhc01 batcirj
+          captcocn captcomm captcommb captcommb2 captcommhc01 captcommhc02 captcommhc03 captcommhc04
+          captcommhc05 captcommhc06 captcommhc07 captcommhc08 captcommhc09 captcommhc10 captcommhc100
+          captcommhc101 captcommhc102 captcommhc103 captcommhc104 captcommhc105 captcommhc106 captcommhc107
+          captcommhc108 captcommhc109 captcommhc11 captcommhc110 captcommhc111 captcommhc112 captcommhc113
+          captcommhc114 captcommhc115 captcommhc116 captcommhc117 captcommhc118 captcommhc119 captcommhc12
+          captcommhc120 captcommhc121 captcommhc122 captcommhc123 captcommhc124 captcommhc125 captcommhc126
+          captcommhc127 captcommhc128 captcommhc129 captcommhc13 captcommhc130 captcommhc14 captcommhc15
+          captcommhc16 captcommhc17 captcommhc18 captcommhc19 captcommhc20 captcommhc21 captcommhc22
+          captcommhc23 captcommhc24 captcommhc25 captcommhc26 captcommhc27 captcommhc28 captcommhc29
+          captcommhc30 captcommhc31 captcommhc32 captcommhc33 captcommhc34 captcommhc35 captcommhc36
+          captcommhc37 captcommhc38 captcommhc39 captcommhc40 captcommhc41 captcommhc42 captcommhc43
+          captcommhc44 captcommhc45 captcommhc46 captcommhc47 captcommhc48 captcommhc49 captcommhc50
+          captcommhc51 captcommhc52 captcommhc53 captcommhc54 captcommhc55 captcommhc56 captcommhc57
+          captcommhc58 captcommhc59 captcommhc60 captcommhc61 captcommhc63 captcommhc64 captcommhc65
+          captcommhc66 captcommhc67 captcommhc68 captcommhc69 captcommhc70 captcommhc71 captcommhc72
+          captcommhc73 captcommhc74 captcommhc75 captcommhc76 captcommhc77 captcommhc78 captcommhc79
+          captcommhc80 captcommhc81 captcommhc82 captcommhc83 captcommhc84 captcommhc85 captcommhc86
+          captcommhc87 captcommhc88 captcommhc89 captcommhc90 captcommhc91 captcommhc92 captcommhc93
+          captcommhc94 captcommhc95 captcommhc96 captcommhc97 captcommhc98 captcommhc99 captcommj captcommjk
+          captcommjr1 captcommr1 captcommu captcoud cawing cawingj cawingr1 cawingu cawingur1 chikij choko
+          cps3boot cps3boota cps3bootao cps3bootao2 cps3booto cps3booto2 cps3bs32 cps3bs32a csclub csclub1
+          csclub1d cscluba csclubh csclubj csclubjk csclubjy cworld2j cworld2ja cworld2jb cybots cybotshc01
+          cybotshc02 cybotsj cybotsjd cybotsu cybotsud daimakai daimakaib daimakaik daimakair ddsom ddsoma
+          ddsomak ddsomar1 ddsomb ddsomh ddsomhc01 ddsomhc02 ddsomhc03 ddsomhc04 ddsomhc05 ddsomhc06 ddsomj
+          ddsomjk ddsomjr1 ddsomjr2 ddsomr1 ddsomr2 ddsomr3 ddsomu ddsomud ddsomur1 ddtod ddtoda ddtodak
+          ddtodar1 ddtodd ddtodh ddtodhc01 ddtodhc02 ddtodhc03 ddtodhr1 ddtodhr2 ddtodj ddtodjk ddtodjr1
+          ddtodjr2 ddtodr1 ddtodu ddtodur1 dimahoo dimahoou dimahoud dino dinoa dinod dinoh dinoha dinohc
+          dinohc01 dinohc02 dinohc03 dinohc04 dinohc05 dinohc06 dinohc07 dinohc08 dinohc09 dinohc10 dinohc100
+          dinohc101 dinohc102 dinohc103 dinohc104 dinohc105 dinohc106 dinohc107 dinohc108 dinohc109 dinohc11
+          dinohc110 dinohc111 dinohc112 dinohc113 dinohc114 dinohc115 dinohc116 dinohc117 dinohc118 dinohc119
+          dinohc12 dinohc120 dinohc121 dinohc122 dinohc123 dinohc124 dinohc125 dinohc126 dinohc127 dinohc128
+          dinohc129 dinohc13 dinohc130 dinohc131 dinohc132 dinohc133 dinohc134 dinohc135 dinohc136 dinohc137
+          dinohc138 dinohc139 dinohc14 dinohc140 dinohc141 dinohc142 dinohc144 dinohc145 dinohc146 dinohc147
+          dinohc148 dinohc149 dinohc15 dinohc150 dinohc151 dinohc152 dinohc153 dinohc154 dinohc155 dinohc156
+          dinohc157 dinohc158 dinohc159 dinohc16 dinohc160 dinohc161 dinohc162 dinohc163 dinohc164 dinohc166
+          dinohc167 dinohc168 dinohc17 dinohc170 dinohc171 dinohc172 dinohc173 dinohc174 dinohc175 dinohc176
+          dinohc177 dinohc178 dinohc179 dinohc18 dinohc180 dinohc181 dinohc182 dinohc183 dinohc184 dinohc185
+          dinohc186 dinohc187 dinohc188 dinohc189 dinohc19 dinohc190 dinohc191 dinohc192 dinohc193 dinohc194
+          dinohc195 dinohc196 dinohc197 dinohc198 dinohc199 dinohc20 dinohc200 dinohc201 dinohc202 dinohc203
+          dinohc204 dinohc205 dinohc206 dinohc207 dinohc208 dinohc209 dinohc21 dinohc210 dinohc211 dinohc212
+          dinohc213 dinohc214 dinohc215 dinohc216 dinohc217 dinohc218 dinohc219 dinohc22 dinohc220 dinohc221
+          dinohc222 dinohc223 dinohc224 dinohc225 dinohc226 dinohc227 dinohc228 dinohc229 dinohc23 dinohc230
+          dinohc231 dinohc232 dinohc233 dinohc234 dinohc235 dinohc236 dinohc237 dinohc238 dinohc239 dinohc24
+          dinohc240 dinohc241 dinohc242 dinohc243 dinohc244 dinohc245 dinohc246 dinohc247 dinohc248 dinohc249
+          dinohc25 dinohc250 dinohc251 dinohc252 dinohc253 dinohc254 dinohc255 dinohc256 dinohc257 dinohc258
+          dinohc259 dinohc26 dinohc260 dinohc261 dinohc262 dinohc263 dinohc264 dinohc265 dinohc266 dinohc267
+          dinohc268 dinohc269 dinohc27 dinohc270 dinohc271 dinohc272 dinohc273 dinohc274 dinohc275 dinohc276
+          dinohc277 dinohc278 dinohc279 dinohc28 dinohc280 dinohc281 dinohc282 dinohc283 dinohc284 dinohc285
+          dinohc286 dinohc287 dinohc288 dinohc289 dinohc29 dinohc290 dinohc291 dinohc292 dinohc293 dinohc294
+          dinohc295 dinohc296 dinohc297 dinohc298 dinohc299 dinohc30 dinohc300 dinohc301 dinohc302 dinohc303
+          dinohc304 dinohc305 dinohc306 dinohc307 dinohc308 dinohc309 dinohc31 dinohc310 dinohc311 dinohc312
+          dinohc313 dinohc314 dinohc315 dinohc316 dinohc317 dinohc318 dinohc319 dinohc32 dinohc320 dinohc321
+          dinohc322 dinohc323 dinohc324 dinohc325 dinohc326 dinohc327 dinohc328 dinohc329 dinohc33 dinohc330
+          dinohc331 dinohc332 dinohc333 dinohc334 dinohc335 dinohc336 dinohc337 dinohc338 dinohc339 dinohc34
+          dinohc340 dinohc341 dinohc342 dinohc343 dinohc344 dinohc345 dinohc346 dinohc347 dinohc348 dinohc349
+          dinohc35 dinohc350 dinohc351 dinohc352 dinohc353 dinohc354 dinohc355 dinohc356 dinohc358 dinohc359
+          dinohc36 dinohc360 dinohc361 dinohc362 dinohc363 dinohc365 dinohc366 dinohc367 dinohc368 dinohc369
+          dinohc37 dinohc370 dinohc371 dinohc372 dinohc373 dinohc374 dinohc375 dinohc376 dinohc377 dinohc378
+          dinohc379 dinohc38 dinohc380 dinohc39 dinohc40 dinohc41 dinohc42 dinohc43 dinohc44 dinohc45 dinohc46
+          dinohc47 dinohc48 dinohc49 dinohc50 dinohc51 dinohc52 dinohc53 dinohc54 dinohc55 dinohc56 dinohc57
+          dinohc58 dinohc59 dinohc60 dinohc61 dinohc62 dinohc63 dinohc64 dinohc65 dinohc66 dinohc67 dinohc68
+          dinohc69 dinohc70 dinohc71 dinohc72 dinohc73 dinohc74 dinohc75 dinohc76 dinohc77 dinohc78 dinohc79
+          dinohc80 dinohc81 dinohc82 dinohc83 dinohc84 dinohc85 dinohc86 dinohc87 dinohc88 dinohc89 dinohc90
+          dinohc91 dinohc92 dinohc93 dinohc94 dinohc95 dinohc96 dinohc97 dinohc98 dinohc99 dinohunt dinoj
+          dinok dinopic dinopic2 dinopic3 dinopic3hc01 dinopic4 dinosf2 dinotpic dinou dstlk dstlka dstlkh
+          dstlkhc01 dstlkhc02 dstlku dstlku1d dstlkur1 dynwar dynwara dynwarj dynwarjr ecofghtr ecofghtra
+          ecofghtrd ecofghtrh ecofghtru ecofghtru1 ffight ffighta ffightae ffightaec2 ffightaec2k ffightaek
+          ffighthc01 ffighthc02 ffighthc03 ffighthc04 ffighthc05 ffighthc06 ffighthc07 ffighthc08 ffighthc09
+          ffighthc10 ffightj ffightj1 ffightj2 ffightj3 ffightj4 ffightjh ffightjk ffightu ffightu1 ffightua
+          ffightub ffightuc forgottn forgottna forgottnhc01 forgottnj forgottnsf2 forgottnu forgottnua
+          forgottnuaa forgottnuc forgottnue ganbare ghouls ghoulsf2 ghoulsu gigaman2 gigawing gigawinga
+          gigawingb gigawingd gigawingh gigawinghc01 gigawinghc02 gigawingj gigawingjd gmahou gulunpa hkittymp
+          hsf2 hsf2a hsf2d hsf2hc01 hsf2hc02 hsf2hc03 hsf2hc04 hsf2hc05 hsf2hc06 hsf2hc07 hsf2hc08 hsf2hc09
+          hsf2hc10 hsf2hc11 hsf2hc12 hsf2hc13 hsf2hc14 hsf2hc15 hsf2hc16 hsf2hc17 hsf2hc18 hsf2hc19 hsf2hc20
+          hsf2j hsf2j1 jojo jojoa jojoar1 jojoar2 jojoba jojobahc01 jojobahc02 jojobahc03 jojobaj jojobajr1
+          jojoban jojobane jojobaner1 jojobanr1 jojobar1 jojohc01 jojoj jojojr1 jojojr2 jojon jojonr1 jojonr2
+          jojor1 jojor2 jojou jojour1 jojour2 jurassic99 jyangoku knights knightsb knightsb2 knightsb3
+          knightsc knightshc01 knightshc02 knightshc03 knightshc04 knightshc05 knightshc06 knightshc07
+          knightshc08 knightshc09 knightshc10 knightshc11 knightshc12 knightshc13 knightshc14 knightshc15
+          knightshc16 knightshc17 knightshc18 knightshc19 knightshc20 knightsj knightsja knightsjk knightsu
+          kod kodhc01 kodhc02 kodhc03 kodhc04 kodhc05 kodhc06 kodhc07 kodhc08 kodhc09 kodhc10 kodhc11 kodhc12
+          kodhc13 kodhc14 kodhc15 kodhc16 kodhc17 kodhc18 kodhc19 kodhc20 kodhc21 kodhc22 kodhc23 kodhc24 kodj
+          kodja kodjk kodr1 kodr2 kodu lostwrld lostwrldo mbomberj mbombrd mbombrdj megaman megaman2 megaman2a
+          megaman2h megamana megamn2d mercs mercscn mercshc01 mercsj mercsu mercsur1 mmancp2u mmancp2ur1
+          mmancp2ur2 mmatrix mmatrixa mmatrixd mmatrixj mpang mpanga mpangj mpangjd mpangr1 mpangu msh msha
+          mshb mshbr1 mshh mshhc01 mshhc02 mshhc03 mshj mshjr1 mshu mshud mshvsf mshvsfa mshvsfa1 mshvsfb
+          mshvsfb1 mshvsfh mshvsfhc01 mshvsfhc02 mshvsfhc03 mshvsfhc04 mshvsfj mshvsfj1 mshvsfj2 mshvsfu
+          mshvsfu1 mshvsfu1d msword mswordhc01 mswordj mswordr1 mswordu mtwins mvsc mvsca mvscar1 mvscb mvsch
+          mvschc01 mvschc02 mvschc03 mvschc04 mvscj mvscjr1 mvscjsing mvscr1 mvscu mvscud mvscur1 nemo nemoj
+          nemor1 nwarr nwarra nwarrb nwarrh nwarru nwarrud pang3 pang3b pang3b2 pang3b3 pang3b4 pang3b5 pang3j
+          pang3r1 pfghtj pfghtjk pgear pgearr1 pnickj pnicku pokonyan progear progeara progearhc01 progearhc02
+          progearhc03 progearj progearjbl progearjd progearud punipic punipic2 punipic3 punisher punisherb
+          punisherbz punisherh punisherhc01 punisherhc02 punisherhc03 punisherhc04 punisherhc05 punisherhc06
+          punisherhc07 punisherhc08 punisherhc09 punisherhc10 punisherhc11 punisherhc12 punisherhc13
+          punisherhc14 punisherhc15 punisherhc16 punisherhc17 punisherhc18 punisherhc19 punisherhc20
+          punisherhc21 punisherhc22 punisherhc23 punisherhc24 punisherhc25 punisherhc26 punisherhc27
+          punisherhc28 punisherhc29 punisherhc30 punisherhc31 punisherhc32 punisherhc33 punisherhc34
+          punisherhc35 punisherhc36 punisherhc37 punisherhc38 punisherhc39 punisherhc40 punisherhc41 punisherj
+          punisherjk punisheru punisherud1 punisherud2 pzloop2 pzloop2j pzloop2jd pzloop2jr1 qad qadjr qndream
+          qtono2j redearth redearthn redearthnr1 redearthr1 redeartnhc01 ringdest ringdesta ringdestb
+          ringdesth ringdstd rmancp2j rmancp2jk rockman2j rockman2k rockmanj rockmanjk sf2 sf2acc sf2acca
+          sf2accp2 sf2amf2 sf2amf3 sf2amf4 sf2amf5 sf2amf6 sf2amf7 sf2amf8 sf2b sf2b2 sf2bhh sf2ce sf2ceb
+          sf2ceb2 sf2ceb3 sf2ceb4 sf2ceb5 sf2ceblp sf2cebltw sf2cebr sf2ceds6 sf2ceea sf2ceec sf2ceh sf2cehc01
+          sf2cehc02 sf2cehc03 sf2cehc04 sf2cehc05 sf2cehc06 sf2cehc07 sf2cehc08 sf2cehc09 sf2cehc10 sf2cehc101
+          sf2cehc102 sf2cehc103 sf2cehc104 sf2cehc105 sf2cehc106 sf2cehc107 sf2cehc108 sf2cehc109 sf2cehc11
+          sf2cehc110 sf2cehc111 sf2cehc112 sf2cehc113 sf2cehc114 sf2cehc115 sf2cehc116 sf2cehc117 sf2cehc118
+          sf2cehc119 sf2cehc12 sf2cehc120 sf2cehc121 sf2cehc122 sf2cehc123 sf2cehc124 sf2cehc125 sf2cehc126
+          sf2cehc127 sf2cehc128 sf2cehc129 sf2cehc13 sf2cehc131 sf2cehc132 sf2cehc133 sf2cehc134 sf2cehc135
+          sf2cehc136 sf2cehc137 sf2cehc138 sf2cehc139 sf2cehc14 sf2cehc140 sf2cehc141 sf2cehc142 sf2cehc143
+          sf2cehc144 sf2cehc145 sf2cehc146 sf2cehc147 sf2cehc148 sf2cehc149 sf2cehc15 sf2cehc150 sf2cehc16
+          sf2cehc17 sf2cehc18 sf2cehc19 sf2cehc20 sf2cehc21 sf2cehc22 sf2cehc23 sf2cehc24 sf2cehc25 sf2cehc26
+          sf2cehc27 sf2cehc28 sf2cehc29 sf2cehc30 sf2cehc31 sf2cehc32 sf2cehc34 sf2cehc35 sf2cehc36 sf2cehc38
+          sf2cehc39 sf2cehc40 sf2cehc41 sf2cehc42 sf2cehc43 sf2cehc44 sf2cehc45 sf2cehc46 sf2cehc47 sf2cehc48
+          sf2cehc49 sf2cehc50 sf2cehc51 sf2cehc52 sf2cehc53 sf2cehc54 sf2cehc55 sf2cehc56 sf2cehc57 sf2cehc60
+          sf2cehc61 sf2cehc62 sf2cehc63 sf2cehc65 sf2cehc67 sf2cehc68 sf2cehc69 sf2cehc70 sf2cehc71 sf2cehc72
+          sf2cehc73 sf2cehc74 sf2cehc75 sf2cehc76 sf2cehc77 sf2cehc80 sf2cehc81 sf2cehc82 sf2cehc83 sf2cehc84
+          sf2cehc85 sf2cehc86 sf2cehc87 sf2cehc88 sf2cehc89 sf2cehc90 sf2cehc93 sf2cehc94 sf2cehc95 sf2cehc96
+          sf2cehc97 sf2cehc98 sf2ceja sf2cejab2 sf2cejabl sf2cejb sf2cejc sf2cems6a sf2cems6b sf2cems6c sf2cet
+          sf2ceua sf2ceub sf2ceuc sf2ceupl sf2cn sf2dkot2 sf2dongb sf2ea sf2eb sf2ebbl sf2ebbl2 sf2ebbl3 sf2ed
+          sf2ee sf2ef sf2em sf2en sf2hc01 sf2hc02 sf2hc03 sf2hc04 sf2hc05 sf2hc06 sf2hc07 sf2hc08 sf2hc09
+          sf2hc10 sf2hc11 sf2hc12 sf2hf sf2hfhc01 sf2hfhc02 sf2hfhc03 sf2hfhc04 sf2hfhc05 sf2hfhc06 sf2hfhc07
+          sf2hfhc08 sf2hfj sf2hfu sf2j sf2j17 sf2ja sf2jc sf2jf sf2jh sf2jl sf2koryu sf2koryu2 sf2koryu3
+          sf2level sf2ly sf2m10 sf2m11 sf2m12 sf2m13 sf2m2 sf2m3 sf2m4 sf2m5 sf2m6 sf2m7 sf2m8 sf2mdt sf2mdta
+          sf2mdtb sf2mdthc01 sf2mdthc02 sf2mdthc03 sf2mega2 sf2mkot sf2qp1 sf2qp2 sf2rb sf2rb2 sf2rb3 sf2rbpr
+          sf2re sf2red sf2reda sf2redp2 sf2redp2a sf2rk sf2rules sf2sl73a sf2thndr sf2thndr2 sf2tlona sf2tlonb
+          sf2tlonc sf2ua sf2ub sf2uc sf2ud sf2ue sf2uf sf2ug sf2uh sf2ui sf2uk sf2um sf2v004 sf2v0042 sf2v0043
+          sf2yyc sf2yyc2 sfa sfa2 sfa2hc01 sfa2hc02 sfa2hc03 sfa2hc04 sfa2hc05 sfa2hc06 sfa2hc07 sfa2u sfa2ur1
+          sfa3 sfa3b sfa3h sfa3hc01 sfa3hc02 sfa3hc03 sfa3hc04 sfa3hc05 sfa3hc06 sfa3hc07 sfa3hc08 sfa3hc09
+          sfa3hc10 sfa3hc11 sfa3hc12 sfa3hc13 sfa3hc14 sfa3hc15 sfa3hc16 sfa3hc17 sfa3hc18 sfa3hc19 sfa3hc20
+          sfa3hc21 sfa3hr1 sfa3u sfa3ud sfa3ur1 sfa3us sfach sfad sfahc01 sfahc02 sfahc03 sfahc04 sfahc05
+          sfar1 sfar2 sfar3 sfau sfaud sfiii sfiii2 sfiii2h sfiii2hc01 sfiii2hc02 sfiii2hc03 sfiii2j sfiii2n
+          sfiii3 sfiii3hc01 sfiii3hc02 sfiii3hc03 sfiii3hc04 sfiii3hc05 sfiii3hc06 sfiii3hc07 sfiii3hc08
+          sfiii3hc09 sfiii3hc10 sfiii3j sfiii3jr1 sfiii3n sfiii3nr1 sfiii3r1 sfiii3u sfiii3ur1 sfiiia sfiiih
+          sfiiihc01 sfiiihc02 sfiiij sfiiin sfiiina sfiiiu sfz2a sfz2ad sfz2al sfz2alb sfz2ald sfz2alh
+          sfz2alhc01 sfz2alhc02 sfz2alhc03 sfz2alhc04 sfz2alhc05 sfz2alhc06 sfz2alhc07 sfz2alhc08 sfz2alhc09
+          sfz2alj sfz2alk sfz2alr1 sfz2b sfz2br1 sfz2h sfz2j sfz2jd sfz2jk sfz2jr1 sfz2jr1k sfz2n sfz3a
+          sfz3ar1 sfz3j sfz3jr1 sfz3jr2 sfz3jr2d sfz3mix sfza sfzar1 sfzb sfzbch sfzbr1 sfzch sfzchk sfzh
+          sfzhr1 sfzj sfzjr1 sfzjr2 sfzk sgemf sgemfa sgemfd sgemfh sgemfhc01 sk2hc02 sk2hc03 sk2hc04 sk2hc05
+          sk2hc06 sk3hc01 sk3hc02 sk3hc03 sk3hc04 sk3hc05 sk3hc06 sk3hc07 sk3hc08 sk3hc09 sk3hc10 sk3hc11
+          sk3hc12 slammast slammastu slammastud slampic slampic2 smbomb smbombr1 spf2t spf2ta spf2td spf2th
+          spf2thc01 spf2thc02 spf2tu spf2xj spf2xjd spf2xjk ssf2 ssf2a ssf2ar1 ssf2h ssf2hc01 ssf2hc02
+          ssf2hc03 ssf2hc04 ssf2hc05 ssf2hc06 ssf2hc07 ssf2j ssf2jr1 ssf2jr2 ssf2r1 ssf2r1d ssf2t ssf2ta
+          ssf2tad ssf2tb ssf2tba ssf2tbd ssf2tbh ssf2tbj ssf2tbj1 ssf2tbr1 ssf2tbu ssf2td ssf2th ssf2thc01
+          ssf2thc02 ssf2thc03 ssf2thc04 ssf2thc05 ssf2thc06 ssf2thc07 ssf2thc08 ssf2thc09 ssf2thc10 ssf2thc11
+          ssf2thc12 ssf2thc13 ssf2thc14 ssf2thc15 ssf2thc16 ssf2thc17 ssf2thc18 ssf2thc19 ssf2thc20 ssf2thc21
+          ssf2thc22 ssf2thc23 ssf2thc24 ssf2tu ssf2tur1 ssf2u ssf2ud ssf2us2 ssf2xj ssf2xjr1 ssf2xjr1d
+          ssf2xjr1r strider striderf2 striderhc01 striderj striderjk striderjr striderua strideruc tk2chc01
+          tk2chc02 tk2chc03 tk2chc04 tk2chc05 tk2chc06 tk2chc07 tk2chc08 tk2chc09 tk2chc10 tk2chc11 tk2chc12
+          tk2chc13 tk2chc14 tk2chc15 tk2chc16 tk2chc17 tk2chc18 tk2chc19 tk2h10dk tk2hc01 tk2hc02 tk2hc03
+          tk2hc04 tk2hc05 tk2hc06 tk2hc07 tk2hc08 tk2hc09 tk2hc10 tk2hc100 tk2hc101 tk2hc102 tk2hc103 tk2hc104
+          tk2hc105 tk2hc106 tk2hc107 tk2hc108 tk2hc109 tk2hc11 tk2hc110 tk2hc111 tk2hc112 tk2hc113 tk2hc114
+          tk2hc115 tk2hc116 tk2hc117 tk2hc118 tk2hc119 tk2hc12 tk2hc120 tk2hc121 tk2hc122 tk2hc123 tk2hc13
+          tk2hc14 tk2hc15 tk2hc16 tk2hc17 tk2hc18 tk2hc19 tk2hc20 tk2hc21 tk2hc22 tk2hc23 tk2hc24 tk2hc25
+          tk2hc26 tk2hc27 tk2hc28 tk2hc29 tk2hc30 tk2hc31 tk2hc32 tk2hc33 tk2hc34 tk2hc35 tk2hc36 tk2hc37
+          tk2hc38 tk2hc39 tk2hc40 tk2hc41 tk2hc42 tk2hc43 tk2hc44 tk2hc45 tk2hc46 tk2hc47 tk2hc48 tk2hc49
+          tk2hc50 tk2hc51 tk2hc52 tk2hc53 tk2hc54 tk2hc55 tk2hc56 tk2hc57 tk2hc58 tk2hc59 tk2hc60 tk2hc61
+          tk2hc62 tk2hc64 tk2hc65 tk2hc66 tk2hc67 tk2hc68 tk2hc69 tk2hc70 tk2hc71 tk2hc72 tk2hc73 tk2hc74
+          tk2hc75 tk2hc76 tk2hc77 tk2hc78 tk2hc79 tk2hc80 tk2hc81 tk2hc82 tk2hc83 tk2hc84 tk2hc85 tk2hc86
+          tk2hc87 tk2hc88 tk2hc89 tk2hc90 tk2hc91 tk2hc92 tk2hc93 tk2hc94 tk2hc95 tk2hc96 tk2hc97 tk2hc98
+          tk2hc99 uecology unsquad vampj vampja vampjr1 varth varthb2 varthhc02 varthhc03 varthj varthjr
+          varthr1 varthu vhunt2 vhunt2d vhunt2r1 vhuntj vhuntjr1 vhuntjr1s vhuntjr2 vsav vsav2 vsav2d vsava
+          vsavb vsavd vsavh vsavj vsavu warzard warzardr1 willow willowhc01 willowj willowu willowuo wof
+          wof3js wof3jsa wof3sj wof3sja wofa wofah wofaha wofahb wofch wofchk wofh wofha wofhc01 wofhc02
+          wofhc03 wofhc04 wofhc05 wofhf wofhfh wofhhc01 wofhhc02 wofj wofjd wofjk wofpic wofr1 wofsj wofsja
+          wofsjb wofsjc wofu wofud wonder3 wonder3k xmcota xmcotaa xmcotaar1 xmcotaar2 xmcotab xmcotah
+          xmcotahc01 xmcotahc02 xmcotahr1 xmcotaj xmcotaj1 xmcotaj2 xmcotaj3 xmcotajr xmcotar1 xmcotar1d
+          xmcotau xmvsf xmvsfa xmvsfar1 xmvsfar2 xmvsfar3 xmvsfb xmvsfh xmvsfhc01 xmvsfhc02 xmvsfj xmvsfjr1
+          xmvsfjr2 xmvsfjr3 xmvsfr1 xmvsfu xmvsfu1d xmvsfur1 xmvsfur2""".split())
+          out=Path("cps-report")
+          out.mkdir(exist_ok=False)
+          def git(*args):
+              return subprocess.check_output(["git",*args])
+          tracked=[Path(x.decode()) for x in git("ls-files","-z").split(b"\0") if x]
+          extensions={".cpp",".cxx",".h",".hpp",".hxx",".inc",".ipp"}
+          cpps=[p for p in tracked if p.parts[:2] in (("src","mame"),("src","hbmame")) and p.suffix in extensions and p.is_file()]
+          assert cpps, "Source checkout missing"
+          registration=re.compile(rb'\b(?:GAME[A-Z0-9_]*|CONS|COMP|SYST)\s*\(\s*[^,()\n]+,\s*([a-z0-9_]+)\s*,')
+          rom_start=re.compile(rb'\bROM_START\s*\(\s*([a-z0-9_]+)\s*\)')
+          hits=defaultdict(list)
+          sources=set()
+          for p in sorted(cpps):
+              raw=p.read_bytes()
+              if re.match(r'cps[123]',p.name,re.I):
+                  sources.add(p)
+              for kind,pattern in (("registration",registration),("rom_start",rom_start)):
+                  for m in pattern.finditer(raw):
+                      name=m[1].decode("ascii")
+                      if name in wanted:
+                          hits[name].append((kind,p.as_posix(),raw.count(b"\n",0,m.start())+1))
+                          sources.add(p)
+          
+          lst=Path("src/hbmame/hbmame.lst")
+          assert lst.is_file(), "HBMAME driver list missing"
+          listed=defaultdict(list)
+          section=""
+          for line in lst.read_text(encoding="utf-8",errors="replace").splitlines():
+              m=re.match(r'^\s*@source:\s*(\S+)',line)
+              if m:
+                  section=m[1]
+                  continue
+              m=re.match(r'^\s*([a-z0-9_]+)\b',line)
+              if section and m and m[1] in wanted:
+                  listed[m[1]].append(section)
+          with (out/"inventory.csv").open("w",newline="",encoding="utf-8") as f:
+              w=csv.writer(f)
+              w.writerow(["id","hbmame_list_sections","registration_hits","rom_start_hits","status"])
+              for name in sorted(wanted):
+                  records=hits[name]
+                  reg=[f"{p}:{n}" for k,p,n in records if k=="registration"]
+                  rom=[f"{p}:{n}" for k,p,n in records if k=="rom_start"]
+                  status=("listed" if listed[name] else "source_hit_review" if reg or rom else "no_literal_hit")
+                  w.writerow([name," | ".join(listed[name])," | ".join(reg)," | ".join(rom),status])
+          
+          # Include relevant tracked build definitions, lists and source files, but no assets.
+          for p in tracked:
+              if p==lst or p in (Path("Makefile.libretro"),Path("scripts/target/mame/hbmame.lua")):
+                  sources.add(p)
+              elif p.suffix in (".lua",".lst") and (p.parts[:2] in (("scripts","target"),("src","hbmame"))):
+                  if p.stat().st_size <= 8_000_000 and re.search(rb'(?i)\bcps[123]',p.read_bytes()):
+                      sources.add(p)
+          assert any(re.match(r'cps[123]',p.name,re.I) for p in sources), "No CPS sources found"
+          for p in sorted(sources):
+              dest=out/"source"/p
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,dest)
+          summary={
+              "source_commit":git("rev-parse","HEAD").decode().strip(),
+              "source_tree":git("rev-parse","HEAD^{tree}").decode().strip(),
+              "ids_reviewed":len(wanted),
+              "listed_ids":sum(bool(listed[n]) for n in wanted),
+              "unlisted_with_literal_source_hits":sum(not listed[n] and bool(hits[n]) for n in wanted),
+              "no_literal_source_hit":sum(not listed[n] and not hits[n] for n in wanted),
+              "files_scanned":len(cpps),
+              "files_collected":len(sources),
+              "source_files":[p.as_posix() for p in sorted(sources)],
+              "limitations":"Literal hits include comments and conditional code; absence is not proof of a missing driver. Driver list membership is not proof of compilation, ROM validity or gameplay."
+          }
+          (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          PY_CPS_INVENTORY
+          git diff --exit-code HEAD --
+
+      - name: Upload CPS discovery report
+        uses: actions/upload-artifact@v6
+        with:
+          name: CPS-discovery-${{ github.run_number }}-${{ github.run_attempt }}
+          path: cps-report/
+          if-no-files-found: error
+          retention-days: 30
+
   build:
+    if: inputs.operation == 'android-build'
     runs-on: ubuntu-latest
     timeout-minutes: 360
 
