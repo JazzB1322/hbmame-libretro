@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "Choose CPS3 native archive discovery or regular Android compilation"
+        description: "Test native CPS3 archive support or compile unchanged branch"
         required: true
-        default: cps3-native-discovery
+        default: cps3-native-test
         type: choice
         options:
-          - cps3-native-discovery
+          - cps3-native-test
           - android-build
 
 permissions:
@@ -20,88 +20,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  discover-cps3-native:
-    if: inputs.operation == 'cps3-native-discovery'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Confirm expansion branch
-        shell: bash
-        run: |
-          test "$GITHUB_REF_NAME" = "psarcade-neogeo-expansion"
-      - name: Checkout source
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Validate permanent registrations
-        run: |
-          python3 tools/enhanced_extensions.py --check
-          python3 tools/m68000_compatibility.py --check
-          python3 -m unittest discover -s tests -p "test_*.py" -v
-      - name: Collect ROM loader and CPS3 source
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 - <<'PY_CPS3'
-          """Read-only source inventory for CPS3 archive-name fallback integration."""
-          from pathlib import Path
-          import re, json, subprocess, shutil, hashlib
-          out=Path("cps3-native-report")
-          out.mkdir(exist_ok=False)
-          def git(*args):return subprocess.check_output(["git",*args])
-          tracked=[Path(x.decode("utf-8")) for x in git("ls-files","-z").split(b"\0") if x]
-          fixed={
-              "src/emu/romload.cpp","src/emu/romload.h","src/emu/device.cpp","src/emu/device.h",
-              "src/emu/drivenum.cpp","src/emu/drivenum.h","src/emu/emuopts.cpp",
-              "src/emu/emufile.cpp","src/emu/emufile.h","src/emu/fileio.cpp","src/emu/fileio.h",
-              "src/emu/machine.cpp","src/emu/machine.h","src/emu/gamedrv.h",
-              "src/hbmame/drivers/cps3.cpp","src/hbmame/drivers/psarcade_cps3_batch19.inc",
-              "src/mame/capcom/cps3.cpp","src/mame/capcom/cps3.h",
-              "src/hbmame/hbmame.lst","scripts/target/hbmame/hbmame.lua",
-              "compatibility/cps-batch19.json","tests/test_cps_batch19.py","Makefile.libretro",
-          }
-          files=set()
-          hits=[]
-          pattern=re.compile(r"rom_searchpath|rom_search_path|rompath|searchpath|search_path|open_rom_file|open_disk_image|rom_file|rom_load_manager|retro_load_game|load_content",re.I)
-          for p in tracked:
-              name=p.as_posix()
-              if name in fixed:
-                  files.add(p)
-              if p.suffix not in (".h",".hpp",".cpp",".cxx",".inc",".ipp") or not p.is_file():
-                  continue
-              if name.startswith(("src/emu/","src/osd/retro/","src/osd/libretro/","src/lib/util/")):
-                  if p.stat().st_size>5_000_000:continue
-                  body=p.read_text(encoding="utf-8",errors="replace")
-                  matches=[(i,line.strip()[:300]) for i,line in enumerate(body.splitlines(),1) if pattern.search(line)]
-                  if matches:
-                      files.add(p)
-                      hits.extend(f"{name}:{i}: {line}" for i,line in matches)
-          assert Path("src/emu/romload.cpp") in files
-          assert Path("src/hbmame/drivers/psarcade_cps3_batch19.inc") in files
-          manifest=json.loads(Path("compatibility/cps-batch19.json").read_text())
-          assert len(manifest["games"])==650
-          assert manifest["linked_drivers"]==650
-          sha={}
-          for p in sorted(files):
-              dest=out/"source"/p
-              dest.parent.mkdir(parents=True,exist_ok=True)
-              shutil.copyfile(p,dest)
-              sha[p.as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
-          (out/"search-hits.txt").write_text("\n".join(hits)+"\n")
-          (out/"summary.json").write_text(json.dumps({"commit":git("rev-parse","HEAD").decode().strip(),"tree":git("rev-parse","HEAD^{tree}").decode().strip(),"files":sha,"purpose":"Read-only CPS3 ROM lookup and parent alias investigation"},indent=2)+"\n")
-          print("Collected",len(files),"tracked source files and",len(hits),"lookup references.")
-          PY_CPS3
-          git diff --exit-code HEAD --
-      - name: Upload native CPS3 discovery
-        uses: actions/upload-artifact@v6
-        with:
-          name: CPS3-native-discovery-${{ github.run_number }}-${{ github.run_attempt }}
-          path: cps3-native-report/
-          if-no-files-found: error
-          retention-days: 30
-
   build:
-    if: inputs.operation == 'android-build'
+    if: github.ref == 'refs/heads/psarcade-neogeo-expansion'
     runs-on: ubuntu-latest
     timeout-minutes: 360
 
@@ -113,13 +33,131 @@ jobs:
       CCACHE_COMPILERCHECK: content
       CCACHE_BASEDIR: ${{ github.workspace }}
       ANDROID_API: "30"
-      PSARCADE_COMPAT: "manifest-controlled permanent source"
+      PSARCADE_COMPAT: ${{ inputs.operation }}
 
     steps:
       - name: Checkout source
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      - name: Apply verified native CPS3 experiment
+        if: inputs.operation == 'cps3-native-test'
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="343d621231dee62b6797f9cbe19b9afd62dfadbc"
+          git fetch --no-tags --depth=1 origin "$BASE"
+          test "$(git diff --name-only "$BASE" HEAD)" = ".github/workflows/ci-libretro-android.yml"
+          mkdir -p native-report
+          base64 -d > native-report/experimental.patch <<'PATCH_DATA'
+          ZGlmZiAtLWdpdCBhL2NvbXBhdGliaWxpdHkvY3BzMy1uYXRpdmUuanNvbiBiL2NvbXBhdGliaWxpdHkvY3BzMy1uYXRpdmUuanNv
+          bgpuZXcgZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwLi4yMzkw
+          ODEzY2JlOWQ1MzNjZDNiZmNiOGZhMzdiZDNhYzhjYTg4ZGIwCi0tLSAvZGV2L251bGwKKysrIGIvY29tcGF0aWJpbGl0eS9jcHMz
+          LW5hdGl2ZS5qc29uCkBAIC0wLDAgKzEsOTMgQEAKK3sKKyAgImFsaWFzZXMiOiB7CisgICAgImpvam9iYW5jIjogImpvam9iYSIs
+          CisgICAgImpvam9uYyI6ICJqb2pvIiwKKyAgICAicmVkZWFydG4iOiAicmVkZWFydGgiLAorICAgICJzZmlpaTJuYyI6ICJzZmlp
+          aTIiLAorICAgICJzZmlpaTNuYyI6ICJzZmlpaTMiLAorICAgICJzZmlpaW5jIjogInNmaWlpIgorICB9LAorICAiY2RfcGFyZW50
+          cyI6IHsKKyAgICAiam9qbyI6IHsKKyAgICAgICJiaW9zIjogWworICAgICAgICB7CisgICAgICAgICAgImNyYyI6ICI1MTNlNDBl
+          YyIsCisgICAgICAgICAgIm5hbWUiOiAiam9qb19ldXJvLjI5ZjQwMC51MiIsCisgICAgICAgICAgInNoYTEiOiAiMDNiOTFmMGZi
+          ZDViZTU2ZDI0ZmVlZDQ2OThjNzU0M2Q0ZGYwNzgzNyIKKyAgICAgICAgfQorICAgICAgXSwKKyAgICAgICJjaGQiOiBbCisgICAg
+          ICAgIHsKKyAgICAgICAgICAibmFtZSI6ICJjYXAtamprLTMuY2hkIiwKKyAgICAgICAgICAic2hhMSI6ICJkYzZlNzRiNWUwMmUx
+          M2Y2MmNiOGM0ZTIzNGRkNjA2MTUwMWU0OWMxIgorICAgICAgICB9CisgICAgICBdCisgICAgfSwKKyAgICAicmVkZWFydGgiOiB7
+          CisgICAgICAiYmlvcyI6IFsKKyAgICAgICAgeworICAgICAgICAgICJjcmMiOiAiMDJlMGYzMzYiLAorICAgICAgICAgICJuYW1l
+          IjogInJlZGVhcnRoX2V1cm8uMjlmNDAwLnUyIiwKKyAgICAgICAgICAic2hhMSI6ICJhY2MzN2U4MzBkZmViOTY3NGY1YTBmYjI0
+          ZjRjYzIzMjE3YWU0ZmY1IgorICAgICAgICB9CisgICAgICBdLAorICAgICAgImNoZCI6IFsKKyAgICAgICAgeworICAgICAgICAg
+          ICJuYW1lIjogImNhcC13emQtNS5jaGQiLAorICAgICAgICAgICJzaGExIjogIjAzNGMzNzVjM2YyZjY4NzIzZWVmNTMwYjQwZGE5
+          MDlhN2JlN2I1NTYiCisgICAgICAgIH0KKyAgICAgIF0KKyAgICB9LAorICAgICJzZmlpaSI6IHsKKyAgICAgICJiaW9zIjogWwor
+          ICAgICAgICB7CisgICAgICAgICAgImNyYyI6ICIyNzY5OWRkYyIsCisgICAgICAgICAgIm5hbWUiOiAic2ZpaWlfZXVyby4yOWY0
+          MDAudTIiLAorICAgICAgICAgICJzaGExIjogImQ4YjUyNWNkMjdlNTg0NTYwYjEyOTU5OGRmMzFmZDJjNWIyYTY4MmEiCisgICAg
+          ICAgIH0KKyAgICAgIF0sCisgICAgICAiY2hkIjogWworICAgICAgICB7CisgICAgICAgICAgIm5hbWUiOiAiY2FwLXNmMy0zLmNo
+          ZCIsCisgICAgICAgICAgInNoYTEiOiAiMjBhYTQ2ZjhmZmViMjM1MjA1ZGM5NWNmZDhmYmE0MmM3ZDEwMjM1NSIKKyAgICAgICAg
+          fQorICAgICAgXQorICAgIH0sCisgICAgInNmaWlpMiI6IHsKKyAgICAgICJiaW9zIjogWworICAgICAgICB7CisgICAgICAgICAg
+          ImNyYyI6ICI3NWRkNzJlMCIsCisgICAgICAgICAgIm5hbWUiOiAic2ZpaWkyX3VzYS4yOWY0MDAudTIiLAorICAgICAgICAgICJz
+          aGExIjogIjVhMTJkNmVhNjczNGRmNWRlMDBlY2VlNmY5ZWY0NzA3NDlkMmYyNDIiCisgICAgICAgIH0KKyAgICAgIF0sCisgICAg
+          ICAiY2hkIjogWworICAgICAgICB7CisgICAgICAgICAgIm5hbWUiOiAiY2FwLTNnYTAwMC5jaGQiLAorICAgICAgICAgICJzaGEx
+          IjogImEwYzExYTVjMzA1N2RjMWFkMzk2MmFhMzhhZGY5NWFjYjM0MzBiZWMiCisgICAgICAgIH0KKyAgICAgIF0KKyAgICB9LAor
+          ICAgICJzZmlpaTMiOiB7CisgICAgICAiYmlvcyI6IFsKKyAgICAgICAgeworICAgICAgICAgICJjcmMiOiAiMzBiYmYyOTMiLAor
+          ICAgICAgICAgICJuYW1lIjogInNmaWlpM19ldXJvLjI5ZjQwMC51MiIsCisgICAgICAgICAgInNoYTEiOiAiZjA5NGMyZWVhZjRm
+          NjcwOTA2MDE5N2FjYTM3MWE0NTMyMzQ2YmY3OCIKKyAgICAgICAgfQorICAgICAgXSwKKyAgICAgICJjaGQiOiBbCisgICAgICAg
+          IHsKKyAgICAgICAgICAibmFtZSI6ICJjYXAtMzNzLTIuY2hkIiwKKyAgICAgICAgICAic2hhMSI6ICI1YTA5MDk1NmZjNmQ2OGU0
+          OTZhYzQyODU0MTk5MDU5ODk4ZjJmZTE2IgorICAgICAgICB9CisgICAgICBdCisgICAgfQorICB9LAorICAiZGVmZXJyZWQiOiB7
+          CisgICAgImpvam9iYSI6ICJQU0FyY2FkZSBFdXJvIDk5MDkyNyBDRCBtYXRjaGVzIHN0b2NrIGpvam9iYXIxOyBjdXJyZW50IE1B
+          TUUgam9qb2JhIGlzIEV1cm8gOTkxMDE1IE5PIENELiBEbyBub3QgY29uZmxhdGUuIgorICB9LAorICAicGhhc2UiOiAiZXhwZXJp
+          bWVudGFsOyBnYW1lcGxheSB1bnZlcmlmaWVkIiwKKyAgInNjb3BlIjogIm1hY2hpbmUgUk9NIGxvYWRpbmcgb25seTsgbm9ybWFs
+          IGxvb2t1cCBmaXJzdDsgZXhhY3Qgc2l6ZSBhbmQgQ1JDL1NIQTEgcmVxdWlyZWQ7IG5vIHNvZnR3YXJlIGxpc3Qgb3IgQ0hEIGFs
+          aWFzOyBtZWRpYSBhdWRpdCBtYXkgc3RpbGwgZXhwZWN0IG9sZCBuYW1lcyIsCisgICJzb3VyY2VfY29tbWl0IjogIjM0M2Q2MjEy
+          MzFkZWU2MmI2Nzk3ZjljYmUxOWI5YWZkNjJkZmFkYmMiCit9CmRpZmYgLS1naXQgYS9zcmMvZW11L3JvbWxvYWQuY3BwIGIvc3Jj
+          L2VtdS9yb21sb2FkLmNwcAppbmRleCA0NzZkYzhmMTI5MzA2YTk0ZGI3MDQxZDc1NzE3MGEzMjEwM2RhOWIxLi4xMjljYzllZDgz
+          MDZlMTYzY2ZhZTQwNzk3ZmQxYzMzMDJjYjgxZGE2IDEwMDY0NAotLS0gYS9zcmMvZW11L3JvbWxvYWQuY3BwCisrKyBiL3NyYy9l
+          bXUvcm9tbG9hZC5jcHAKQEAgLTc0MSwxMyArNzQxLDUzIEBAIHN0ZDo6dW5pcXVlX3B0cjxlbXVfZmlsZT4gcm9tX2xvYWRfbWFu
+          YWdlcjo6b3Blbl9yb21fZmlsZSgKIAogCS8vIGV4dHJhY3QgQ1JDIHRvIHVzZSBmb3Igc2VhcmNoaW5nCiAJdTMyIGNyYyA9IDA7
+          Ci0JYm9vbCBjb25zdCBoYXNfY3JjID0gdXRpbDo6aGFzaF9jb2xsZWN0aW9uKHJvbXAtPmhhc2hkYXRhKCkpLmNyYyhjcmMpOwor
+          CXV0aWw6Omhhc2hfY29sbGVjdGlvbiBjb25zdCBleHBlY3RlZChyb21wLT5oYXNoZGF0YSgpKTsKKwlib29sIGNvbnN0IGhhc19j
+          cmMgPSBleHBlY3RlZC5jcmMoY3JjKTsKIAogCS8vIGF0dGVtcHQgcmVhZGluZyB1cCB0aGUgY2hhaW4gdGhyb3VnaCB0aGUgcGFy
+          ZW50cwogCS8vIGl0IGFsc28gYXV0b21hdGljYWxseSBhdHRlbXB0cyBhbnkga2luZCBvZiBsb2FkIGJ5IGNoZWNrc3VtIHN1cHBv
+          cnRlZCBieSB0aGUgYXJjaGl2ZXMuCiAJc3RkOjp1bmlxdWVfcHRyPGVtdV9maWxlPiByZXN1bHQoCiAJCQlvcGVuX3JvbV9maWxl
+          KHNlYXJjaHBhdGgsIHRyaWVkX2ZpbGVfbmFtZXMsIGhhc19jcmMsIGNyYywgUk9NX0dFVE5BTUUocm9tcCksIGZpbGVycikpOwog
+          CisJLy8gUFNBcmNhZGUgbWVyZ2VkIENQUzMgYXJjaGl2ZXMgdXNlIHRoZSBvcmlnaW5hbCBDRCBwYXJlbnQgZmlsZW5hbWVzLgor
+          CS8vIEtlZXAgbm9ybWFsIHNlYXJjaCBwcmVjZWRlbmNlIGFuZCByZXF1aXJlIGJvdGggaGFzaGVzIGFuZCB0aGUgZXhhY3Qgc2l6
+          ZQorCS8vIGZvciB0aGlzIGFkZGl0aW9uYWwgc2VhcmNoLiBOZXZlciBzdWJzdGl0dXRlIGEgc29mdHdhcmUtbGlzdCBST00uCisJ
+          aWYgKGZpbGVyciAmJiAhZnJvbV9saXN0ICYmIGhhc19jcmMgJiYKKwkJCShleHBlY3RlZC5oYXNoX3R5cGVzKCkgPT0gdXRpbDo6
+          aGFzaF9jb2xsZWN0aW9uOjpIQVNIX1RZUEVTX0FMTCkgJiYKKwkJCSFleHBlY3RlZC5mbGFnKHV0aWw6Omhhc2hfY29sbGVjdGlv
+          bjo6RkxBR19OT19EVU1QKSkKKwl7CisJCWZvciAoYXV0byBjb25zdCAmcGFyZW50IDogc2VhcmNocGF0aCkKKwkJeworCQkJY2hh
+          ciBjb25zdCAqYWxpYXMgPSBudWxscHRyOworCQkJaWYgKHBhcmVudCA9PSAic2ZpaWluYyIpIGFsaWFzID0gInNmaWlpIjsKKwkJ
+          CWVsc2UgaWYgKHBhcmVudCA9PSAic2ZpaWkybmMiKSBhbGlhcyA9ICJzZmlpaTIiOworCQkJZWxzZSBpZiAocGFyZW50ID09ICJz
+          ZmlpaTNuYyIpIGFsaWFzID0gInNmaWlpMyI7CisJCQllbHNlIGlmIChwYXJlbnQgPT0gImpvam9uYyIpIGFsaWFzID0gImpvam8i
+          OworCQkJZWxzZSBpZiAocGFyZW50ID09ICJqb2pvYmFuYyIpIGFsaWFzID0gImpvam9iYSI7CisJCQllbHNlIGlmIChwYXJlbnQg
+          PT0gInJlZGVhcnRuIikgYWxpYXMgPSAicmVkZWFydGgiOworCQkJaWYgKCFhbGlhcykKKwkJCQljb250aW51ZTsKKworCQkJc3Rk
+          Ojp2ZWN0b3I8c3RkOjpzdHJpbmc+IGNvbnN0IGZhbGxiYWNre2FsaWFzfTsKKwkJCXN0ZDo6ZXJyb3JfY29uZGl0aW9uIGFsaWFz
+          X2Vycm9yOworCQkJYXV0byBjYW5kaWRhdGUgPSBvcGVuX3JvbV9maWxlKGZhbGxiYWNrLCB0cmllZF9maWxlX25hbWVzLCB0cnVl
+          LCBjcmMsIFJPTV9HRVROQU1FKHJvbXApLCBhbGlhc19lcnJvcik7CisJCQl3aGlsZSAoY2FuZGlkYXRlICYmICFhbGlhc19lcnJv
+          cikKKwkJCXsKKwkJCQlpZiAoKGNhbmRpZGF0ZS0+c2l6ZSgpID09IHJvbXNpemUpICYmCisJCQkJCQkoZXhwZWN0ZWQgPT0gY2Fu
+          ZGlkYXRlLT5oYXNoZXMoZXhwZWN0ZWQuaGFzaF90eXBlcygpKSkgJiYKKwkJCQkJCSFjYW5kaWRhdGUtPnNlZWsoMCwgU0VFS19T
+          RVQpKQorCQkJCXsKKwkJCQkJcmVzdWx0ID0gc3RkOjptb3ZlKGNhbmRpZGF0ZSk7CisJCQkJCWZpbGVyci5jbGVhcigpOworCQkJ
+          CQlicmVhazsKKwkJCQl9CisJCQkJYWxpYXNfZXJyb3IgPSBjYW5kaWRhdGUtPm9wZW5fbmV4dCgpOworCQkJfQorCQkJaWYgKCFm
+          aWxlcnIpCisJCQkJYnJlYWs7CisJCX0KKwl9CisKIAkvLyB1cGRhdGUgY291bnRlcnMKIAltX3JvbXNsb2FkZWQrKzsKIAltX3Jv
+          bXNsb2FkZWRzaXplICs9IHJvbXNpemU7CmRpZmYgLS1naXQgYS9zcmMvaGJtYW1lL2hibWFtZS5sc3QgYi9zcmMvaGJtYW1lL2hi
+          bWFtZS5sc3QKaW5kZXggNGM1ZTA4YWI2YjUxY2M4MGE4ODE3NzhjZGU0MTc5MTM5ZGVhZjkyMy4uYjU0Y2UxN2Q0MWU4YTAwMDVh
+          MDU5YjM4MDhkNGVmZTVkODFiZWVjMSAxMDA2NDQKLS0tIGEvc3JjL2hibWFtZS9oYm1hbWUubHN0CisrKyBiL3NyYy9oYm1hbWUv
+          aGJtYW1lLmxzdApAQCAtMjI3MCw2ICsyMjcwLDEyIEBAIHNmejNtaXgzMQogc2Z6M21peAogCiBAc291cmNlOmNwczMuY3BwCisv
+          LyBQU0FyY2FkZSBuYXRpdmUgQ0QgcGFyZW50cyAobWF0Y2hlZCBCSU9TIGFuZCBDSEQgbWV0YWRhdGEpCitqb2pvCityZWRlYXJ0
+          aAorc2ZpaWkKK3NmaWlpMgorc2ZpaWkzCiAvLyBQU0FyY2FkZSBDUFMgYmF0Y2ggcHJldmlldwogam9qb2JhaGMwMQogam9qb2hj
+          MDEKZGlmZiAtLWdpdCBhL3Rlc3RzL3Rlc3RfY3BzM19uYXRpdmUucHkgYi90ZXN0cy90ZXN0X2NwczNfbmF0aXZlLnB5Cm5ldyBm
+          aWxlIG1vZGUgMTAwNjQ0CmluZGV4IDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAuLjgxNWQ1MzBjZTNm
+          OWM1MjBjZGVjNGRjODU2YzQ3ZTY1OTBiMmYwNjkKLS0tIC9kZXYvbnVsbAorKysgYi90ZXN0cy90ZXN0X2NwczNfbmF0aXZlLnB5
+          CkBAIC0wLDAgKzEsMjcgQEAKKyIiIkNoZWNrIG5hdGl2ZSBDUFMzIHNvdXJjZSBhbmQgcmVnaXN0cmF0aW9uIG1ldGFkYXRhIChy
+          dW50aW1lIHRlc3RlZCBzZXBhcmF0ZWx5KS4iIiIKK2ltcG9ydCB1bml0dGVzdCwganNvbiwgcmUKK2Zyb20gcGF0aGxpYiBpbXBv
+          cnQgUGF0aAorUk9PVD1QYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50c1sxXQorY2xhc3MgQ1BTM05hdGl2ZVRlc3RzKHVu
+          aXR0ZXN0LlRlc3RDYXNlKToKKyAgICBkZWYgdGVzdF9leGFjdF9hbGlhc2VzKHNlbGYpOgorICAgICAgICBtYW5pZmVzdD1qc29u
+          LmxvYWRzKChST09ULydjb21wYXRpYmlsaXR5L2NwczMtbmF0aXZlLmpzb24nKS5yZWFkX3RleHQoKSkKKyAgICAgICAgc291cmNl
+          PShST09ULydzcmMvZW11L3JvbWxvYWQuY3BwJykucmVhZF90ZXh0KCkKKyAgICAgICAgYmxvY2s9c291cmNlLnNwbGl0KCcvLyBQ
+          U0FyY2FkZSBtZXJnZWQgQ1BTMyBhcmNoaXZlcycsMSlbMV0uc3BsaXQoJy8vIHVwZGF0ZSBjb3VudGVycycsMSlbMF0KKyAgICAg
+          ICAgc2VsZi5hc3NlcnRFcXVhbChkaWN0KHJlLmZpbmRhbGwocidwYXJlbnQgPT0gIihbYS16MC05XSspIlwpIGFsaWFzID0gIihb
+          YS16MC05XSspIicsYmxvY2spKSxtYW5pZmVzdFsnYWxpYXNlcyddKQorICAgICAgICBmb3IgZ3VhcmQgaW4gKCdmaWxlcnIgJiYg
+          IWZyb21fbGlzdCAmJiBoYXNfY3JjJywnSEFTSF9UWVBFU19BTEwnLCdGTEFHX05PX0RVTVAnLCdjYW5kaWRhdGUtPnNpemUoKSA9
+          PSByb21zaXplJywnZXhwZWN0ZWQgPT0gY2FuZGlkYXRlLT5oYXNoZXMoZXhwZWN0ZWQuaGFzaF90eXBlcygpKScsJyFjYW5kaWRh
+          dGUtPnNlZWsoMCwgU0VFS19TRVQpJywnZmlsZXJyLmNsZWFyKCknKToKKyAgICAgICAgICAgIHNlbGYuYXNzZXJ0SW4oZ3VhcmQs
+          YmxvY2spCisgICAgZGVmIHRlc3RfbmF0aXZlX2NkX3BhcmVudHMoc2VsZik6CisgICAgICAgIGRhdGE9anNvbi5sb2FkcygoUk9P
+          VC8nY29tcGF0aWJpbGl0eS9jcHMzLW5hdGl2ZS5qc29uJykucmVhZF90ZXh0KCkpCisgICAgICAgIHN0b2NrPShST09ULydzcmMv
+          bWFtZS9jYXBjb20vY3BzMy5jcHAnKS5yZWFkX3RleHQoKQorICAgICAgICBzZWN0aW9uPShST09ULydzcmMvaGJtYW1lL2hibWFt
+          ZS5sc3QnKS5yZWFkX3RleHQoKS5zcGxpdCgnQHNvdXJjZTpjcHMzLmNwcFxuJylbMV0uc3BsaXQoJ0Bzb3VyY2U6JylbMF0KKyAg
+          ICAgICAgZm9yIG5hbWUsZW50cnkgaW4gZGF0YVsnY2RfcGFyZW50cyddLml0ZW1zKCk6CisgICAgICAgICAgICBzZWxmLmFzc2Vy
+          dEVxdWFsKGxlbihyZS5maW5kYWxsKHInKD9tKV4nK25hbWUrcidccyokJyxzZWN0aW9uKSksMSkKKyAgICAgICAgICAgIGJsb2Nr
+          PXJlLnNlYXJjaChyJ1JPTV9TVEFSVFwoXHMqJytuYW1lK3InXHMqXCkoLio/KVJPTV9FTkQnLHN0b2NrLHJlLlMpWzFdCisgICAg
+          ICAgICAgICBmb3IgYmlvcyBpbiBlbnRyeVsnYmlvcyddOgorICAgICAgICAgICAgICAgIHNlbGYuYXNzZXJ0SW4oYmlvc1snbmFt
+          ZSddLGJsb2NrKQorICAgICAgICAgICAgICAgIHNlbGYuYXNzZXJ0SW4oYmlvc1snY3JjJ10sYmxvY2spCisgICAgICAgICAgICAg
+          ICAgc2VsZi5hc3NlcnRJbihiaW9zWydzaGExJ10sYmxvY2spCisgICAgICAgICAgICBmb3IgY2hkIGluIGVudHJ5WydjaGQnXToK
+          KyAgICAgICAgICAgICAgICBzZWxmLmFzc2VydEluKGNoZFsnbmFtZSddWzotNF0sYmxvY2spCisgICAgICAgICAgICAgICAgc2Vs
+          Zi5hc3NlcnRJbihjaGRbJ3NoYTEnXSxibG9jaykKKyAgICAgICAgc2VsZi5hc3NlcnROb3RJbignam9qb2JhJyxkYXRhWydjZF9w
+          YXJlbnRzJ10pCg==
+          PATCH_DATA
+          echo "4c230e1d79517e8a79c50c41258bb814c97fcba136440138f42d653130d2c495  native-report/experimental.patch" | sha256sum -c -
+          git apply --check --index native-report/experimental.patch
+          git apply --index native-report/experimental.patch
+          git diff --cached --check
+          git write-tree > native-report/experimental-tree.txt
+          cp compatibility/cps3-native.json native-report/
+          printf '%s\n' "4c230e1d79517e8a79c50c41258bb814c97fcba136440138f42d653130d2c495" > native-report/patch.sha256
 
       - name: Validate extension and compatibility manifests
         run: |
@@ -223,6 +261,37 @@ jobs:
             echo "Compiler cache not installed: build stopped before setup."
           fi
 
+      - name: Verify linked native CPS3 drivers
+        if: inputs.operation == 'cps3-native-test'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CORE=$(find . -type f -name '*libretro*.so' -not -path './.ccache/*' -not -path './artifacts/*' -print -quit)
+          test -n "$CORE"
+          "$ANDROID_NDK_LLVM/bin/llvm-nm" --demangle --defined-only "$CORE" > "$RUNNER_TEMP/native-symbols.txt"
+          python3 - <<'PY_SYMBOLS'
+          import os, re, json
+          from pathlib import Path
+          data = json.loads(Path("compatibility/cps3-native.json").read_text())
+          previous = json.loads(Path("compatibility/cps-batch19.json").read_text())
+          expected = set(data["cd_parents"]) | set(data["aliases"]) | {g["id"] for g in previous["games"]}
+          found = set(re.findall(r"(?m)\bdriver_([a-z0-9_]+)\s*$", (Path(os.environ["RUNNER_TEMP"])/"native-symbols.txt").read_text(errors="replace")))
+          missing = sorted(expected-found)
+          print(f"Verified {len(expected & found)}/{len(expected)} CPS driver symbols")
+          if missing:
+              raise SystemExit("Missing driver symbols: " + ", ".join(missing))
+          Path("native-report/symbol-check.txt").write_text(f"Verified {len(expected)}/{len(expected)} CPS driver symbols\n")
+          PY_SYMBOLS
+
+      - name: Upload native CPS3 review
+        if: inputs.operation == 'cps3-native-test'
+        uses: actions/upload-artifact@v6
+        with:
+          name: CPS3-native-review-${{ github.run_number }}-${{ github.run_attempt }}
+          path: native-report/
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Locate and package compiled core
         shell: bash
         run: |
@@ -272,6 +341,9 @@ jobs:
           grep -q "retro_run" artifacts/exported-symbols.txt
           grep -q "retro_load_game" artifacts/exported-symbols.txt
 
+          if [ -d native-report ]; then
+            cp native-report/experimental-tree.txt native-report/patch.sha256 native-report/symbol-check.txt artifacts/
+          fi
           cd artifacts
 
           sha256sum hbmame_libretro_android.so \
