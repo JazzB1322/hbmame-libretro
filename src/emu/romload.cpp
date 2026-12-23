@@ -741,12 +741,52 @@ std::unique_ptr<emu_file> rom_load_manager::open_rom_file(
 
 	// extract CRC to use for searching
 	u32 crc = 0;
-	bool const has_crc = util::hash_collection(romp->hashdata()).crc(crc);
+	util::hash_collection const expected(romp->hashdata());
+	bool const has_crc = expected.crc(crc);
 
 	// attempt reading up the chain through the parents
 	// it also automatically attempts any kind of load by checksum supported by the archives.
 	std::unique_ptr<emu_file> result(
 			open_rom_file(searchpath, tried_file_names, has_crc, crc, ROM_GETNAME(romp), filerr));
+
+	// PSArcade merged CPS3 archives use the original CD parent filenames.
+	// Keep normal search precedence and require both hashes and the exact size
+	// for this additional search. Never substitute a software-list ROM.
+	if (filerr && !from_list && has_crc &&
+			(expected.hash_types() == util::hash_collection::HASH_TYPES_ALL) &&
+			!expected.flag(util::hash_collection::FLAG_NO_DUMP))
+	{
+		for (auto const &parent : searchpath)
+		{
+			char const *alias = nullptr;
+			if (parent == "sfiiinc") alias = "sfiii";
+			else if (parent == "sfiii2nc") alias = "sfiii2";
+			else if (parent == "sfiii3nc") alias = "sfiii3";
+			else if (parent == "jojonc") alias = "jojo";
+			else if (parent == "jojobanc") alias = "jojoba";
+			else if (parent == "redeartn") alias = "redearth";
+			if (!alias)
+				continue;
+
+			std::vector<std::string> const fallback{alias};
+			std::error_condition alias_error;
+			auto candidate = open_rom_file(fallback, tried_file_names, true, crc, ROM_GETNAME(romp), alias_error);
+			while (candidate && !alias_error)
+			{
+				if ((candidate->size() == romsize) &&
+						(expected == candidate->hashes(expected.hash_types())) &&
+						!candidate->seek(0, SEEK_SET))
+				{
+					result = std::move(candidate);
+					filerr.clear();
+					break;
+				}
+				alias_error = candidate->open_next();
+			}
+			if (!filerr)
+				break;
+		}
+	}
 
 	// update counters
 	m_romsloaded++;

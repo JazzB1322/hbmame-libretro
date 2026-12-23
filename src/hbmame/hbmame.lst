@@ -2270,6 +2270,12 @@ sfz3mix31
 sfz3mix
 
 @source:cps3.cpp
+// PSArcade native CD parents (matched BIOS and CHD metadata)
+jojo
+redearth
+sfiii
+sfiii2
+sfiii3
 // PSArcade CPS batch preview
 jojobahc01
 jojohc01

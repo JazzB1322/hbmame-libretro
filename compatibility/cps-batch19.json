@@ -8473,6 +8473,6 @@
       ],
       "note": "Required by QSound games; user supplies their own matching device ROM."
     },
-    "cps3": "Existing HBMAME no-CD parent names are retained; compatible original PSArcade parent names remain a future task."
+    "cps3": "Existing HBMAME no-CD driver IDs retained. Native PSArcade merged parent ROM fallback added in compatibility/cps3-native.json; exact hashes and size required. Five CD parents enabled; direct jojoba CD ID still deferred. Media auditing not changed."
   }
 }

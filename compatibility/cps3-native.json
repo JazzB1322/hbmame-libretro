@@ -1,0 +1,102 @@
+{
+  "aliases": {
+    "jojobanc": "jojoba",
+    "jojonc": "jojo",
+    "redeartn": "redearth",
+    "sfiii2nc": "sfiii2",
+    "sfiii3nc": "sfiii3",
+    "sfiiinc": "sfiii"
+  },
+  "android_test_evidence": "User reported the games are working after build 24 testing instructions. Individual results and exhaustive coverage were not supplied.",
+  "automated_tests_passed": 36,
+  "cd_parents": {
+    "jojo": {
+      "bios": [
+        {
+          "crc": "513e40ec",
+          "name": "jojo_euro.29f400.u2",
+          "sha1": "03b91f0fbd5be56d24feed4698c7543d4df07837"
+        }
+      ],
+      "chd": [
+        {
+          "name": "cap-jjk-3.chd",
+          "sha1": "dc6e74b5e02e13f62cb8c4e234dd6061501e49c1"
+        }
+      ]
+    },
+    "redearth": {
+      "bios": [
+        {
+          "crc": "02e0f336",
+          "name": "redearth_euro.29f400.u2",
+          "sha1": "acc37e830dfeb9674f5a0fb24f4cc23217ae4ff5"
+        }
+      ],
+      "chd": [
+        {
+          "name": "cap-wzd-5.chd",
+          "sha1": "034c375c3f2f68723eef530b40da909a7be7b556"
+        }
+      ]
+    },
+    "sfiii": {
+      "bios": [
+        {
+          "crc": "27699ddc",
+          "name": "sfiii_euro.29f400.u2",
+          "sha1": "d8b525cd27e584560b129598df31fd2c5b2a682a"
+        }
+      ],
+      "chd": [
+        {
+          "name": "cap-sf3-3.chd",
+          "sha1": "20aa46f8ffeb235205dc95cfd8fba42c7d102355"
+        }
+      ]
+    },
+    "sfiii2": {
+      "bios": [
+        {
+          "crc": "75dd72e0",
+          "name": "sfiii2_usa.29f400.u2",
+          "sha1": "5a12d6ea6734df5de00ecee6f9ef470749d2f242"
+        }
+      ],
+      "chd": [
+        {
+          "name": "cap-3ga000.chd",
+          "sha1": "a0c11a5c3057dc1ad3962aa38adf95acb3430bec"
+        }
+      ]
+    },
+    "sfiii3": {
+      "bios": [
+        {
+          "crc": "30bbf293",
+          "name": "sfiii3_euro.29f400.u2",
+          "sha1": "f094c2eeaf4f6709060197aca371a4532346bf78"
+        }
+      ],
+      "chd": [
+        {
+          "name": "cap-33s-2.chd",
+          "sha1": "5a090956fc6d68e496ac42854199059898f2fe16"
+        }
+      ]
+    }
+  },
+  "deferred": {
+    "jojoba": "PSArcade Euro 990927 CD matches stock jojobar1; current MAME jojoba is Euro 991015 NO CD. Do not conflate."
+  },
+  "individual_results": "not recorded",
+  "linked_cps_symbols": 661,
+  "other_platform_gameplay": "untested",
+  "phase": "integrated-android-user-reported-working",
+  "scope": "machine ROM loading only; normal lookup first; exact size and CRC/SHA1 required; no software list or CHD alias; media audit may still expect old names",
+  "source_commit": "343d621231dee62b6797f9cbe19b9afd62dfadbc",
+  "tested_build": 24,
+  "tested_source_commit": "ae94783ded7a332a86cbca33925ba149a780c210",
+  "tested_source_patch_sha256": "4c230e1d79517e8a79c50c41258bb814c97fcba136440138f42d653130d2c495",
+  "tested_source_tree": "5a1777cbc3f608c883a5cc152e012cedea81df4f"
+}
