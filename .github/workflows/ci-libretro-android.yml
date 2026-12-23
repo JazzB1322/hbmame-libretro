@@ -8,53 +8,34 @@ permissions:
 
 concurrency:
   group: hbmame-android-arm64-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  build:
+  integrate-tested-cps:
     if: github.ref == 'refs/heads/psarcade-neogeo-expansion'
     runs-on: ubuntu-latest
-    timeout-minutes: 360
-
-    env:
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_MAXSIZE: 3G
-      CCACHE_COMPRESS: "true"
-      CCACHE_COMPRESSLEVEL: "6"
-      CCACHE_COMPILERCHECK: content
-      CCACHE_BASEDIR: ${{ github.workspace }}
-      ANDROID_API: "30"
-      PSARCADE_COMPAT: "experimental CPS batch 19; 650 staged registrations"
-
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - name: Checkout source
         uses: actions/checkout@v7
-        with:
-          persist-credentials: false
 
-      - name: Validate extension and compatibility manifests
-        run: |
-          python3 tools/enhanced_extensions.py --check
-          python3 tools/m68000_compatibility.py --check
-
-      - name: Run all automated tests
-        run: |
-          python3 -m unittest discover -s tests -p "test_*.py" -v
-
-      - name: Verify experimental base
+      - name: Verify exact tested base
         shell: bash
         run: |
           set -euo pipefail
-          BASE="1a41bcd7c283c79e39bd9fe4a5cc7fa1d1f2d178"
+          test "$GITHUB_REF" = "refs/heads/psarcade-neogeo-expansion"
+          BASE="bbc173599cd25e6f0b83760d1545d05bb55261ae"
           git fetch --no-tags --depth=1 origin "$BASE"
           test "$(git diff --name-only "$BASE" HEAD)" = ".github/workflows/ci-libretro-android.yml"
-          mkdir -p "$RUNNER_TEMP/cps19" report
-          : > "$RUNNER_TEMP/cps19/patch.b64"
+          mkdir -p "$RUNNER_TEMP/cps20"
+          : > "$RUNNER_TEMP/cps20/patch.b64"
 
-      - name: Load verified source patch part 1
+      - name: Load tested patch part 1
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           eNrsvd9zXDeu7/s+f4XKr7OzhwBBgrzzsn9WnZepulX3vp2HKRAgLSmx5C2rM8mcuv/7xZKTc7Yl2U5r2GtaHiYpx+ruRS32ZwH4
           gj9Auxrj4rvv3l7dX8gf9Pbde7m/alc/XN3//Ad9/+G7Jvd6CfWfrz/c3ly0r3zgdzf9Lxfj6od+8e7W+gWEkIl+d3Vj/aeL8Bv/
           +ed/ZiolptZVRWKxkkvpISVhNIUgUXLPOKD+7rvvvrv4g/Uf/3Bz+OGH3/3+97//+g3+y79cfBf+KVz8Hv6pUCoX//Ivv/v9//rd
@@ -197,10 +178,10 @@ jobs:
           Up9XaOG6zTbLtsxyJ7PU2ejW4ac7obufTO5+gdsH3GG2ijksFbMXutmR7rAi3V7oZke6w4p0e6F7/8Nsdp+0uOCdDt7NseuzPwft
           PATCH_DATA
 
-      - name: Load verified source patch part 2
+      - name: Load tested patch part 2
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           A5z1/PROdblYwFKXbYNql1Fp9LwV4KKwVU/cKtlmDFoT9W3NydgO9MkQtmOGGfOYdnqP3d68nRsJH7e4TPJkJvmik4Q/x+3bOUX4
           rJG1mcjaQrYDMpuJzBayHZD1mcj6QrYDsjET2VjIdkD2biaydwvZDshuZiK7WchOj+xSA8zLvNPKvDu0XAxa5MLcMZQaa28xbxui
           CdX/qAGKJ9tFUxtQUksNolWuCAZ9zOOK07ied7WZnUZUMLQOXfp2Pl/j6oBj1pakQUjWipWqBoNCHDGZxW7DaUrf1r+USDaPa5zH
@@ -343,10 +324,10 @@ jobs:
           3ZdctTRdDQeH6O5IDLtuCSslZY7XEm0UgW1aodE5Jg+iq1UOUyodXKyQo5zE1XxI4l2BsjtEwAR52QhMWPgxmMGcELel7qphm1wY
           PATCH_DATA
 
-      - name: Load verified source patch part 3
+      - name: Load tested patch part 3
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           1nd2o/XoRo/9oECSbYm8zxaNM1qUY+N58fyCdVrgmmq1XmoYWRA7GJOjQ1ThyZtS/UHTuCvwrkeqxsG6rwV2yQRbg5svGFvHrLoi
           3YSc2VppxQ0PwtzqwSGmOxLv2OLog8ht3C4mMI9ioq2IjFxoCe7eJGlY4WaAW8M15OJNPCTxrsBdW3SxFqDIZk7h1B1CdgsblwTF
           wbswwmAOGSGaY4dofZh82DLI3pG4a4txVNuk0WZSGXFEN6PWganknmOrDop2OUZFs+AHvnQHTeOuwF1bBHLAu8SwmVOfssY0rUHo
@@ -489,10 +470,10 @@ jobs:
           14u9I5YulHqA+Y6WZgRuGkod6gjevTW2bLC3pZEMHEeEagcWVgTbKV27EDkZJgzh2KWauSkFMXX1w08P8lKy1scxFU1vKeqSEpcN
           PATCH_DATA
 
-      - name: Load verified source patch part 4
+      - name: Load tested patch part 4
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           GGHwBSEYZHUCCvZMBWtLa5jMCAQvDVsC79DSGKEutwlocuje8yiG4M0kIIKRWJLREt4J6wnkzmn3tDmBoKV2S6C7E0ENC9DeCCwO
           wQ3CeTIl+E5dENV1abphrA/Wg/QIpjZmBIKV+i2Buzp0WHipuI0OXUWoBv8goec24HPhkorFTGaHuEaa0SVdTHgyJ21rTsp5rl1m
           yTX0OtVLh9stoXm/JjMIY+3wLKYbBkuNLDBdKmV4M0tJj0BH2wPoqKvBUpxqIuM5ERR663LyFbETnh2gkmoWqh4DYNOiSeZup3AV
@@ -635,10 +616,10 @@ jobs:
           ahGFOHGt3URulImCqVWKoBYE4+7ZZ11rVoMtB1sOthxsOdhysOVgy8GWj8GWTj0bW3570vjN6pcXF/hNd3Kluz9XflTO8nIM6ksw
           PATCH_DATA
 
-      - name: Load verified source patch part 5
+      - name: Load tested patch part 5
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           pSClv1EEdHvOspHzdQp/nhJbZRHxGINBCp4GYOWTgrc0Wklc0i24uzedr83ThuW7mLK3hHDT3Uy03DPYLcKxVM2BdE8R7yT3CNhw
           3vSGBewHUw6mHEw5mHIw5WDKwZSDKQ/HlPqaKf29amSe5Yftd38DmMunP8x1MfEB7i6Nue5v/5CDk4duELXcH0pzEkc1VROuucFJ
           WW+4sWYdAHDBWu0R/WpXRqnWorO17rv9HZZTlIbJqzJfmMFQO4e1zMaDV+EuG9gOAV9XuZ0ek8JfgWf7nhd2YH2RKYPBakOkmDwH
@@ -781,10 +762,10 @@ jobs:
           dxm+VXzSmur6PMS5eGMhwUNnDHWyCSsZtlwLZDDbtSEpz5FpmTnvMnyrL1dqobHNcw3knLsrDM1i4NWLwgPGkKiQa1a5Is0eI7zX
           PATCH_DATA
 
-      - name: Load verified source patch part 6
+      - name: Load tested patch part 6
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           MnjeZXhzjLXBDMZ/ZgWTtPQjw0wOVAPoyBkvHfqqttZElUOKeP3mMPT5lPw56PMnQ5/2mj7jA2sH/eqM/9/x22M+WX11tvqQP/cl
           0m/Pvl3/0G/r8QXI9F7o+fbHg2BnpzPzgsyH5fBvRn2GDC5mioTN926sNCh0vlDrPbEUe1ZOVwOXFVItiExuB25eGqUPW9HeDIPW
           wmX4uQZ/bEbKz+seU8GkNsZ7+G8CDFowpqRg4MR0GbXERy3xUUt81BIftcRHLfFRS/xzqCWu8aa+vKShA3c0+vc7C4n/cHzxepVP
@@ -927,10 +908,10 @@ jobs:
           F0Bvl4XYbPDOk0NIk6XZFYivO1n6DmC0RZu7iOu2Tem2AoycHTpBp4IDXvdQwHoB7msL/9K8R0ejk6n5zpL/Dpu7iOu2TZHb7GOe
           PATCH_DATA
 
-      - name: Load verified source patch part 7
+      - name: Load tested patch part 7
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           adZA9OFZVTEOX2pYkYLtiC8c5hTLhlj0Ni7anIlLpbvpHtM6YtYYyXFud9OzjQrOPATtMpy3xxvN2qbU2BtIGXAspUqLNsNdm+a+
           zQAW73ZO1nGsAT2yLwTSgQ1ZwFQRaJAAuHg1nCOiHF62me7adPdt4pYsx5naC0iiee8wc3qolgqkKpUI0oL3BN/VUEnyT5Zs3hDX
           lc1w36aEgL7kKT70EGXvG+Hl9cZZVZAA4nSFUBHgg3C9GCLd44cQ19avLBEXd+919nMjJQwwF6DLzWZoMxUmTDW8/Opd7R6srRHC
@@ -1073,10 +1054,10 @@ jobs:
           pXVNwROu+/+5k63ZabdJOUI/d/zCAMEz6hlhdWCAfJDuz9zw5ErwhVkeisk1PBacBakWwDkl6WxKk+aSrtE0FoYxRboyN58dovwM
           PATCH_DATA
 
-      - name: Load verified source patch part 8
+      - name: Load tested patch part 8
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           NMJUAleDdEAA+zutX3Po9osnY/NXdCHVLq+qP33JF+d8ufnsv04vwcwvwbDXzdXNc+MeC8j2SIDM1w1HLC90Vm/ZazdrjPdJ1sK0
           A0tUBCsxWAXAyT1gbmi4KkQoiGNWKYpv9TrZA8jUSsPQmhQ15uZD82Rk6ReBWEFsrxh/k11ogEhCrFapHMBvS+3VA6msS56kJopQ
           c8iMkLpC5hBywflte7t7kDJngui4WgYgD0AegDwAeQDyAOQByAOQfwJAvsXHDwC5wOPYkCb/kCBBPkDkqym16piVabLm5wADJTYD
@@ -1219,10 +1200,10 @@ jobs:
           6eQ+3IzMOjBT8/ayQklCjd58PcKMU+qkuaqngGhUk11o6ju7c6MHmZMBUUTy7o0tbRH+VhoACyxD8M4zYCkp4ALvOQacTEieL/rA
           PATCH_DATA
 
-      - name: Load verified source patch part 9
+      - name: Load tested patch part 9
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           R5uRTN5H/Ns37+EwglNyghsu0acYe5FiF5a2FELBYsMK4tTP3/Ugd9JNuCLg+aZKGgQI6NUckwNCdu2gqum9MFgaStBFj4eaiyIX
           RS6KXBS5KHJR5F8ERYLPPjBHMqf35sjnYUj8e0CQ/eBKxZln4rY5J64p16De15pb9PBTWQtQxNYp1uREjJghNTm9CP56I/IhflSs
           8OrGFuSCJ02RZqTQQD4Z3BFrgFseKYyCmOcR/13y51av+PEhgAQiOmDCBjjBXG8vMFIpBkQzvPgIcPuutWCwDOJibePcatyc8b3v
@@ -1365,10 +1346,10 @@ jobs:
           eJlTDd4gD/R6gfX0rvV3VBD50iC89z1eDFQjL1EEjxTYW+qqZgig3Bw+gSZA8zwsP96s53etvyuFSsLnrVvv9WnJA8DFq2YFCDzt
           PATCH_DATA
 
-      - name: Load verified source patch part 10
+      - name: Load tested patch part 10
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/cps19/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/cps20/patch.b64" <<'PATCH_DATA'
           qrC/dx0MGTrTxKJM8FUXWJc3rN8viDoGGgNS990fiGAQUSsgEKwPXwPYRfKAS3JlUMpQi1cHRqfW47vW3z0MGmpHFDs0W2N93z0i
           mBPTgJhnvllfCO4dz1EUeFDebsB+r3V917q82ySZWMPtqnTUSgv296xTSqEeYD+oSHPFzoTKHPANF8y6TR3dtf4uPs+Cpb+fo/qg
           efhJePEeQrN05ZKzxqsWLa2F7nKER9TLJdKLTymTPqVS+pRiaemlpZeWXrpQL8mtXvIfXS/lW70krxz+hx+vl+SZ9NIwJyLHyW1A
@@ -1511,371 +1492,54 @@ jobs:
           HGf/DQjiYot5/quTl+0MdnOsn52T1Hl58tXJq5aL65PG/wGYAgOz
           PATCH_DATA
 
-      - name: Apply experimental CPS source and check registrations
+      - name: Integrate exact compiled CPS source
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY_PATCH'
-          import base64, zlib, hashlib, os
+          BASE="bbc173599cd25e6f0b83760d1545d05bb55261ae"
+          python3 - <<'PATCH'
+          import base64,zlib,hashlib,os
           from pathlib import Path
-          root = Path(os.environ["RUNNER_TEMP"]) / "cps19"
-          patch = zlib.decompress(base64.b64decode((root / "patch.b64").read_bytes()))
-          assert hashlib.sha256(patch).hexdigest() == "5924657090caa47f3c86bd88be7c6793732420530f924c083cc2823aca67f5c8"
-          Path("report/experimental.patch").write_bytes(patch)
-          Path("report/patch.sha256").write_text("5924657090caa47f3c86bd88be7c6793732420530f924c083cc2823aca67f5c8  experimental.patch\n")
-          PY_PATCH
-          git apply --check --index report/experimental.patch
-          git apply --index report/experimental.patch
+          folder=Path(os.environ["RUNNER_TEMP"])/"cps20"
+          patch=zlib.decompress(base64.b64decode((folder/"patch.b64").read_bytes()))
+          assert hashlib.sha256(patch).hexdigest()=="5924657090caa47f3c86bd88be7c6793732420530f924c083cc2823aca67f5c8"
+          (folder/"experimental.patch").write_bytes(patch)
+          PATCH
+          git apply --check --index "$RUNNER_TEMP/cps20/experimental.patch"
+          git apply --index "$RUNNER_TEMP/cps20/experimental.patch"
+          # Compare with the original compiled tree, using a temporary index and the
+          # original workflow blob. Do not change the actual workflow in this commit.
+          INDEX="$RUNNER_TEMP/cps20/verify.index"
+          cp "$(git rev-parse --git-path index)" "$INDEX"
+          OLD_WORKFLOW=$(git rev-parse "$BASE:.github/workflows/ci-libretro-android.yml")
+          GIT_INDEX_FILE="$INDEX" git update-index --cacheinfo "100644,$OLD_WORKFLOW,.github/workflows/ci-libretro-android.yml"
+          test "$(GIT_INDEX_FILE="$INDEX" git write-tree)" = "b429768ed2ae3e6acd7813f5350528f8bd9c968a"
+          echo "Exact compiled source tree verified"
+          python3 - <<'MANIFEST'
+          import json
+          from pathlib import Path
+          path=Path("compatibility/cps-batch19.json")
+          data=json.loads(path.read_text())
+          samples=set(['19xxhc01', 'captcommhc15', 'dinohc29', 'dinohc358', 'dinohc80', 'dinoj', 'jojobahc01', 'mvschc01', 'sf2cehc01', 'sf2cehc104', 'sf2hc10', 'sfa3hc07', 'sfiii3hc06', 'sfiiihc02', 'ssf2thc01', 'ssf2thc02', 'tk2hc100'])
+          assert len(data["games"])==650 and len({g["id"] for g in data["games"]})==650
+          assert samples <= {g["id"] for g in data["games"]}
+          assert all(g["android_status"]=="untested" for g in data["games"])
+          data.update(status="integrated-android-sample-tested", source_build=20, tested_source_patch_sha256="5924657090caa47f3c86bd88be7c6793732420530f924c083cc2823aca67f5c8", tested_source_tree="b429768ed2ae3e6acd7813f5350528f8bd9c968a", linked_drivers=650, android_test_evidence="User reported all selected games working after correcting CPS3 archive and supplying QSound device ROM; 17 sample IDs recorded, not exhaustive.", dependency_notes={"qsound":{"name":"dl-1425.bin","size":24576,"crc32":"d6cf5ef5","archive_candidates":["qsound_hle.zip","qsound.zip","qsound_hle.7z","qsound.7z"],"note":"Required by QSound games; user supplies their own matching device ROM."},"cps3":"Existing HBMAME no-CD parent names are retained; compatible original PSArcade parent names remain a future task."})
+          for g in data["games"]:
+              g["android_status"]="user-tested" if g["id"] in samples else "compiled-untested"
+          path.write_text(json.dumps(data,indent=2)+"\n")
+          print("Android user-tested:",len(samples),"compiled-untested:",650-len(samples))
+          MANIFEST
+          git add -- compatibility/cps-batch19.json
+          expected=$(printf '%s\n' compatibility/cps-batch19.json src/hbmame/drivers/cps1.cpp src/hbmame/drivers/cps2.cpp src/hbmame/drivers/cps3.cpp src/hbmame/drivers/psarcade_cps1_batch19.inc src/hbmame/drivers/psarcade_cps2_batch19.inc src/hbmame/drivers/psarcade_cps3_batch19.inc src/hbmame/hbmame.lst tests/test_cps_batch19.py | LC_ALL=C sort)
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
           git diff --cached --check
-          cp compatibility/cps-batch19.json report/
-          git rev-parse HEAD > report/base-commit.txt
-          git write-tree > report/experimental-tree.txt
-          git diff --cached --stat
           python3 tools/enhanced_extensions.py --check
           python3 tools/m68000_compatibility.py --check
           python3 -m unittest discover -s tests -p "test_*.py" -v
-
-      - name: Reconstruct review report
-        shell: bash
-        run: |
-          python3 - <<'PY_REVIEW'
-          import base64, zlib
-          from pathlib import Path
-          Path("report/review.csv").write_bytes(zlib.decompress(base64.b64decode("""
-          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
-          tS5ec+pK6Zr3M3tTwr4aHYwhYRwJ85GwAAkLkbAICYuRsAQIa6dqHAypAA+pAA+pAG+hgKe57prLzkIxx3XlA8vyobF86WkBkS0g
-          tgUklgC2NQOYFoCMVYaMVYaMVYYbrcVEWptTRxv1XNquB8yAVEc4PlfGMCmXHuGWg5H6liWjEJiGIAkAuVb+dK3qn+UpByeQjdgr
-          mHvOrudsX4pNdUrP57SqgdiSuhgbrMVmLKZp+4Wtog+GNDPq3cekNFrGymieKrLZFO4urdcdZsVLzILCnG6sbdRn2zXeheUKF60i
-          ZV/uKnJPNba7y6Yvs7LVai+Kqlna91bP+6zup93S30gxQMSMsNquMztlmzYXJJEjTZzSW5B0jdn04e7G5Dw+ViPu2Vblw2DTeUEm
-          zqx1TPYSkxmYzWT6TVV7b51uxmL6+z/art89X/KsRNTDxAteCq2Xt5ScYtvZNnXuiujuO7dbu6cgcoSJkz+D3ltEdZA2RkleTYZr
-          bkkiSGo4VUHtmKpomrsx191ttFHfKSOUz3Tl2xYxEwYrNaMgEApd+W6sHxCqkb4qBoPFKN8VZs+F34ykDsZNnvhrnghCMwhNMwhS
-          VwhtV0gCQerK548AqyGvKn5Un3QpNMZdpLeF9DWYW6rr0Vp4dJhnpGVkWGZm0T3LzJ4VZFhhZg1KHHFqCTRXe811rKUQehCjgXwj
-          iCtAbyu8R/o030K9b4Lc8sLY8oIeE8IcE4LRacxIk2SYNLPo9ZQegZYvcHZD1s/r455Y4VtvovSpvTRoqLNaPUobrg9/LI/T+gti
-          ztH6M1muulV6ZNjddJUmyTCpY9U/D5dK39yDiar0j2pHnV0a02bGaAvowu5utXK7NnWQRBntVjgZiZJpGQWJUegZXayOGNVA2Fwb
-          TRaDYA9gK4Ap1GcIRaD3EG7rhW8GsHWAILWl0LalIMaGMMSGqEZL0JjWkIiuGTyTJIjUM3Jw1SSxblJTucv+fNWOQr3BSknRXzYU
-          H6xWGI1zFMhopqL8TMtSm8U4WKyVTQcDE2G0W+NkRE5m4BRETmHgSCJHmjj5M8gmdNvDAw562bxjZZseCSQyPJLjkf4z8tW01x4T
-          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
-          QXdx6w1Gzy8ajBBOgTAdRDzXR9WKM7u1RhQlFVQaSKVHJE2GayRJBEkNp2j+Tv2eQW+cb4ZCEJ32rLaqT1BFXZ5M16ojNpefaVka
-          UaPdKqe5FZE0WWpYFR1WGWmMDGMaVpX+2GgRncFKSXLUtLb5pi+CiZkGlfbOGZwfrFZqkJEYmZaRPzFs61WQfCq0PgkSQ2gZksSQ
-          q4wm5n6nZb4p9/l+HKTe+wr7QGo/NmTPOpxO15/ECbE37nNy+3Ir01B/9W72PBH1PxZzykqbPlmq2rW7IsksaWZd6bCrjnb9pDbs
-          9ZOLCrP87FkpDlYJJAvn2J201kWjjbpv0uLtJXpXOrUrntkUJ3/FtrM9LvP7DWUKWC8VuA7HvQzQwxgSxpEw3yY2rL5T2pb/xFVl
-          FkjrIh2t1DItVN2+qM/IUNdI1dmvIQShHkJTC5HDGlUcYaj2a44jy+K7iw2i9AgNNBipWwg4zSBnmUpkQNYOxpKE9paa5pa5xRhx
-          yfcl3/D+L5XeiydbpTedzfERaNVA3+fdtU6J+7HeON0MhTQr/CdLRV0GiybSybS7rYbHXuAxIy8j0zIjqyCzCjOrHepnOMXWor96
-          N3veWkwgRgMxA+iFniwIPSnINGFm0V0TBM/oISbMESY4ncbNtJJOK420F7qU0KPtlz+ecTZnHj1Lkl2UWg9/VJ/kUfBH+ysT+iLa
-          u87s1u7ZNxyJNFmusxiZxYws/syy66sGlRG9ywy+FUROYeL0g+iIUs7u/eX+v8sJfsSwJebd6bjBCGL9hKF+ghxbwhhbghxbwhhb
-          YhlbqyxuYJGraKyhJIKkidMNc1jlSHI1pbme5J6Uup78f++xZBM=
-          """)))
-          PY_REVIEW
-
-      - name: Upload experimental review
-        uses: actions/upload-artifact@v6
-        with:
-          name: CPS-review-${{ github.run_number }}-${{ github.run_attempt }}
-          path: report/
-          if-no-files-found: error
-          retention-days: 90
-
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            openjdk-25-jdk \
-            wget \
-            unzip \
-            cmake \
-            ninja-build \
-            ccache \
-            file
-
-      - name: Setup Android NDK
-        id: setup-ndk
-        uses: nttld/setup-ndk@v1
-        with:
-          ndk-version: r29
-          add-to-path: false
-
-      - name: Configure Android NDK
-        shell: bash
-        run: |
-          NDK="${{ steps.setup-ndk.outputs.ndk-path }}"
-          TOOLCHAIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64"
-
-          test -x "$TOOLCHAIN/bin/aarch64-linux-android${ANDROID_API}-clang"
-
-          echo "ANDROID_NDK_HOME=$NDK" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_ROOT=$NDK" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_LLVM=$TOOLCHAIN" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_ARM64=$TOOLCHAIN/bin/aarch64-linux-android${ANDROID_API}" >> "$GITHUB_ENV"
-
-          cat "$NDK/source.properties"
-          "$TOOLCHAIN/bin/clang" --version
-
-      - name: Restore compiler cache
-        uses: actions/cache@v5
-        with:
-          path: ${{ env.CCACHE_DIR }}
-          key: hbmame-android-arm64-r29-api30-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            hbmame-android-arm64-r29-api30-
-
-      - name: Configure compiler cache
-        shell: bash
-        run: |
-          mkdir -p "$CCACHE_DIR"
-          ccache --max-size=3G
-          ccache --zero-stats
-          ccache --show-config
-          ccache --show-stats
-
-      - name: Build Android ARM64 core
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          TOOLCHAIN="$ANDROID_NDK_LLVM"
-          API="$ANDROID_API"
-
-          JOBS=$(nproc)
-
-          if [ "$JOBS" -gt 4 ]; then
-            JOBS=4
-          fi
-
-          echo "NDK=$ANDROID_NDK_HOME"
-          echo "LLVM=$TOOLCHAIN"
-          echo "Android API=$API"
-          echo "Parallel jobs=$JOBS"
-          echo "Compatibility: $PSARCADE_COMPAT"
-
-          free -h
-          df -h
-
-          make -j"$JOBS" -f Makefile.libretro \
-            platform=android-arm64 \
-            OVERRIDE_CC="ccache $TOOLCHAIN/bin/aarch64-linux-android${API}-clang" \
-            OVERRIDE_CXX="ccache $TOOLCHAIN/bin/aarch64-linux-android${API}-clang++" \
-            OVERRIDE_AR="$TOOLCHAIN/bin/llvm-ar" \
-            WITH_ANDROID="$API" \
-            CROSS_BUILD=1
-
-      - name: Display compiler cache statistics
-        if: always()
-        run: |
-          if command -v ccache >/dev/null 2>&1; then
-            ccache --show-stats
-            du -sh "$CCACHE_DIR" || true
-          else
-            echo "Compiler cache not installed: build stopped before setup."
-          fi
-
-      - name: Locate and package compiled core
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          mkdir -p artifacts
-
-          CORE=$(find . -type f -name '*libretro*.so' \
-            -not -path './artifacts/*' \
-            -not -path './.ccache/*' \
-            -print -quit)
-
-          if [ -z "$CORE" ]; then
-            echo "ERROR: Compiled core not found."
-            exit 1
-          fi
-
-          echo "Compiled core: $CORE"
-          echo "Original binary size:"
-          ls -lh "$CORE"
-
-          "$ANDROID_NDK_LLVM/bin/llvm-nm" --demangle --defined-only "$CORE" > "$RUNNER_TEMP/cps19-symbols.txt"
-          python3 - <<'PY_SYMBOLS'
-          import json, os, re
-          from pathlib import Path
-          data = json.loads(Path("compatibility/cps-batch19.json").read_text())
-          ids = {g["id"] for g in data["games"]}
-          found = set()
-          with (Path(os.environ["RUNNER_TEMP"]) / "cps19-symbols.txt").open(errors="replace") as f:
-              for line in f:
-                  match = re.search(r"(?:^|\s)driver_([a-z0-9_]+)\s*$", line)
-                  if match:
-                      found.add(match[1])
-          missing = sorted(ids - found)
-          print(f"Linked CPS symbols: {len(ids & found)}/{len(ids)}")
-          if missing and "mslugx" in found:
-              raise SystemExit("Missing driver symbols: " + ", ".join(missing))
-          if missing:
-              result = "Symbol table does not expose the baseline driver; binary symbol verification inconclusive. Source registration and successful build still checked."
-              print(result)
-          else:
-              result = f"Verified {len(ids)}/{len(ids)} CPS driver symbols."
-          Path("artifacts/CPS-SYMBOL-CHECK.txt").write_text(result + "\n")
-          PY_SYMBOLS
-
-          OUTPUT="artifacts/hbmame_libretro_android.so"
-
-          cp "$CORE" "$OUTPUT"
-
-          "$ANDROID_NDK_LLVM/bin/llvm-strip" \
-            --strip-debug "$OUTPUT"
-
-          echo "Stripped binary size:"
-          ls -lh "$OUTPUT"
-
-          file "$OUTPUT"
-
-          "$ANDROID_NDK_LLVM/bin/llvm-readelf" \
-            -h "$OUTPUT" | tee artifacts/ELF-header.txt
-
-          grep -q "AArch64" artifacts/ELF-header.txt
-
-          "$ANDROID_NDK_LLVM/bin/llvm-readelf" \
-            -lW "$OUTPUT" | tee artifacts/ELF-segments.txt
-
-          "$ANDROID_NDK_LLVM/bin/llvm-nm" \
-            -D --defined-only "$OUTPUT" \
-            > artifacts/exported-symbols.txt
-
-          grep -q "retro_init" artifacts/exported-symbols.txt
-          grep -q "retro_run" artifacts/exported-symbols.txt
-          grep -q "retro_load_game" artifacts/exported-symbols.txt
-
-          cp report/patch.sha256 report/experimental-tree.txt artifacts/
-          cd artifacts
-
-          sha256sum hbmame_libretro_android.so \
-            > SHA256SUMS.txt
-
-          {
-            echo "HBMAME Libretro - Android ARM64"
-            echo "Branch: $GITHUB_REF_NAME"
-            echo "Source commit: $GITHUB_SHA"
-            echo "Source tree: $(git -C .. rev-parse "HEAD^{tree}")"
-            echo "Build: $GITHUB_RUN_NUMBER"
-            echo "Android NDK: r29"
-            echo "Android API: $ANDROID_API"
-            echo "Architecture: ARM64"
-            echo "Compatibility: $PSARCADE_COMPAT"
-            echo "Experimental tree: $(cat ../report/experimental-tree.txt)"
-            echo "Build date: $(date -u)"
-          } > BUILD-INFO.txt
-
-          ccache --show-stats > CACHE-STATS.txt
-
-      - name: Upload Android ARM64 core
-        uses: actions/upload-artifact@v6
-        with:
-          name: HBMAME-Android-ARM64-${{ github.ref_name }}-${{ github.run_number }}
-          path: artifacts/
-          if-no-files-found: error
-          retention-days: 90
-          compression-level: 6
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Integrate 650 CPS registrations from Android build 20 [skip ci]"
+          git push origin HEAD:refs/heads/psarcade-neogeo-expansion
+          echo "Permanent CPS source: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
