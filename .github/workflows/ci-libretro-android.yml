@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "Test native CPS3 archive support or compile unchanged branch"
+        description: "Integrate the tested CPS3 source once, or compile the current branch"
         required: true
-        default: cps3-native-test
+        default: integrate-cps3-native
         type: choice
         options:
-          - cps3-native-test
+          - integrate-cps3-native
           - android-build
 
 permissions:
@@ -17,40 +17,29 @@ permissions:
 
 concurrency:
   group: hbmame-android-arm64-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  build:
-    if: github.ref == 'refs/heads/psarcade-neogeo-expansion'
+  integrate-cps3-native:
+    if: github.ref == 'refs/heads/psarcade-neogeo-expansion' && inputs.operation == 'integrate-cps3-native'
     runs-on: ubuntu-latest
-    timeout-minutes: 360
-
-    env:
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_MAXSIZE: 3G
-      CCACHE_COMPRESS: "true"
-      CCACHE_COMPRESSLEVEL: "6"
-      CCACHE_COMPILERCHECK: content
-      CCACHE_BASEDIR: ${{ github.workspace }}
-      ANDROID_API: "30"
-      PSARCADE_COMPAT: ${{ inputs.operation }}
-
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+      - uses: actions/checkout@v7
 
-      - name: Apply verified native CPS3 experiment
-        if: inputs.operation == 'cps3-native-test'
+      - name: Integrate verified build 24 native CPS3 source
         shell: bash
         run: |
           set -euo pipefail
-          BASE="343d621231dee62b6797f9cbe19b9afd62dfadbc"
+          test "$GITHUB_REF" = "refs/heads/psarcade-neogeo-expansion"
+          BASE="ae94783ded7a332a86cbca33925ba149a780c210"
           git fetch --no-tags --depth=1 origin "$BASE"
           test "$(git diff --name-only "$BASE" HEAD)" = ".github/workflows/ci-libretro-android.yml"
-          mkdir -p native-report
-          base64 -d > native-report/experimental.patch <<'PATCH_DATA'
+          WORK="$RUNNER_TEMP/cps3-native-permanent"
+          mkdir -p "$WORK"
+          base64 -d > "$WORK/experimental.patch" <<'PATCH_DATA'
           ZGlmZiAtLWdpdCBhL2NvbXBhdGliaWxpdHkvY3BzMy1uYXRpdmUuanNvbiBiL2NvbXBhdGliaWxpdHkvY3BzMy1uYXRpdmUuanNv
           bgpuZXcgZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwLi4yMzkw
           ODEzY2JlOWQ1MzNjZDNiZmNiOGZhMzdiZDNhYzhjYTg4ZGIwCi0tLSAvZGV2L251bGwKKysrIGIvY29tcGF0aWJpbGl0eS9jcHMz
@@ -151,13 +140,75 @@ jobs:
           Zi5hc3NlcnRJbihjaGRbJ3NoYTEnXSxibG9jaykKKyAgICAgICAgc2VsZi5hc3NlcnROb3RJbignam9qb2JhJyxkYXRhWydjZF9w
           YXJlbnRzJ10pCg==
           PATCH_DATA
-          echo "4c230e1d79517e8a79c50c41258bb814c97fcba136440138f42d653130d2c495  native-report/experimental.patch" | sha256sum -c -
-          git apply --check --index native-report/experimental.patch
-          git apply --index native-report/experimental.patch
+          echo "4c230e1d79517e8a79c50c41258bb814c97fcba136440138f42d653130d2c495  $WORK/experimental.patch" | sha256sum -c -
+          git apply --check --index "$WORK/experimental.patch"
+          git apply --index "$WORK/experimental.patch"
+
+          # The only difference from the compiled checkout is this workflow.
+          INDEX="$WORK/verify.index"
+          cp "$(git rev-parse --git-path index)" "$INDEX"
+          OLD_WORKFLOW=$(git rev-parse "$BASE:.github/workflows/ci-libretro-android.yml")
+          GIT_INDEX_FILE="$INDEX" git update-index --cacheinfo "100644,$OLD_WORKFLOW,.github/workflows/ci-libretro-android.yml"
+          test "$(GIT_INDEX_FILE="$INDEX" git write-tree)" = "5a1777cbc3f608c883a5cc152e012cedea81df4f"
+          echo "Exact compiled source tree verified"
+
+          python3 - <<'MANIFEST'
+          import json
+          from pathlib import Path
+          p=Path("compatibility/cps3-native.json")
+          data=json.loads(p.read_text())
+          assert data["phase"] == "experimental; gameplay unverified"
+          assert len(data["aliases"]) == 6 and len(data["cd_parents"]) == 5
+          data.update(phase="integrated-android-user-reported-working", tested_build=24,
+                      tested_source_commit="ae94783ded7a332a86cbca33925ba149a780c210",
+                      tested_source_tree="5a1777cbc3f608c883a5cc152e012cedea81df4f",
+                      tested_source_patch_sha256="4c230e1d79517e8a79c50c41258bb814c97fcba136440138f42d653130d2c495",
+                      linked_cps_symbols=661, automated_tests_passed=36,
+                      android_test_evidence="User reported the games are working after build 24 testing instructions. Individual results and exhaustive coverage were not supplied.",
+                      individual_results="not recorded", other_platform_gameplay="untested")
+          p.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n")
+          p=Path("compatibility/cps-batch19.json")
+          data=json.loads(p.read_text())
+          assert len(data["games"]) == 650
+          data["dependency_notes"]["cps3"]="Existing HBMAME no-CD driver IDs retained. Native PSArcade merged parent ROM fallback added in compatibility/cps3-native.json; exact hashes and size required. Five CD parents enabled; direct jojoba CD ID still deferred. Media auditing not changed."
+          p.write_text(json.dumps(data,indent=2)+"\n")
+          MANIFEST
+
+          git add -f -- compatibility/cps3-native.json compatibility/cps-batch19.json
+          expected=$(printf '%s\n' compatibility/cps3-native.json compatibility/cps-batch19.json src/emu/romload.cpp src/hbmame/hbmame.lst tests/test_cps3_native.py | LC_ALL=C sort)
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
           git diff --cached --check
-          git write-tree > native-report/experimental-tree.txt
-          cp compatibility/cps3-native.json native-report/
-          printf '%s\n' "4c230e1d79517e8a79c50c41258bb814c97fcba136440138f42d653130d2c495" > native-report/patch.sha256
+          python3 tools/enhanced_extensions.py --check
+          python3 tools/m68000_compatibility.py --check
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Integrate native CPS3 archive compatibility and five CD parents [skip ci]"
+          git push origin HEAD:refs/heads/psarcade-neogeo-expansion
+          echo "Permanent native CPS3 source: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Permanent native CPS3 source: $(git rev-parse HEAD)"
+
+  build:
+    if: github.ref == 'refs/heads/psarcade-neogeo-expansion' && inputs.operation == 'android-build'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 3G
+      CCACHE_COMPRESS: "true"
+      CCACHE_COMPRESSLEVEL: "6"
+      CCACHE_COMPILERCHECK: content
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      ANDROID_API: "30"
+      PSARCADE_COMPAT: "manifest-controlled permanent source"
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Validate extension and compatibility manifests
         run: |
@@ -261,37 +312,6 @@ jobs:
             echo "Compiler cache not installed: build stopped before setup."
           fi
 
-      - name: Verify linked native CPS3 drivers
-        if: inputs.operation == 'cps3-native-test'
-        shell: bash
-        run: |
-          set -euo pipefail
-          CORE=$(find . -type f -name '*libretro*.so' -not -path './.ccache/*' -not -path './artifacts/*' -print -quit)
-          test -n "$CORE"
-          "$ANDROID_NDK_LLVM/bin/llvm-nm" --demangle --defined-only "$CORE" > "$RUNNER_TEMP/native-symbols.txt"
-          python3 - <<'PY_SYMBOLS'
-          import os, re, json
-          from pathlib import Path
-          data = json.loads(Path("compatibility/cps3-native.json").read_text())
-          previous = json.loads(Path("compatibility/cps-batch19.json").read_text())
-          expected = set(data["cd_parents"]) | set(data["aliases"]) | {g["id"] for g in previous["games"]}
-          found = set(re.findall(r"(?m)\bdriver_([a-z0-9_]+)\s*$", (Path(os.environ["RUNNER_TEMP"])/"native-symbols.txt").read_text(errors="replace")))
-          missing = sorted(expected-found)
-          print(f"Verified {len(expected & found)}/{len(expected)} CPS driver symbols")
-          if missing:
-              raise SystemExit("Missing driver symbols: " + ", ".join(missing))
-          Path("native-report/symbol-check.txt").write_text(f"Verified {len(expected)}/{len(expected)} CPS driver symbols\n")
-          PY_SYMBOLS
-
-      - name: Upload native CPS3 review
-        if: inputs.operation == 'cps3-native-test'
-        uses: actions/upload-artifact@v6
-        with:
-          name: CPS3-native-review-${{ github.run_number }}-${{ github.run_attempt }}
-          path: native-report/
-          if-no-files-found: error
-          retention-days: 90
-
       - name: Locate and package compiled core
         shell: bash
         run: |
@@ -341,9 +361,6 @@ jobs:
           grep -q "retro_run" artifacts/exported-symbols.txt
           grep -q "retro_load_game" artifacts/exported-symbols.txt
 
-          if [ -d native-report ]; then
-            cp native-report/experimental-tree.txt native-report/patch.sha256 native-report/symbol-check.txt artifacts/
-          fi
           cd artifacts
 
           sha256sum hbmame_libretro_android.so \
