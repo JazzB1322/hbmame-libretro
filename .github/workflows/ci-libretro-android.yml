@@ -564,7 +564,7 @@ jobs:
           ''')
           assert hashlib.sha256(patch).hexdigest()=="10619c95dd30f882ec84efc47595e38a431a1e8da27eb62f37435ad5c6614dc0"
           (Path(os.environ["RUNNER_TEMP"])/"neogeo16"/"experimental.patch").write_bytes(patch)
-          Path("compatibility/neogeo-batch16.json").write_bytes(decode('
+          Path("compatibility/neogeo-batch16.json").write_bytes(decode('''
           eNrNfduSXTdy5Xt/hULP9jQykQASfvMH+MWvExOKTFxISiSLUVVsudvhf5+Vh1VuOqIPDzWzj7R1KakOdoHci3lZC0gk/vNPP/zw
           49N4uz7YT39Zj0/vHj7++C8/0D9dPn74/DjWT/753fsZH9b/8ak9LXz4Yx47W597savlons2Vc40NovPatVHa2vKj1//8Cd7Hm9/
           enprXGpMQqlSH73MmdPGj6+hsvaQVnpZWU0yGS2dxm155Z2b5GKzjFpJ5khfJv/03p73w+OHmPFfP87Hh3fzh3/993+rL7/243rz
@@ -686,7 +686,7 @@ jobs:
           /BpCr+O/CaG3fh2iy4Tvxi9fL81eqdrNSeAlW5Gc45p6qO0lte+M/JRySXXF7kQ1ixWdUYvyjAvc4/8l9f+nLISv/+dP//Wn/wtG
           uodR
           '''))
-          Path("tests/test_neogeo_batch16.py").write_bytes(decode('
+          Path("tests/test_neogeo_batch16.py").write_bytes(decode('''
           eNqNVdFS4zYUffdXaDR9kJZEEKalLTMZSrsssw9AB5i+OMajWDeOOrbslWQKXfj3XskOJJDN1i+2pHvOvTo6uqaU/iUrraQHIquK
           tGBracD46pHoum2sB0Xmna7UeHJEFCy00V43xhFpFLFQauetDDPEQRFXBKU06bFkKd2y0vPV8G/XmNW3hdVXh5QenE8WtqlJK32A
           DNnJnzhMkuurq1syjQOW5wtdQZ5zYcE11T0wLlppsWaXTrLk4vTy86ezmxAeUfuEFk2NrHquK+0f9w00JTTjufTFcnIkQk00SZKi
