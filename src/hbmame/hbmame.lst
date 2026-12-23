@@ -2107,6 +2107,8 @@ kikikai                                //parent
 kikikai01
 
 @source:kof94.cpp
+// PSARCADE BATCH PREVIEW
+kof94hc05
 kof94s01
 kof94s02
 kof94s03
@@ -2152,6 +2154,10 @@ kof94s42
 kof94s43
 
 @source:kof95.cpp
+// PSARCADE BATCH PREVIEW
+kof95hc05
+kof95hc07
+kof95hc08
 kof95s01
 kof95s02
 kof95s03
@@ -2200,6 +2206,9 @@ kof95s48
 kof95s49
 
 @source:kof96.cpp
+// PSARCADE BATCH PREVIEW
+kof96hc07
+kof96p
 kof96s01
 kof96s02
 kof96s06
@@ -2293,6 +2302,28 @@ kof96s98
 kof96s99
 
 @source:kof97.cpp
+// PSARCADE BATCH PREVIEW
+kof97hc100
+kof97hc112
+kof97hc114
+kof97hc163
+kof97hc179
+kof97hc22
+kof97hc23
+kof97hc242
+kof97hc245
+kof97hc258
+kof97hc259
+kof97hc274
+kof97hc275
+kof97hc276
+kof97hc33
+kof97hc36
+kof97hc49
+kof97hc62
+kof97hc63
+kof97hc64
+kof97hc88
 kof97s001
 kof97s002
 kof97s003
@@ -4623,6 +4654,35 @@ newdigdo			/* Vic 20 George and Jerky hack of... */
 stickydo			/* Marcks Hacks */
 
 @source:mslug.cpp
+// PSARCADE BATCH PREVIEW
+mslugctma01
+mslugctma02
+mslugctma03
+mslugctma04
+mslugctma05
+mslugctma06
+mslugctma07
+mslugctma08
+mslugctma09
+mslughc01
+mslughc02
+mslughc03
+mslughc04
+mslughc05
+mslughc06
+mslughc07
+mslughc08
+mslughc09
+mslughc10
+mslughc11
+mslughc12
+mslughc13
+mslughc14
+mslughc15
+mslugla01
+msluglb01
+mslugrma01
+mslugrmb01
 msboot
 mslugeh
 mslugps01
@@ -4657,6 +4717,38 @@ mslugrmhp04
 mslugunity
 
 @source:mslug2.cpp
+// PSARCADE BATCH PREVIEW
+mslug2at01
+mslug2ctma01
+mslug2ctma02
+mslug2ctma03
+mslug2ctma04
+mslug2ctma05
+mslug2ctma06
+mslug2ctma07
+mslug2ctma08
+mslug2ctma09
+mslug2ctma10
+mslug2ctma11
+mslug2ctma14
+mslug2hc01
+mslug2hc02
+mslug2hc03
+mslug2hc04
+mslug2hc06
+mslug2hc07
+mslug2hc08
+mslug2hc09
+mslug2hc10
+mslug2hc11
+mslug2hc12
+mslug2hc13
+mslug2hc15
+mslug2hc16
+mslug2hc18
+mslug2hc19
+mslug2rma02
+mslug2rmb02
 mslug2eh
 mslug2eh0
 mslug2eh1
@@ -6344,6 +6436,8 @@ zupapa			// 070
 //neocdz
 
 @source:neogeohb.cpp
+// PSARCADE BATCH PREVIEW
+zintrckbhc01
 19yy
 19yy01
 240ptest
@@ -6549,6 +6643,58 @@ zintrick06
 zintrick07
 
 @source:neogeo1.cpp
+// PSARCADE BATCH PREVIEW
+androdunhc01
+aof2hc01
+aof2hc02
+aof3hc01
+bjourneyhc01
+blazstarhc01
+breakershc01
+breakrevhc01
+breakrevhc04
+burningfhc01
+ctomadayhc01
+eightmanhc01
+fightfevhc01
+galaxyfghc01
+gowcaizrhc01
+kabukiklhc01
+karnovrhc01
+kizunahc02
+kizunahc03
+lresorthc01
+magdrop3hc01
+magdrop3hc02
+mutnathc01
+ncommandhc01
+neobombehc01
+ninjamashc01
+ninjamashc02
+ninjamashc03
+ninjamashc04
+ninjamashc05
+ninjamashc06
+ragnagrdhc02
+ragnagrdhc03
+ragnagrdhc04
+savagerehc01
+savagerehc02
+savagerehc03
+savagerehc05
+sdodgebhc02
+shocktr2hc01
+shocktr2hc02
+shocktrohc01
+sonicwi2hc02
+sonicwi3hc02
+sonicwi3hc03
+tophuntrhc01
+twinsprihc01
+wakuwak7hc01
+wakuwak7hc02
+wakuwak7hc03
+wjammershc01
 2020bb01
 androdun01
 androdun02
@@ -6792,6 +6938,9 @@ whpe
 wjammere
 
 @source:ngdoubledr.cpp
+// PSARCADE BATCH PREVIEW
+doubledrhc04
+doubledrhc05
 doubledr01
 doubledr02
 doubledr03
@@ -7016,6 +7165,20 @@ kof2k4pls20
 kof2k4pls21
 
 @source:nglastblade.cpp
+// PSARCADE BATCH PREVIEW
+lastbladhc01
+lastbladhc02
+lastbladhc03
+lastbladhc06
+lastbladhc07
+lastbladhc10
+lastbld2hc01
+lastbld2hc02
+lastbld2hc04
+lastbld2hc05
+lastbld2hc06
+lastbld2hc07
+lastbld2hc08
 lastblad01
 lastblad02
 lastblad03
@@ -7092,6 +7255,15 @@ lastbld2s35
 lastbld2s36
 
 @source:ngrbff.cpp
+// PSARCADE BATCH PREVIEW
+fatfursphc02
+fatfury1hc01
+fatfury3hc01
+fatfury3hc02
+fatfury3hc03
+rbff1hc01
+rbffspechc01
+rbffspechc02
 fatfury1s01
 fatfury2s01
 fatfury2s02
@@ -7174,6 +7346,15 @@ rotds09
 rotds10
 
 @source:ngsamsho.cpp
+// PSARCADE BATCH PREVIEW
+samsho2hc01
+samsho2hc03
+samsho2hc04
+samsho2hc05
+samsho2hc06
+samsho2hc07
+samsho2hc13
+samsho2hc14
 fswords01
 fswords02
 fswords03
@@ -7509,6 +7690,12 @@ svcsplus19
 svcsplus20
 
 @source:ngwh.cpp
+// PSARCADE BATCH PREVIEW
+wh2hc01
+wh2hc02
+wh2hc03
+wh2jhc02
+whphc01
 whpb
 whpb2
 whpbh

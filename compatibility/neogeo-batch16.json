@@ -1,0 +1,1402 @@
+{
+  "schema_version": 1,
+  "source_build": 16,
+  "source_base": "3cf3a9dfe2b8a358fd788231cf24bd6a6bc77ed4",
+  "source_patch_sha256": "10619c95dd30f882ec84efc47595e38a431a1e8da27eb62f37435ad5c6614dc0",
+  "platform": "Android ARM64",
+  "regression_test": "mslugxctme01: user-tested",
+  "games": [
+    {
+      "id": "androdunhc01",
+      "parent": "androdun",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "androdun01",
+      "definition_sha256": "a508662ad56afe70835ece91c6a13111a80cfb285913fa218c26c68f0abc4fcd",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "aof2hc01",
+      "parent": "aof2",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "aof2s01",
+      "definition_sha256": "2a91efc622aa805bbeb79d16a5ca83539503ab0f4febe311b245b449d74c4555",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "aof2hc02",
+      "parent": "aof2",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "aof2s01",
+      "definition_sha256": "b164115d4229db3fafa63acea19ee60c175d93ec0861da6c0e5248d2269e2946",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "aof3hc01",
+      "parent": "aof3",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "aof3s02",
+      "definition_sha256": "7a0dff3519a56d07186c011e1256e2a44816f1711079c837a888a9b0c58ccd43",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "bjourneyhc01",
+      "parent": "bjourney",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "bjourney01",
+      "definition_sha256": "d5bb22946b58a89aa410dcc7e9d37c686af90177f9d8d25b39396759ad826c1b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "blazstarhc01",
+      "parent": "blazstar",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "blazstar01",
+      "definition_sha256": "ff368bf90be2b7734e3876c6e11c57ae2237f2972041be08914a9037abc5f371",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "breakershc01",
+      "parent": "breakers",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "breakers01",
+      "definition_sha256": "221615f615089d57f82570eb906c5e8efa8a832599f7a5904ce99d602e4b2e9d",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "breakrevhc01",
+      "parent": "breakrev",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "breakrev01",
+      "definition_sha256": "318e9ac9d19782ae2182658f9bf777b23a40d326be18e582a29887fc7186e77b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "breakrevhc04",
+      "parent": "breakrev",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "breakrev01",
+      "definition_sha256": "24f708eeadeae324f57cf130481dfd9e9411da9f029a7516c03340b1d24e2cb3",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "burningfhc01",
+      "parent": "burningf",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "burningf01",
+      "definition_sha256": "5a64b2e32e1e3adae03bc3a17e69fe09d52c3da04ba59999a678f78f06089cfa",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ctomadayhc01",
+      "parent": "ctomaday",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ctomaday01",
+      "definition_sha256": "4a3a8c3ccc9f5bff2d83ddaa688a7a04e0e328d9ecd8de86092fecc2677fc65d",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "doubledrhc04",
+      "parent": "doubledr",
+      "source": "src/hbmame/drivers/ngdoubledr.cpp",
+      "template": "doubledr01",
+      "definition_sha256": "c45aac01798a11c16f71ef92aabf50d015d75d6f671ef5c55a9f7def0a78b40d",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "doubledrhc05",
+      "parent": "doubledr",
+      "source": "src/hbmame/drivers/ngdoubledr.cpp",
+      "template": "doubledr01",
+      "definition_sha256": "3d18856c903d2b349307a0a097565bde50d9a2c223527a3dcb5c6676038bddf2",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "eightmanhc01",
+      "parent": "eightman",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "eightman01",
+      "definition_sha256": "821a7915fb5e64a41eaf7b55f6903ddd1baa98d6681ce7cf6883321395d0e991",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "fatfursphc02",
+      "parent": "fatfursp",
+      "source": "src/hbmame/drivers/ngrbff.cpp",
+      "template": "fatfursp02",
+      "definition_sha256": "517580e98d1960c24323bba6ba39b44038a208a4a9843aca30de3a57146ca188",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "fatfury1hc01",
+      "parent": "fatfury1",
+      "source": "src/hbmame/drivers/ngrbff.cpp",
+      "template": "fatfury1s01",
+      "definition_sha256": "3cd6869d39cda7edf12f805b75836ffef4842111684d5de95b4a369cd3296ed3",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "fatfury3hc01",
+      "parent": "fatfury3",
+      "source": "src/hbmame/drivers/ngrbff.cpp",
+      "template": "fatfury3s03",
+      "definition_sha256": "548676dba331fa2d80b30313b3e7fce1c8acca354fb91246aa4b217818d9d0a1",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "fatfury3hc02",
+      "parent": "fatfury3",
+      "source": "src/hbmame/drivers/ngrbff.cpp",
+      "template": "fatfury3s03",
+      "definition_sha256": "bfdda5483cac5f11321a47ae9591596c9c40d5958810988c646e50628c79efd9",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "fatfury3hc03",
+      "parent": "fatfury3",
+      "source": "src/hbmame/drivers/ngrbff.cpp",
+      "template": "fatfury3s03",
+      "definition_sha256": "6cc3f1ea578dd848eff9fb6c266f2bcf934500485a5be38f841cbd43288c7d8d",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "fightfevhc01",
+      "parent": "fightfev",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "fightfev01",
+      "definition_sha256": "04807d0f57d604e1763d7f416bcb217a6116ce838e6c98d2371134aabf99f88a",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "galaxyfghc01",
+      "parent": "galaxyfg",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "galaxyfg01",
+      "definition_sha256": "fd25dc5357b72c30df1d35dd0c09fab6adcac748a610e9214e864355b1a08bbc",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "gowcaizrhc01",
+      "parent": "gowcaizr",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "gowcaizr01",
+      "definition_sha256": "fe64d866ded54b7f75b34f3168cf13eda5357787fc7a4da670e2fc2b2ca551bd",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kabukiklhc01",
+      "parent": "kabukikl",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "kabukikl01",
+      "definition_sha256": "46253b2412518fb63ace203049eef4803c38fa443ea856a8ace06843904ecc6f",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "karnovrhc01",
+      "parent": "karnovr",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "karnovr01",
+      "definition_sha256": "17af1909df170676d4dbfaba0c143bbc8d1d7c6899ca80ac6268bee10caa18c1",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kizunahc02",
+      "parent": "kizuna",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "kizuna01",
+      "definition_sha256": "850e461f303b0aeff77d4a6db4ba78624d86b56f8c6437b88405799e50ac971e",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "kizunahc03",
+      "parent": "kizuna",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "kizuna01",
+      "definition_sha256": "5199b7f69c13d44df21e03b18e73dc3b8e5178b77e16873ddc40cf6d24bed08b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof94hc05",
+      "parent": "kof94",
+      "source": "src/hbmame/drivers/kof94.cpp",
+      "template": "kof94s01",
+      "definition_sha256": "1f0cd275444c28426207ad52069c9ca3d78ccfe76d353b2b4c36bbd59beeee5b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof95hc05",
+      "parent": "kof95",
+      "source": "src/hbmame/drivers/kof95.cpp",
+      "template": "kof95s01",
+      "definition_sha256": "cf23f169148f25259cfb1d3a126d611ac142671e93f6966ad0d72a9209fb82db",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof95hc07",
+      "parent": "kof95",
+      "source": "src/hbmame/drivers/kof95.cpp",
+      "template": "kof95s01",
+      "definition_sha256": "05490e9dc691d503529d75d7046272cc6e3061e7f3fd7aad4543173f524e6006",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof95hc08",
+      "parent": "kof95",
+      "source": "src/hbmame/drivers/kof95.cpp",
+      "template": "kof95s01",
+      "definition_sha256": "29ad663829757384906fb3743af1dfe0f71e330e9fbdf171a609cb51cdc4375f",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof96hc07",
+      "parent": "kof96",
+      "source": "src/hbmame/drivers/kof96.cpp",
+      "template": "kof96s01",
+      "definition_sha256": "edeaf4c699d709ea1c82ff91f486858ea16efd89ecceac1f044fb53e0b8052cd",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof96p",
+      "parent": "kof96",
+      "source": "src/hbmame/drivers/kof96.cpp",
+      "template": "kof96s01",
+      "definition_sha256": "e3c3421a225872576986634a90f5a0fc7f165164a9487763094560ae800ee4f4",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc100",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "1b35542af8aa6e72e33198a27847a36ad83dd707c98dea3ea53af27897917d72",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "kof97hc112",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "6d4d27c5714fa5315f916f4d1cc46da43dbbc108fd4fd07cd404c53ee831ae41",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc114",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "cb2827de7319cd8a3b02d3c0edf81a28f9b67d44ddc0711146ca17dc754a96cb",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc163",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "9cf7002003c7100d012019a9e4d127c927e99ad14a52ee3a7c2d11ff3588c865",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc179",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "88af51aefd19e9b384c3f983ed2a4ce59061cbd0cf9cedc37393ff8716340256",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc22",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "8a75838cf2e668cf4acb02cdddd10777825899219148be420e5f70e3d4b4a667",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc23",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "934f08e3896aaf4652e1637814eba534c3168523440a53a0efae1064f879cb60",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc242",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "32cf9d199178234c47bb8357551414e6e93d5723ff8333e3c2d16ca167dde457",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc245",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "c79b5bfaca279a6f8975b80badd042992627fc8b0105215918898dda8225336e",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc258",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "c1478acf285e4a2ee974e70cd216c81929124e0ec26acebf51b21e41775941ea",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc259",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "45319580723e2ffad483aee2a3750e123fb4c6bf537efc3287cc57a67942c3f1",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc274",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "c11b6f107565402cb63b2578ff45c0e05433ace2f179d298ff10064698a9a942",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc275",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "19954d8741a6f8f8c80e8b9938c7d96b4da60e0abca9c9579ac47463d34595df",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc276",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "aee307cbb824afc65c116f1bb7d68adf0c1064de81c9b1b3719eeb13ff3fcc2e",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc33",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "6afa696f91474bda11dff95b8bc1e4d4de3a0bd141c9e8e7fa9fcb78a034c1f3",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc36",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "18b08cccb5565a916ffbd56540dd1d11bb94551d8b7f8437c54b233f54dcb39d",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc49",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "ffb6965042d346c299d125a9ca776bf299bf2e028fe7789ed699ae2ef7b1e207",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc62",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "ee5fb62cdc888a745172b8acc384ae97e03ff8ad66011c98e04d129b638b21b8",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc63",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "079a63d9119344ceb12b0ff0fa72aaeb3a8f9734e6620def67ea96154cc7113b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc64",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "c88b3e7d738ecaf2cfa63534fc400afe7d75e514a7583f77913b8157d6d79aca",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "kof97hc88",
+      "parent": "kof97",
+      "source": "src/hbmame/drivers/kof97.cpp",
+      "template": "kof97s003",
+      "definition_sha256": "2ed2f0239ce42310a3da5456af4217de6f577981697f38eaa213dfa40fd16382",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbladhc01",
+      "parent": "lastblad",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastblad04",
+      "definition_sha256": "ff3ee2b098c0991598ae3e000961c09abe3a7b8ae17ca396c443317a4cbf5f16",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbladhc02",
+      "parent": "lastblad",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastblad04",
+      "definition_sha256": "10af51df5969f219d9c3f7a33a8f9941ff1cd1b58f2b141b131471852895bad6",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbladhc03",
+      "parent": "lastblad",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastblad04",
+      "definition_sha256": "6aa5abdde0e186847450084b60acb3bfd90bb82400aba9917483a8599225e5d0",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbladhc06",
+      "parent": "lastblad",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastblad04",
+      "definition_sha256": "7c89e4db6478a05ba52ff6aaaa4ce38d585bf5358c4112ae054ce3b56b3cfcc5",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbladhc07",
+      "parent": "lastblad",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastblad04",
+      "definition_sha256": "a78cb7ba91df3f2427e86d7464e51940404e539a0ae88ccd0731034e075985d8",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "lastbladhc10",
+      "parent": "lastblad",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastblad04",
+      "definition_sha256": "309649e29525cc5d66bb8fbba5554eed21b259ea965510f994c2747d73152e4f",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbld2hc01",
+      "parent": "lastbld2",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastbld2s01",
+      "definition_sha256": "25a0e58bd98ed52465578cf3df32156ded9346774683627b738e2a86cfc2ca97",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbld2hc02",
+      "parent": "lastbld2",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastbld2s01",
+      "definition_sha256": "81963a15166cc1f49fe0c11ae5d42bc0fbd070cc9767c178fe3b1f65bd854814",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbld2hc04",
+      "parent": "lastbld2",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastbld2s01",
+      "definition_sha256": "f1996422101948fff24e511e1e7496c1c17725935a8544890b001d745f458e99",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbld2hc05",
+      "parent": "lastbld2",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastbld2s01",
+      "definition_sha256": "61a75807442281f3171dbf337ef880a01c3fb82a5dc09d47d4ad6bad6dc025f4",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbld2hc06",
+      "parent": "lastbld2",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastbld2s01",
+      "definition_sha256": "f786318c7f023a94b9efb977e54948c63105574b9a0e8c247a4dee30b4802722",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbld2hc07",
+      "parent": "lastbld2",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastbld2s01",
+      "definition_sha256": "887dd3a0d57a16ffc3f5001aa201aa6afbe59c46fa3ec1e986144f7dcbc82f85",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lastbld2hc08",
+      "parent": "lastbld2",
+      "source": "src/hbmame/drivers/nglastblade.cpp",
+      "template": "lastbld2s01",
+      "definition_sha256": "bff159dd9dc093e9731045640727df2ea8c91964c4efad7b1ac13b9290d350e8",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "lresorthc01",
+      "parent": "lresort",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "lresort01",
+      "definition_sha256": "dbf0003187e9c9e3d04f873267f47b4f6be885a868127d9842678d84244a76b6",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "magdrop3hc01",
+      "parent": "magdrop3",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "magdrop3s01",
+      "definition_sha256": "cbf00e79a503e3ec071179a71cc02e0f145c6af7c3529d6a0ecb0d7b32d91acc",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "magdrop3hc02",
+      "parent": "magdrop3",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "magdrop3s01",
+      "definition_sha256": "90e47bd7faab69c7a347635bf3f4651ce0e4786166483c6284342f2b136537cb",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2at01",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "01221226b265d62b437fc93a46f0d8bccb45021d7c8fc04d8a1a558d178582ab",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma01",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "cfd236c88b53677fc8563d9ccc863c057a5b7ec52b384008275de87c2e343c9a",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "mslug2ctma02",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "c382551ed87be52c9a25a41c0d3c517659bca969920b3958d91a27c98477a3ce",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma03",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "bfb3c0e423821cca1594e437729f0c005e0b99c3d507842b634d616fcadc15fe",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma04",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "b8141baaeeb18f5097e1c974f48719d86a2f4b247657d603440b12757b5c7772",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma05",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "6e247fc3c1b0897200712868386d6e78cbc354d7e09184af92e12cfb7f0ba7bd",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma06",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "b3dee7aecbfaca97892d8f04de79d5d41f727d9522364e27b706024261b12941",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma07",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "059bdeeedb2f84093b4e466658a481fabbb98f8ee59a2673edbf9479bb8b091d",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma08",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "d94a992def956b14f70892b6a7797359d2a30d982338daf41fe659c298771512",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma09",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "9325a6f3ee13df6f93f21b9aef29d682868d2c43ea02e8dbdff2fe4f9347197f",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma10",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "fdca2dae5c1ee5635c0e19c1b10150d67a4cea5764946a8c1531d0dc0f26e144",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma11",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "6efff466a7ccda29e03ffefd522af4b8811cac4e48cd2a1f2c3a9d861222f350",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2ctma14",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "4f18fc8eb1a5232c7f85516e0a18673b713f17c92c072345c79bb12b1c99580c",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc01",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "7479a8ef71eb2eeffd874cf0807954535b0f4159a80195110add5a6eab35765b",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "mslug2hc02",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "23ab44e46d4f1d0f269c81007770fc0c05a2ac47e99388a6e47b1e19f2d34abd",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc03",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "7d1ea4ba3cfe6d96fa4ef0942311c3da816198ae39396a685b1a093a6fb621b2",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc04",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "2114972669ca08939ff5466a1dad83d75c5409a91fb2ef9692019f37cc9ad0bf",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc06",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "d105ea285e8f8fee5dd42125a4c3f60448d2f7dfd88dec481c0c4c449a2095da",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc07",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "34ee6b7c0c75b7015bfa5dea3ca7f98c11f50865781ff3ae78766d4ebaec6838",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc08",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "a7f65fdc4ee082b25390bd5e23059570a0de5ce47e01b6860b68995cc0cd0476",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc09",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "2814b0ef9fe2f42a6fc810d99c3c8b052d296de8958c54817d6964fd345e260e",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc10",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "d1d005696b751cf58227cb82a8d5fd702e9941a8fc97d7fb544ef4d549a9fe4d",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "mslug2hc11",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "9bfa83599f812495f201cdd3cca45a75f4190918f5a427e711fb8c8a419546cf",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc12",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "100d277f60218dad8c131f18d6aed8b47f667b1753e4a0db3520e816f626a5a3",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc13",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "a1c3fb1942ebc393c7d7d677e14d0b222456bbc379b47b2a46b99ac3cfe2397b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc15",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "df9bb1f9d6702a19e97cb8f6ba4117e6c6766f9688881cdaaf65a9a2c5f2b536",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc16",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "0fcc96500f72c6359537ca13ce97742ae984a8a37639fe7041396cd4385bbba1",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc18",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "8d9be2c0ed9c4d75d43544f73559e63366d10524b84bb2b9591c87aa3870dfd2",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2hc19",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "f0ba5035cfd3a904f809fffef3fe05272f9f841286d0b053cc93bdaf4dcc22d7",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2rma02",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "5f9b47cadc35caf754d03300e8d04a0efca3f600d21625a3d40cc28104cacbbf",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslug2rmb02",
+      "parent": "mslug2",
+      "source": "src/hbmame/drivers/mslug2.cpp",
+      "template": "mslug2eh",
+      "definition_sha256": "0be553254f80966098dadd7c594b93401aed80946613c46f4404028334276374",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugctma01",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "c3be95c5a5dcf1c780c29f8dfb33772e3230019a86e2a4f81b9db2a720583c22",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugctma02",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "4dde405acf54269e4fae13dabbf08c9675f89050891f10b78f98478f37a6ae5b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugctma03",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "e7ee7c6b329c6dbed55b4185e47488ef0ba07c142fef9fd443eb108e26497ddb",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "mslugctma04",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "81a14dd28553afc4deec3773eccfa634622558225ef9fa5a5b1b0bef4e56ecaa",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugctma05",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "864acb314db6c5862766a23429def30d090bd69b6d6e5053d55d8905fbf4c0be",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugctma06",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "23d3b272a1317e201523a89602e65a8aa0dc4ace3d440918edc860700ab578a9",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugctma07",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "5683d013c95eefa0b073118d828c8ed4715334e4516b36a1b3f48a4f990dbda2",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugctma08",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "6e8ce0e2052898f4f5bc5caf86655d94bd0dae4f6998b4c491902bc4debc0c80",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugctma09",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "e8bac1746c77cc927c8b8ec4539d7c8f7dd6fda88b5b37b64697aff57ce98ef5",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc01",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "d663a561aa69332693a1c40d13ae235d2f77a5a2f81aa9d0c5313d8bdd10887b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc02",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "bea818ea052271cc1b5baa7295d424c20b9c3b17058ab8ecca57c59c9f897191",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc03",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "725711978081f4ba49b2f6a8ba37b756f172ac4be29653eae5daa402d11d6ec0",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc04",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "98222665aff788f0bfdfbbd5343c19536b51284c356bd00a6fe0a19eef19e624",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc05",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "823a125c944404303ae5f5ca790dd6969627e7567b050a9c87c922b1ec91f71f",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc06",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "a5ff47c93bad15b0d325a4a6cd477a34718c5bce696e47b4e88c1ac6bedfd28a",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc07",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "6bafe7a8da9b6a5edc45a795e69196049ab5466e8274a077f947cbbac29b266d",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc08",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "a8ddbb02bd9a95a3dba8db517a54b8b3e83c6835583dd00bd78ff40ee7c26c55",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc09",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "a49c745c25676c5853b6b7872d7545f84de38f853b4b5a3d2117c671e85e3bc0",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc10",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "7126456b088476d79463e6b95e72d50bd2e4d0cfdd294a622aef75e705dd88b9",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc11",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "bf95fe98d52ddbbb92524649545defaf499da579fba790b84d3aaf775d936743",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc12",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "59f66eb7038c874f64b1c36d51f2261c921f36250f92e8cf04b336b25a9195ce",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc13",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "59ee969b3b82b5ca043e9c6b61f2b4d3cc0bc1a021502cfd06dbf2591c902b8a",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc14",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "7761d67c9122f01dd6b0aafbeb2d99a5c2e94989c7b8cdda5e15915dfe1c41c2",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslughc15",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "07601d8d1b7bdd8a2fec28b34103a2961e1729281f08ae5c67942313e176d4ec",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugla01",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "a74a66f1db3922d684638c245e963e3768086ce7d78f9f4132d8f60874bc1e68",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "msluglb01",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "b25389718c222b940f848059fef83a1f45fe6da3cbf772ee96d918ddb00dec01",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugrma01",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "4893232b46c88c4bb860e7c768a4b65395cba6abbe3004b0edf1e82e3d37e069",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mslugrmb01",
+      "parent": "mslug",
+      "source": "src/hbmame/drivers/mslug.cpp",
+      "template": "mslugeh",
+      "definition_sha256": "6e45721864e1287bdb99919b6fbb5a12b255ca8fb1b97d65be643a0995bf982b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "mutnathc01",
+      "parent": "mutnat",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "mutnat01",
+      "definition_sha256": "eb3acb0a21f2168a2bbab651b5df84e1417a93beb07567c1e66a6726fb492be6",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ncommandhc01",
+      "parent": "ncommand",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ncommand01",
+      "definition_sha256": "91993b5053f48f25c4f3554fc23483599b4773fa69c9fae2569442ae46680a9c",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "neobombehc01",
+      "parent": "neobombe",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "neobombe01",
+      "definition_sha256": "63ec987fab1adb16dbab8fc68725b1d7b4ac43e28faad77333e5d904e67356b7",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ninjamashc01",
+      "parent": "ninjamas",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ninjamas01",
+      "definition_sha256": "ef56040cc7124bc746fe3d64b85674638c37a9ef4156f6316d7310057c12085d",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ninjamashc02",
+      "parent": "ninjamas",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ninjamas01",
+      "definition_sha256": "347ad481f2be553cdd3428439794e8511e3ac6158cf99355f745bb604dddba33",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ninjamashc03",
+      "parent": "ninjamas",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ninjamas01",
+      "definition_sha256": "48775cc56d694568b5874a2c26df457ef1113d5e59df21c942f96d6ca99f44dc",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "ninjamashc04",
+      "parent": "ninjamas",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ninjamas01",
+      "definition_sha256": "9c5c4786133292f79af98977376ffbdaafb8e0d84b3a560c30200def82dcdb6c",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ninjamashc05",
+      "parent": "ninjamas",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ninjamas01",
+      "definition_sha256": "fe6a8f691593d445b2f0f81a6780604b1b41ae73496eb30aad40742dc4dee6f3",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ninjamashc06",
+      "parent": "ninjamas",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ninjamas01",
+      "definition_sha256": "d0ae7c698b8c5530bb2e585e18809c68e266646a226638ac90f79ee18b7a5ec9",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ragnagrdhc02",
+      "parent": "ragnagrd",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ragnagrd01",
+      "definition_sha256": "80ba54c5a268a19c39dd930e0bc5d2437bd8da23955a34389536d66db38fe4ab",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ragnagrdhc03",
+      "parent": "ragnagrd",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ragnagrd01",
+      "definition_sha256": "396f61a087841331e4dd7746a9c62d7761f768f927b1572024c663f9fb82c972",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "ragnagrdhc04",
+      "parent": "ragnagrd",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "ragnagrd01",
+      "definition_sha256": "0b144a599e2190b66c6b3f1c4867415120a7b4fc25218ba44a7609b408c9efdc",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "rbff1hc01",
+      "parent": "rbff1",
+      "source": "src/hbmame/drivers/ngrbff.cpp",
+      "template": "rbff1s01",
+      "definition_sha256": "94799cbf78737a8f304150ab40b659770f160783f19a62d5c25a7f45f56ea26f",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "rbffspechc01",
+      "parent": "rbffspec",
+      "source": "src/hbmame/drivers/ngrbff.cpp",
+      "template": "rbffs01",
+      "definition_sha256": "316c78f9f7b1f83bd2abd6bf52fd4a9c7be3c70cd91c786965273499eb1e22fa",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "rbffspechc02",
+      "parent": "rbffspec",
+      "source": "src/hbmame/drivers/ngrbff.cpp",
+      "template": "rbffs01",
+      "definition_sha256": "dd75b8fe5114c0cc28515c7d6b51bdd0e9696125d56b60d33f6fef6eef2edf81",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "samsho2hc01",
+      "parent": "samsho2",
+      "source": "src/hbmame/drivers/ngsamsho.cpp",
+      "template": "samsho2s01",
+      "definition_sha256": "5a94d5640df1ed9828e453cc18248ac53665efd351ceb0092ecc89f325f93aa8",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "samsho2hc03",
+      "parent": "samsho2",
+      "source": "src/hbmame/drivers/ngsamsho.cpp",
+      "template": "samsho2s01",
+      "definition_sha256": "3f7681ff5e8a6ae0dc6e545eec00681552a25ce32e42a2b1da81647dfda4306b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "samsho2hc04",
+      "parent": "samsho2",
+      "source": "src/hbmame/drivers/ngsamsho.cpp",
+      "template": "samsho2s01",
+      "definition_sha256": "6e139146ebcf7cdb8614a9f17bd098f9146c6f5d5c84136eccf3a5074a19185b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "samsho2hc05",
+      "parent": "samsho2",
+      "source": "src/hbmame/drivers/ngsamsho.cpp",
+      "template": "samsho2s01",
+      "definition_sha256": "6fc8bdb897e0e3ab990d65f4ee80a50341c46902a02655c4ca25b8d8ad020d35",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "samsho2hc06",
+      "parent": "samsho2",
+      "source": "src/hbmame/drivers/ngsamsho.cpp",
+      "template": "samsho2s01",
+      "definition_sha256": "2ea56d459021894d5916a35bb3281c49518a5a11e48df18051ef2b043aea760b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "samsho2hc07",
+      "parent": "samsho2",
+      "source": "src/hbmame/drivers/ngsamsho.cpp",
+      "template": "samsho2s01",
+      "definition_sha256": "7470099523e36b93af1eba71ef05b64f5845f7d3757d17f64813af8a1c62c3ba",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "samsho2hc13",
+      "parent": "samsho2",
+      "source": "src/hbmame/drivers/ngsamsho.cpp",
+      "template": "samsho2s01",
+      "definition_sha256": "465a7036e618a8fdf612fdca9000b955466ff7c1aab0212bd188b05740c70f12",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "samsho2hc14",
+      "parent": "samsho2",
+      "source": "src/hbmame/drivers/ngsamsho.cpp",
+      "template": "samsho2s01",
+      "definition_sha256": "11540d66a7498165de0e3613d1e3f07fa9345e249d7b4b731a7f92c2ac6f8afb",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "savagerehc01",
+      "parent": "savagere",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "savagere01",
+      "definition_sha256": "cff37c033e0f1a90952a8c7d9b7795f82903c8b919d722c627de38fa99ef0123",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "savagerehc02",
+      "parent": "savagere",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "savagere01",
+      "definition_sha256": "0fba16252dac2e57320167cd322f37240efdd1070bba78cca6785a4948a94026",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "savagerehc03",
+      "parent": "savagere",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "savagere01",
+      "definition_sha256": "b4a7346ecc6561dc8c651bb3354b484d9fac319b19b9cf18c43aeb1097a1d6f6",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "savagerehc05",
+      "parent": "savagere",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "savagere01",
+      "definition_sha256": "66584a353ff5b222f531892e741e55aaecf6c9ebd1f5a0f4905ab0e8d85e1b55",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "sdodgebhc02",
+      "parent": "sdodgeb",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "sdodgeb01",
+      "definition_sha256": "07ae07470c692967e449154a9ed60b75c9717b106939fb929ed85484b4ec0f55",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "shocktr2hc01",
+      "parent": "shocktr2",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "shocktr2s01",
+      "definition_sha256": "7ab2369ced8b8ba83a2fa41023eee81122e6b2d3ead38126a210ca56c5594057",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "shocktr2hc02",
+      "parent": "shocktr2",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "shocktr2s01",
+      "definition_sha256": "026078f8444f211d10bee7b137ebbb793bd5427ec0d57bb7a38adf8044b144e5",
+      "android_status": "user-tested"
+    },
+    {
+      "id": "shocktrohc01",
+      "parent": "shocktro",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "shocktro01",
+      "definition_sha256": "cefca31cf37f78d5cb583d8321974c3bb321d07d5b3f2d094137cde654a8121e",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "sonicwi2hc02",
+      "parent": "sonicwi2",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "sonicwi2s02",
+      "definition_sha256": "64a02e258434e902d8ad9c095411d6346a50ddb92fc7ba3595174e1f4065eeb9",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "sonicwi3hc02",
+      "parent": "sonicwi3",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "sonicwi3s02",
+      "definition_sha256": "af3ad094896986d9f77d7b618b2574abf8d66a578262483d980dbb4e67a6fcab",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "sonicwi3hc03",
+      "parent": "sonicwi3",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "sonicwi3s02",
+      "definition_sha256": "66068d073ca09018acb12b801fc552718f11e1a6ed1f2efc2b1277cbb396ce21",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "tophuntrhc01",
+      "parent": "tophuntr",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "tophuntr02",
+      "definition_sha256": "e01466b7f0c9ea23f74e23f1bfc7e4b0ef04ce6db4f8c254ec6c998770601f6c",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "twinsprihc01",
+      "parent": "twinspri",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "twinspri01",
+      "definition_sha256": "2be2b268adb20a222b7da1d0687ada050e292f990375e196c71f1f1fe07c4261",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "wakuwak7hc01",
+      "parent": "wakuwak7",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "wakuwak7s01",
+      "definition_sha256": "56c207e912612e7cbe519058f9a09fedace7430898d8050fdfd12f273790f15b",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "wakuwak7hc02",
+      "parent": "wakuwak7",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "wakuwak7s01",
+      "definition_sha256": "e84f6ef3002f90a70fe8ea701d61c895184d79c4d57c0eeec2216320768d144e",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "wakuwak7hc03",
+      "parent": "wakuwak7",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "wakuwak7s01",
+      "definition_sha256": "8f28e99de37dd9baf290f4528c1d49ae8de6042d0c7b95bb4a6df37d0db441e6",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "wh2hc01",
+      "parent": "wh2",
+      "source": "src/hbmame/drivers/ngwh.cpp",
+      "template": "wh2bs",
+      "definition_sha256": "bedb60f5bb08d8b129e3c7983d171d41e87feb4cbefefcc135341a226e77745d",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "wh2hc02",
+      "parent": "wh2",
+      "source": "src/hbmame/drivers/ngwh.cpp",
+      "template": "wh2bs",
+      "definition_sha256": "c6b36991f53cbab0d64a68f4d1586ff50ba21278511c81cd490d05cabce41280",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "wh2hc03",
+      "parent": "wh2",
+      "source": "src/hbmame/drivers/ngwh.cpp",
+      "template": "wh2bs",
+      "definition_sha256": "84e37861cd3e28c5e9e4bb5a5cf74e12fb43af19ad022e0c8370e2baaf42cf61",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "wh2jhc02",
+      "parent": "wh2j",
+      "source": "src/hbmame/drivers/ngwh.cpp",
+      "template": "wh2jb",
+      "definition_sha256": "9706c7fb78385d2e1a39c9ea26168b49dbea05fc87a8437ef577e5b06d112f92",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "whphc01",
+      "parent": "whp",
+      "source": "src/hbmame/drivers/ngwh.cpp",
+      "template": "whpb",
+      "definition_sha256": "8b16ef28c552801f3df355272f7ed4c1aa6b306576be3901a9ccfd668172d8c0",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "wjammershc01",
+      "parent": "wjammers",
+      "source": "src/hbmame/drivers/neogeo1.cpp",
+      "template": "wjammers02",
+      "definition_sha256": "8b55e81b9df6884f6c8f158d2d3aeb4b957f981a37e1295378b661dbc2bd9d22",
+      "android_status": "compiled-untested"
+    },
+    {
+      "id": "zintrckbhc01",
+      "parent": "zintrckb",
+      "source": "src/hbmame/drivers/neogeohb.cpp",
+      "template": "zintrick05",
+      "definition_sha256": "9c3047e5f88e9627bba3e469f3bed03506e9b776aa3bd5c6582de0c1d5c6409d",
+      "android_status": "compiled-untested"
+    }
+  ]
+}
