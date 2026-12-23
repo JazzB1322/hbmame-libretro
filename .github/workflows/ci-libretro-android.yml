@@ -1530,7 +1530,7 @@ jobs:
           path.write_text(json.dumps(data,indent=2)+"\n")
           print("Android user-tested:",len(samples),"compiled-untested:",650-len(samples))
           MANIFEST
-          git add -- compatibility/cps-batch19.json
+          git add -f -- compatibility/cps-batch19.json
           expected=$(printf '%s\n' compatibility/cps-batch19.json src/hbmame/drivers/cps1.cpp src/hbmame/drivers/cps2.cpp src/hbmame/drivers/cps3.cpp src/hbmame/drivers/psarcade_cps1_batch19.inc src/hbmame/drivers/psarcade_cps2_batch19.inc src/hbmame/drivers/psarcade_cps3_batch19.inc src/hbmame/hbmame.lst tests/test_cps_batch19.py | LC_ALL=C sort)
           test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
           git diff --cached --check
