@@ -12210,3 +12210,6 @@ GAME( 2004, hsf2d,      hsf2,     dead_cps2,     cps2_2p6b, cps2_state, init_cps
 #include "cps2mis.cpp"
 #include "cps2t.cpp"
 
+
+// PSArcade CPS batch preview
+#include "psarcade_cps2_batch19.inc"

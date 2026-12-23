@@ -12180,3 +12180,6 @@ CONS( 1995, sfzbch, sfzch, 0, cps1_12MHz, sfzch, cps_state, init_cps1, "Capcom",
 // Ken Sei Mogura: Street Fighter II - see kenseim.c
 // HBMAME
 #include "cps1mis.cpp"
+
+// PSArcade CPS batch preview
+#include "psarcade_cps1_batch19.inc"
