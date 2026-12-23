@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: "Integrate the tested CPS3 source once, or compile the current branch"
+        description: "Scan all arcade driver families, or build current Android core"
         required: true
-        default: integrate-cps3-native
+        default: global-arcade-discovery
         type: choice
         options:
-          - integrate-cps3-native
+          - global-arcade-discovery
           - android-build
 
 permissions:
@@ -17,177 +17,156 @@ permissions:
 
 concurrency:
   group: hbmame-android-arm64-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
-  integrate-cps3-native:
-    if: github.ref == 'refs/heads/psarcade-neogeo-expansion' && inputs.operation == 'integrate-cps3-native'
+  global-arcade-discovery:
+    if: github.ref == 'refs/heads/psarcade-neogeo-expansion' && inputs.operation == 'global-arcade-discovery'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
-      - name: Integrate verified build 24 native CPS3 source
-        shell: bash
+      - name: Verify permanent source and regression tests
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = "refs/heads/psarcade-neogeo-expansion"
-          BASE="ae94783ded7a332a86cbca33925ba149a780c210"
+          BASE="8a88fbdf70930562a73588910109a33ab79cc2c6"
           git fetch --no-tags --depth=1 origin "$BASE"
           test "$(git diff --name-only "$BASE" HEAD)" = ".github/workflows/ci-libretro-android.yml"
-          WORK="$RUNNER_TEMP/cps3-native-permanent"
-          mkdir -p "$WORK"
-          base64 -d > "$WORK/experimental.patch" <<'PATCH_DATA'
-          ZGlmZiAtLWdpdCBhL2NvbXBhdGliaWxpdHkvY3BzMy1uYXRpdmUuanNvbiBiL2NvbXBhdGliaWxpdHkvY3BzMy1uYXRpdmUuanNv
-          bgpuZXcgZmlsZSBtb2RlIDEwMDY0NAppbmRleCAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwLi4yMzkw
-          ODEzY2JlOWQ1MzNjZDNiZmNiOGZhMzdiZDNhYzhjYTg4ZGIwCi0tLSAvZGV2L251bGwKKysrIGIvY29tcGF0aWJpbGl0eS9jcHMz
-          LW5hdGl2ZS5qc29uCkBAIC0wLDAgKzEsOTMgQEAKK3sKKyAgImFsaWFzZXMiOiB7CisgICAgImpvam9iYW5jIjogImpvam9iYSIs
-          CisgICAgImpvam9uYyI6ICJqb2pvIiwKKyAgICAicmVkZWFydG4iOiAicmVkZWFydGgiLAorICAgICJzZmlpaTJuYyI6ICJzZmlp
-          aTIiLAorICAgICJzZmlpaTNuYyI6ICJzZmlpaTMiLAorICAgICJzZmlpaW5jIjogInNmaWlpIgorICB9LAorICAiY2RfcGFyZW50
-          cyI6IHsKKyAgICAiam9qbyI6IHsKKyAgICAgICJiaW9zIjogWworICAgICAgICB7CisgICAgICAgICAgImNyYyI6ICI1MTNlNDBl
-          YyIsCisgICAgICAgICAgIm5hbWUiOiAiam9qb19ldXJvLjI5ZjQwMC51MiIsCisgICAgICAgICAgInNoYTEiOiAiMDNiOTFmMGZi
-          ZDViZTU2ZDI0ZmVlZDQ2OThjNzU0M2Q0ZGYwNzgzNyIKKyAgICAgICAgfQorICAgICAgXSwKKyAgICAgICJjaGQiOiBbCisgICAg
-          ICAgIHsKKyAgICAgICAgICAibmFtZSI6ICJjYXAtamprLTMuY2hkIiwKKyAgICAgICAgICAic2hhMSI6ICJkYzZlNzRiNWUwMmUx
-          M2Y2MmNiOGM0ZTIzNGRkNjA2MTUwMWU0OWMxIgorICAgICAgICB9CisgICAgICBdCisgICAgfSwKKyAgICAicmVkZWFydGgiOiB7
-          CisgICAgICAiYmlvcyI6IFsKKyAgICAgICAgeworICAgICAgICAgICJjcmMiOiAiMDJlMGYzMzYiLAorICAgICAgICAgICJuYW1l
-          IjogInJlZGVhcnRoX2V1cm8uMjlmNDAwLnUyIiwKKyAgICAgICAgICAic2hhMSI6ICJhY2MzN2U4MzBkZmViOTY3NGY1YTBmYjI0
-          ZjRjYzIzMjE3YWU0ZmY1IgorICAgICAgICB9CisgICAgICBdLAorICAgICAgImNoZCI6IFsKKyAgICAgICAgeworICAgICAgICAg
-          ICJuYW1lIjogImNhcC13emQtNS5jaGQiLAorICAgICAgICAgICJzaGExIjogIjAzNGMzNzVjM2YyZjY4NzIzZWVmNTMwYjQwZGE5
-          MDlhN2JlN2I1NTYiCisgICAgICAgIH0KKyAgICAgIF0KKyAgICB9LAorICAgICJzZmlpaSI6IHsKKyAgICAgICJiaW9zIjogWwor
-          ICAgICAgICB7CisgICAgICAgICAgImNyYyI6ICIyNzY5OWRkYyIsCisgICAgICAgICAgIm5hbWUiOiAic2ZpaWlfZXVyby4yOWY0
-          MDAudTIiLAorICAgICAgICAgICJzaGExIjogImQ4YjUyNWNkMjdlNTg0NTYwYjEyOTU5OGRmMzFmZDJjNWIyYTY4MmEiCisgICAg
-          ICAgIH0KKyAgICAgIF0sCisgICAgICAiY2hkIjogWworICAgICAgICB7CisgICAgICAgICAgIm5hbWUiOiAiY2FwLXNmMy0zLmNo
-          ZCIsCisgICAgICAgICAgInNoYTEiOiAiMjBhYTQ2ZjhmZmViMjM1MjA1ZGM5NWNmZDhmYmE0MmM3ZDEwMjM1NSIKKyAgICAgICAg
-          fQorICAgICAgXQorICAgIH0sCisgICAgInNmaWlpMiI6IHsKKyAgICAgICJiaW9zIjogWworICAgICAgICB7CisgICAgICAgICAg
-          ImNyYyI6ICI3NWRkNzJlMCIsCisgICAgICAgICAgIm5hbWUiOiAic2ZpaWkyX3VzYS4yOWY0MDAudTIiLAorICAgICAgICAgICJz
-          aGExIjogIjVhMTJkNmVhNjczNGRmNWRlMDBlY2VlNmY5ZWY0NzA3NDlkMmYyNDIiCisgICAgICAgIH0KKyAgICAgIF0sCisgICAg
-          ICAiY2hkIjogWworICAgICAgICB7CisgICAgICAgICAgIm5hbWUiOiAiY2FwLTNnYTAwMC5jaGQiLAorICAgICAgICAgICJzaGEx
-          IjogImEwYzExYTVjMzA1N2RjMWFkMzk2MmFhMzhhZGY5NWFjYjM0MzBiZWMiCisgICAgICAgIH0KKyAgICAgIF0KKyAgICB9LAor
-          ICAgICJzZmlpaTMiOiB7CisgICAgICAiYmlvcyI6IFsKKyAgICAgICAgeworICAgICAgICAgICJjcmMiOiAiMzBiYmYyOTMiLAor
-          ICAgICAgICAgICJuYW1lIjogInNmaWlpM19ldXJvLjI5ZjQwMC51MiIsCisgICAgICAgICAgInNoYTEiOiAiZjA5NGMyZWVhZjRm
-          NjcwOTA2MDE5N2FjYTM3MWE0NTMyMzQ2YmY3OCIKKyAgICAgICAgfQorICAgICAgXSwKKyAgICAgICJjaGQiOiBbCisgICAgICAg
-          IHsKKyAgICAgICAgICAibmFtZSI6ICJjYXAtMzNzLTIuY2hkIiwKKyAgICAgICAgICAic2hhMSI6ICI1YTA5MDk1NmZjNmQ2OGU0
-          OTZhYzQyODU0MTk5MDU5ODk4ZjJmZTE2IgorICAgICAgICB9CisgICAgICBdCisgICAgfQorICB9LAorICAiZGVmZXJyZWQiOiB7
-          CisgICAgImpvam9iYSI6ICJQU0FyY2FkZSBFdXJvIDk5MDkyNyBDRCBtYXRjaGVzIHN0b2NrIGpvam9iYXIxOyBjdXJyZW50IE1B
-          TUUgam9qb2JhIGlzIEV1cm8gOTkxMDE1IE5PIENELiBEbyBub3QgY29uZmxhdGUuIgorICB9LAorICAicGhhc2UiOiAiZXhwZXJp
-          bWVudGFsOyBnYW1lcGxheSB1bnZlcmlmaWVkIiwKKyAgInNjb3BlIjogIm1hY2hpbmUgUk9NIGxvYWRpbmcgb25seTsgbm9ybWFs
-          IGxvb2t1cCBmaXJzdDsgZXhhY3Qgc2l6ZSBhbmQgQ1JDL1NIQTEgcmVxdWlyZWQ7IG5vIHNvZnR3YXJlIGxpc3Qgb3IgQ0hEIGFs
-          aWFzOyBtZWRpYSBhdWRpdCBtYXkgc3RpbGwgZXhwZWN0IG9sZCBuYW1lcyIsCisgICJzb3VyY2VfY29tbWl0IjogIjM0M2Q2MjEy
-          MzFkZWU2MmI2Nzk3ZjljYmUxOWI5YWZkNjJkZmFkYmMiCit9CmRpZmYgLS1naXQgYS9zcmMvZW11L3JvbWxvYWQuY3BwIGIvc3Jj
-          L2VtdS9yb21sb2FkLmNwcAppbmRleCA0NzZkYzhmMTI5MzA2YTk0ZGI3MDQxZDc1NzE3MGEzMjEwM2RhOWIxLi4xMjljYzllZDgz
-          MDZlMTYzY2ZhZTQwNzk3ZmQxYzMzMDJjYjgxZGE2IDEwMDY0NAotLS0gYS9zcmMvZW11L3JvbWxvYWQuY3BwCisrKyBiL3NyYy9l
-          bXUvcm9tbG9hZC5jcHAKQEAgLTc0MSwxMyArNzQxLDUzIEBAIHN0ZDo6dW5pcXVlX3B0cjxlbXVfZmlsZT4gcm9tX2xvYWRfbWFu
-          YWdlcjo6b3Blbl9yb21fZmlsZSgKIAogCS8vIGV4dHJhY3QgQ1JDIHRvIHVzZSBmb3Igc2VhcmNoaW5nCiAJdTMyIGNyYyA9IDA7
-          Ci0JYm9vbCBjb25zdCBoYXNfY3JjID0gdXRpbDo6aGFzaF9jb2xsZWN0aW9uKHJvbXAtPmhhc2hkYXRhKCkpLmNyYyhjcmMpOwor
-          CXV0aWw6Omhhc2hfY29sbGVjdGlvbiBjb25zdCBleHBlY3RlZChyb21wLT5oYXNoZGF0YSgpKTsKKwlib29sIGNvbnN0IGhhc19j
-          cmMgPSBleHBlY3RlZC5jcmMoY3JjKTsKIAogCS8vIGF0dGVtcHQgcmVhZGluZyB1cCB0aGUgY2hhaW4gdGhyb3VnaCB0aGUgcGFy
-          ZW50cwogCS8vIGl0IGFsc28gYXV0b21hdGljYWxseSBhdHRlbXB0cyBhbnkga2luZCBvZiBsb2FkIGJ5IGNoZWNrc3VtIHN1cHBv
-          cnRlZCBieSB0aGUgYXJjaGl2ZXMuCiAJc3RkOjp1bmlxdWVfcHRyPGVtdV9maWxlPiByZXN1bHQoCiAJCQlvcGVuX3JvbV9maWxl
-          KHNlYXJjaHBhdGgsIHRyaWVkX2ZpbGVfbmFtZXMsIGhhc19jcmMsIGNyYywgUk9NX0dFVE5BTUUocm9tcCksIGZpbGVycikpOwog
-          CisJLy8gUFNBcmNhZGUgbWVyZ2VkIENQUzMgYXJjaGl2ZXMgdXNlIHRoZSBvcmlnaW5hbCBDRCBwYXJlbnQgZmlsZW5hbWVzLgor
-          CS8vIEtlZXAgbm9ybWFsIHNlYXJjaCBwcmVjZWRlbmNlIGFuZCByZXF1aXJlIGJvdGggaGFzaGVzIGFuZCB0aGUgZXhhY3Qgc2l6
-          ZQorCS8vIGZvciB0aGlzIGFkZGl0aW9uYWwgc2VhcmNoLiBOZXZlciBzdWJzdGl0dXRlIGEgc29mdHdhcmUtbGlzdCBST00uCisJ
-          aWYgKGZpbGVyciAmJiAhZnJvbV9saXN0ICYmIGhhc19jcmMgJiYKKwkJCShleHBlY3RlZC5oYXNoX3R5cGVzKCkgPT0gdXRpbDo6
-          aGFzaF9jb2xsZWN0aW9uOjpIQVNIX1RZUEVTX0FMTCkgJiYKKwkJCSFleHBlY3RlZC5mbGFnKHV0aWw6Omhhc2hfY29sbGVjdGlv
-          bjo6RkxBR19OT19EVU1QKSkKKwl7CisJCWZvciAoYXV0byBjb25zdCAmcGFyZW50IDogc2VhcmNocGF0aCkKKwkJeworCQkJY2hh
-          ciBjb25zdCAqYWxpYXMgPSBudWxscHRyOworCQkJaWYgKHBhcmVudCA9PSAic2ZpaWluYyIpIGFsaWFzID0gInNmaWlpIjsKKwkJ
-          CWVsc2UgaWYgKHBhcmVudCA9PSAic2ZpaWkybmMiKSBhbGlhcyA9ICJzZmlpaTIiOworCQkJZWxzZSBpZiAocGFyZW50ID09ICJz
-          ZmlpaTNuYyIpIGFsaWFzID0gInNmaWlpMyI7CisJCQllbHNlIGlmIChwYXJlbnQgPT0gImpvam9uYyIpIGFsaWFzID0gImpvam8i
-          OworCQkJZWxzZSBpZiAocGFyZW50ID09ICJqb2pvYmFuYyIpIGFsaWFzID0gImpvam9iYSI7CisJCQllbHNlIGlmIChwYXJlbnQg
-          PT0gInJlZGVhcnRuIikgYWxpYXMgPSAicmVkZWFydGgiOworCQkJaWYgKCFhbGlhcykKKwkJCQljb250aW51ZTsKKworCQkJc3Rk
-          Ojp2ZWN0b3I8c3RkOjpzdHJpbmc+IGNvbnN0IGZhbGxiYWNre2FsaWFzfTsKKwkJCXN0ZDo6ZXJyb3JfY29uZGl0aW9uIGFsaWFz
-          X2Vycm9yOworCQkJYXV0byBjYW5kaWRhdGUgPSBvcGVuX3JvbV9maWxlKGZhbGxiYWNrLCB0cmllZF9maWxlX25hbWVzLCB0cnVl
-          LCBjcmMsIFJPTV9HRVROQU1FKHJvbXApLCBhbGlhc19lcnJvcik7CisJCQl3aGlsZSAoY2FuZGlkYXRlICYmICFhbGlhc19lcnJv
-          cikKKwkJCXsKKwkJCQlpZiAoKGNhbmRpZGF0ZS0+c2l6ZSgpID09IHJvbXNpemUpICYmCisJCQkJCQkoZXhwZWN0ZWQgPT0gY2Fu
-          ZGlkYXRlLT5oYXNoZXMoZXhwZWN0ZWQuaGFzaF90eXBlcygpKSkgJiYKKwkJCQkJCSFjYW5kaWRhdGUtPnNlZWsoMCwgU0VFS19T
-          RVQpKQorCQkJCXsKKwkJCQkJcmVzdWx0ID0gc3RkOjptb3ZlKGNhbmRpZGF0ZSk7CisJCQkJCWZpbGVyci5jbGVhcigpOworCQkJ
-          CQlicmVhazsKKwkJCQl9CisJCQkJYWxpYXNfZXJyb3IgPSBjYW5kaWRhdGUtPm9wZW5fbmV4dCgpOworCQkJfQorCQkJaWYgKCFm
-          aWxlcnIpCisJCQkJYnJlYWs7CisJCX0KKwl9CisKIAkvLyB1cGRhdGUgY291bnRlcnMKIAltX3JvbXNsb2FkZWQrKzsKIAltX3Jv
-          bXNsb2FkZWRzaXplICs9IHJvbXNpemU7CmRpZmYgLS1naXQgYS9zcmMvaGJtYW1lL2hibWFtZS5sc3QgYi9zcmMvaGJtYW1lL2hi
-          bWFtZS5sc3QKaW5kZXggNGM1ZTA4YWI2YjUxY2M4MGE4ODE3NzhjZGU0MTc5MTM5ZGVhZjkyMy4uYjU0Y2UxN2Q0MWU4YTAwMDVh
-          MDU5YjM4MDhkNGVmZTVkODFiZWVjMSAxMDA2NDQKLS0tIGEvc3JjL2hibWFtZS9oYm1hbWUubHN0CisrKyBiL3NyYy9oYm1hbWUv
-          aGJtYW1lLmxzdApAQCAtMjI3MCw2ICsyMjcwLDEyIEBAIHNmejNtaXgzMQogc2Z6M21peAogCiBAc291cmNlOmNwczMuY3BwCisv
-          LyBQU0FyY2FkZSBuYXRpdmUgQ0QgcGFyZW50cyAobWF0Y2hlZCBCSU9TIGFuZCBDSEQgbWV0YWRhdGEpCitqb2pvCityZWRlYXJ0
-          aAorc2ZpaWkKK3NmaWlpMgorc2ZpaWkzCiAvLyBQU0FyY2FkZSBDUFMgYmF0Y2ggcHJldmlldwogam9qb2JhaGMwMQogam9qb2hj
-          MDEKZGlmZiAtLWdpdCBhL3Rlc3RzL3Rlc3RfY3BzM19uYXRpdmUucHkgYi90ZXN0cy90ZXN0X2NwczNfbmF0aXZlLnB5Cm5ldyBm
-          aWxlIG1vZGUgMTAwNjQ0CmluZGV4IDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAuLjgxNWQ1MzBjZTNm
-          OWM1MjBjZGVjNGRjODU2YzQ3ZTY1OTBiMmYwNjkKLS0tIC9kZXYvbnVsbAorKysgYi90ZXN0cy90ZXN0X2NwczNfbmF0aXZlLnB5
-          CkBAIC0wLDAgKzEsMjcgQEAKKyIiIkNoZWNrIG5hdGl2ZSBDUFMzIHNvdXJjZSBhbmQgcmVnaXN0cmF0aW9uIG1ldGFkYXRhIChy
-          dW50aW1lIHRlc3RlZCBzZXBhcmF0ZWx5KS4iIiIKK2ltcG9ydCB1bml0dGVzdCwganNvbiwgcmUKK2Zyb20gcGF0aGxpYiBpbXBv
-          cnQgUGF0aAorUk9PVD1QYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50c1sxXQorY2xhc3MgQ1BTM05hdGl2ZVRlc3RzKHVu
-          aXR0ZXN0LlRlc3RDYXNlKToKKyAgICBkZWYgdGVzdF9leGFjdF9hbGlhc2VzKHNlbGYpOgorICAgICAgICBtYW5pZmVzdD1qc29u
-          LmxvYWRzKChST09ULydjb21wYXRpYmlsaXR5L2NwczMtbmF0aXZlLmpzb24nKS5yZWFkX3RleHQoKSkKKyAgICAgICAgc291cmNl
-          PShST09ULydzcmMvZW11L3JvbWxvYWQuY3BwJykucmVhZF90ZXh0KCkKKyAgICAgICAgYmxvY2s9c291cmNlLnNwbGl0KCcvLyBQ
-          U0FyY2FkZSBtZXJnZWQgQ1BTMyBhcmNoaXZlcycsMSlbMV0uc3BsaXQoJy8vIHVwZGF0ZSBjb3VudGVycycsMSlbMF0KKyAgICAg
-          ICAgc2VsZi5hc3NlcnRFcXVhbChkaWN0KHJlLmZpbmRhbGwocidwYXJlbnQgPT0gIihbYS16MC05XSspIlwpIGFsaWFzID0gIihb
-          YS16MC05XSspIicsYmxvY2spKSxtYW5pZmVzdFsnYWxpYXNlcyddKQorICAgICAgICBmb3IgZ3VhcmQgaW4gKCdmaWxlcnIgJiYg
-          IWZyb21fbGlzdCAmJiBoYXNfY3JjJywnSEFTSF9UWVBFU19BTEwnLCdGTEFHX05PX0RVTVAnLCdjYW5kaWRhdGUtPnNpemUoKSA9
-          PSByb21zaXplJywnZXhwZWN0ZWQgPT0gY2FuZGlkYXRlLT5oYXNoZXMoZXhwZWN0ZWQuaGFzaF90eXBlcygpKScsJyFjYW5kaWRh
-          dGUtPnNlZWsoMCwgU0VFS19TRVQpJywnZmlsZXJyLmNsZWFyKCknKToKKyAgICAgICAgICAgIHNlbGYuYXNzZXJ0SW4oZ3VhcmQs
-          YmxvY2spCisgICAgZGVmIHRlc3RfbmF0aXZlX2NkX3BhcmVudHMoc2VsZik6CisgICAgICAgIGRhdGE9anNvbi5sb2FkcygoUk9P
-          VC8nY29tcGF0aWJpbGl0eS9jcHMzLW5hdGl2ZS5qc29uJykucmVhZF90ZXh0KCkpCisgICAgICAgIHN0b2NrPShST09ULydzcmMv
-          bWFtZS9jYXBjb20vY3BzMy5jcHAnKS5yZWFkX3RleHQoKQorICAgICAgICBzZWN0aW9uPShST09ULydzcmMvaGJtYW1lL2hibWFt
-          ZS5sc3QnKS5yZWFkX3RleHQoKS5zcGxpdCgnQHNvdXJjZTpjcHMzLmNwcFxuJylbMV0uc3BsaXQoJ0Bzb3VyY2U6JylbMF0KKyAg
-          ICAgICAgZm9yIG5hbWUsZW50cnkgaW4gZGF0YVsnY2RfcGFyZW50cyddLml0ZW1zKCk6CisgICAgICAgICAgICBzZWxmLmFzc2Vy
-          dEVxdWFsKGxlbihyZS5maW5kYWxsKHInKD9tKV4nK25hbWUrcidccyokJyxzZWN0aW9uKSksMSkKKyAgICAgICAgICAgIGJsb2Nr
-          PXJlLnNlYXJjaChyJ1JPTV9TVEFSVFwoXHMqJytuYW1lK3InXHMqXCkoLio/KVJPTV9FTkQnLHN0b2NrLHJlLlMpWzFdCisgICAg
-          ICAgICAgICBmb3IgYmlvcyBpbiBlbnRyeVsnYmlvcyddOgorICAgICAgICAgICAgICAgIHNlbGYuYXNzZXJ0SW4oYmlvc1snbmFt
-          ZSddLGJsb2NrKQorICAgICAgICAgICAgICAgIHNlbGYuYXNzZXJ0SW4oYmlvc1snY3JjJ10sYmxvY2spCisgICAgICAgICAgICAg
-          ICAgc2VsZi5hc3NlcnRJbihiaW9zWydzaGExJ10sYmxvY2spCisgICAgICAgICAgICBmb3IgY2hkIGluIGVudHJ5WydjaGQnXToK
-          KyAgICAgICAgICAgICAgICBzZWxmLmFzc2VydEluKGNoZFsnbmFtZSddWzotNF0sYmxvY2spCisgICAgICAgICAgICAgICAgc2Vs
-          Zi5hc3NlcnRJbihjaGRbJ3NoYTEnXSxibG9jaykKKyAgICAgICAgc2VsZi5hc3NlcnROb3RJbignam9qb2JhJyxkYXRhWydjZF9w
-          YXJlbnRzJ10pCg==
-          PATCH_DATA
-          echo "4c230e1d79517e8a79c50c41258bb814c97fcba136440138f42d653130d2c495  $WORK/experimental.patch" | sha256sum -c -
-          git apply --check --index "$WORK/experimental.patch"
-          git apply --index "$WORK/experimental.patch"
-
-          # The only difference from the compiled checkout is this workflow.
-          INDEX="$WORK/verify.index"
-          cp "$(git rev-parse --git-path index)" "$INDEX"
-          OLD_WORKFLOW=$(git rev-parse "$BASE:.github/workflows/ci-libretro-android.yml")
-          GIT_INDEX_FILE="$INDEX" git update-index --cacheinfo "100644,$OLD_WORKFLOW,.github/workflows/ci-libretro-android.yml"
-          test "$(GIT_INDEX_FILE="$INDEX" git write-tree)" = "5a1777cbc3f608c883a5cc152e012cedea81df4f"
-          echo "Exact compiled source tree verified"
-
-          python3 - <<'MANIFEST'
-          import json
-          from pathlib import Path
-          p=Path("compatibility/cps3-native.json")
-          data=json.loads(p.read_text())
-          assert data["phase"] == "experimental; gameplay unverified"
-          assert len(data["aliases"]) == 6 and len(data["cd_parents"]) == 5
-          data.update(phase="integrated-android-user-reported-working", tested_build=24,
-                      tested_source_commit="ae94783ded7a332a86cbca33925ba149a780c210",
-                      tested_source_tree="5a1777cbc3f608c883a5cc152e012cedea81df4f",
-                      tested_source_patch_sha256="4c230e1d79517e8a79c50c41258bb814c97fcba136440138f42d653130d2c495",
-                      linked_cps_symbols=661, automated_tests_passed=36,
-                      android_test_evidence="User reported the games are working after build 24 testing instructions. Individual results and exhaustive coverage were not supplied.",
-                      individual_results="not recorded", other_platform_gameplay="untested")
-          p.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n")
-          p=Path("compatibility/cps-batch19.json")
-          data=json.loads(p.read_text())
-          assert len(data["games"]) == 650
-          data["dependency_notes"]["cps3"]="Existing HBMAME no-CD driver IDs retained. Native PSArcade merged parent ROM fallback added in compatibility/cps3-native.json; exact hashes and size required. Five CD parents enabled; direct jojoba CD ID still deferred. Media auditing not changed."
-          p.write_text(json.dumps(data,indent=2)+"\n")
-          MANIFEST
-
-          git add -f -- compatibility/cps3-native.json compatibility/cps-batch19.json
-          expected=$(printf '%s\n' compatibility/cps3-native.json compatibility/cps-batch19.json src/emu/romload.cpp src/hbmame/hbmame.lst tests/test_cps3_native.py | LC_ALL=C sort)
-          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
-          git diff --cached --check
           python3 tools/enhanced_extensions.py --check
           python3 tools/m68000_compatibility.py --check
           python3 -m unittest discover -s tests -p 'test_*.py' -v
-          git diff --cached --stat
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Integrate native CPS3 archive compatibility and five CD parents [skip ci]"
-          git push origin HEAD:refs/heads/psarcade-neogeo-expansion
-          echo "Permanent native CPS3 source: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
-          echo "Permanent native CPS3 source: $(git rev-parse HEAD)"
+
+      - name: Index every arcade source and collect current target source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY_DISCOVERY'
+          """Read-only, repository-wide arcade driver inventory. Literal matches are not compile proof."""
+          from pathlib import Path
+          from collections import defaultdict, Counter, deque
+          from bisect import bisect_right
+          import csv, hashlib, json, posixpath, re, shutil, subprocess
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          out=Path("global-arcade-report")
+          out.mkdir(exist_ok=False)
+          tracked={p.decode("utf-8") for p in git("ls-files","-z").split(b"\0") if p}
+          extensions={".cpp",".cxx",".cc",".h",".hpp",".hxx",".inc",".ipp"}
+          code={p for p in tracked if p.startswith(("src/mame/","src/hbmame/")) and Path(p).suffix in extensions}
+          lst="src/hbmame/hbmame.lst"
+          target="scripts/target/hbmame/hbmame.lua"
+          assert lst in tracked and target in tracked and code
+          assert json.loads(Path("compatibility/cps3-native.json").read_text())["linked_cps_symbols"]==661
+          assert len(json.loads(Path("compatibility/cps-batch19.json").read_text())["games"])==650
+
+          # Parse literal @source entries and active-looking target file references, not commented Lua lines.
+          listed=defaultdict(list)
+          section=""
+          for line in Path(lst).read_text(encoding="utf-8",errors="replace").splitlines():
+              if m:=re.match(r"^\s*@source:\s*(\S+)",line):
+                  section=m[1];continue
+              if section and (m:=re.match(r"^\s*([a-z0-9_]+)\s*(?://.*)?$",line)):
+                  listed[m[1]].append(section)
+          assert all(x in listed for x in ("mslugx","sfiii","sfiii2","sfiii3","jojo","redearth","sfiii3hc06"))
+          target_refs=set()
+          for line in Path(target).read_text().splitlines():
+              line=line.split("--",1)[0]
+              target_refs.update(p for p in re.findall(r'"(src/(?:mame|hbmame)/[^"]+)"',line) if p in code)
+          assert target_refs
+          # Includes may be relative to the owning source or build include directories.
+          # Resolve all exact tracked candidates; multiple possibilities are retained for review.
+          includes=defaultdict(set)
+          unresolved=defaultdict(set)
+          hits=defaultdict(list)
+          patterns={
+              "registration":re.compile(rb"\b(?:GAME[A-Z0-9_]*|CONS|COMP|SYST)\s*\(\s*[^,()\n]+,\s*([a-z0-9_]+)\s*,"),
+              "rom_start":re.compile(rb"\bROM_START\s*\(\s*([a-z0-9_]+)\s*\)")
+          }
+          comments=re.compile(rb'"(?:\\.|[^"\\])*"|/\*.*?\*/|//[^\n]*',re.S)
+          inc=re.compile(rb'^\s*#\s*include\s*"([^"\r\n]+)"',re.M)
+          for p in sorted(code):
+              raw=Path(p).read_bytes()
+              # Preserve positions, quoted strings and newline counts. Conditional branches remain literal.
+              cleaned=comments.sub(lambda m:m[0] if m[0].startswith(b'"') else re.sub(rb"[^\n]",b" ",m[0]),raw)
+              newline=[m.start() for m in re.finditer(rb"\n",cleaned)]
+              for kind,pat in patterns.items():
+                  for m in pat.finditer(cleaned):
+                      hits[m[1].decode("ascii")].append((kind,p,bisect_right(newline,m.start())+1))
+              for m in inc.finditer(cleaned):
+                  name=m[1].decode("utf-8",errors="replace")
+                  dirs=(posixpath.dirname(p),"src/hbmame","src/hbmame/drivers","src/hbmame/includes","src/mame","src/mame/shared","src","")
+                  alternatives={posixpath.normpath(posixpath.join(d,name)) for d in dirs}&code
+                  if alternatives:
+                      includes[p].update(alternatives)
+                  elif name.endswith((".cpp",".cxx",".cc",".inc")):
+                      unresolved[p].add(name)
+
+          owners=defaultdict(set)
+          for root in sorted(target_refs):
+              seen={root};todo=[root]
+              while todo:
+                  p=todo.pop()
+                  owners[p].add(root)
+                  for dep in includes.get(p,()):
+                      if dep not in seen:
+                          seen.add(dep);todo.append(dep)
+
+          # All source definitions are indexed, even for excluded drivers.
+          # Collect full HBMAME source and sources reachable from literal build target references.
+          # No game data files, artwork, CHDs or compiled binaries are collected.
+          sources=set(owners)|{p for p in code if p.startswith("src/hbmame/")}
+          sources.update(p for p in tracked if p in (lst,target,"Makefile.libretro","src/emu/romload.cpp","src/emu/romload.h","src/emu/driver.cpp","src/emu/fileio.cpp") or
+                         p.startswith(("compatibility/","tests/","tools/","extensions/","scripts/target/hbmame/")) and Path(p).suffix in {".json",".py",".lua",".md",".txt",".yml",".yaml",".lst",".h",".cpp",".inc"})
+          sources={p for p in sources if Path(p).is_file()}
+          with (out/"driver-inventory.csv").open("w",newline="",encoding="utf-8") as f:
+              w=csv.writer(f);w.writerow(["id","list_sections","registration_hits","rom_start_hits","target_owner_candidates","classification"])
+              for n in sorted(set(hits)|set(listed)):
+                  records=hits.get(n,[])
+                  target_owners=sorted(set().union(*(owners.get(p,set()) for _,p,_ in records)))
+                  cls=("listed" if n in listed else "target_literal_hit" if target_owners else "hbmame_literal_hit" if any(p.startswith("src/hbmame/") for _,p,_ in records) else "other_source_literal_hit")
+                  w.writerow([n," | ".join(listed.get(n,[]))," | ".join(f"{p}:{line}" for k,p,line in records if k=="registration")," | ".join(f"{p}:{line}" for k,p,line in records if k=="rom_start")," | ".join(target_owners),cls])
+          with (out/"source-owners.csv").open("w",newline="",encoding="utf-8") as f:
+              w=csv.writer(f);w.writerow(["path","target_owner_candidates","collected","unresolved_code_includes"])
+              for p in sorted(code):
+                  w.writerow([p," | ".join(sorted(owners.get(p,[]))),int(p in sources)," | ".join(sorted(unresolved.get(p,[])))])
+          hashes={}
+          for p in sorted(sources):
+              dest=out/"source"/p
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,dest)
+              hashes[p]={"sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),"bytes":dest.stat().st_size}
+          (out/"source-hashes.json").write_text(json.dumps(hashes,indent=2)+"\n")
+          summary={
+              "commit":git("rev-parse","HEAD").decode().strip(),
+              "tree":git("rev-parse","HEAD^{tree}").decode().strip(),
+              "files_scanned":len(code),
+              "unique_listed_ids":len(listed),
+              "unique_literal_ids":len(hits),
+              "target_reference_files":len(target_refs),
+              "target_reachable_files":len(owners),
+              "source_files_collected":len(hashes),
+              "source_bytes_collected":sum(x["bytes"] for x in hashes.values()),
+              "limitations":"Literal registrations, include resolution and Lua references are candidates only. Conditional macros, renamed IDs and generated definitions require review. Existing or new registrations need exact DAT, parent, hardware and dependency validation; not proof of gameplay. Upstream-only sources are indexed but not copied unless reachable from current HBMAME build target. No ROM files or personal ROM library contents collected."
+          }
+          (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          PY_DISCOVERY
+          git diff --exit-code HEAD --
+          du -sh global-arcade-report
+
+      - name: Upload global arcade discovery
+        uses: actions/upload-artifact@v6
+        with:
+          name: Global-arcade-discovery-${{ github.run_number }}-${{ github.run_attempt }}
+          path: global-arcade-report/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
 
   build:
     if: github.ref == 'refs/heads/psarcade-neogeo-expansion' && inputs.operation == 'android-build'
