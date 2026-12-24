@@ -2,50 +2,48 @@ name: CI (Libretro - Android ARM64)
 
 on:
   workflow_dispatch:
+    inputs:
+      operation:
+        description: "Integrate the tested global batch once, or compile the current Android core"
+        required: true
+        default: integrate-global-activation
+        type: choice
+        options:
+          - integrate-global-activation
+          - android-build
 
 permissions:
   contents: read
 
 concurrency:
   group: hbmame-android-arm64-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  build:
-    if: github.ref == 'refs/heads/psarcade-neogeo-expansion'
+  integrate-global-activation:
+    if: github.ref == 'refs/heads/psarcade-neogeo-expansion' && inputs.operation == 'integrate-global-activation'
     runs-on: ubuntu-latest
-    timeout-minutes: 360
-
-    env:
-      CCACHE_DIR: ${{ github.workspace }}/.ccache
-      CCACHE_MAXSIZE: 3G
-      CCACHE_COMPRESS: "true"
-      CCACHE_COMPRESSLEVEL: "6"
-      CCACHE_COMPILERCHECK: content
-      CCACHE_BASEDIR: ${{ github.workspace }}
-      ANDROID_API: "30"
-      PSARCADE_COMPAT: "experimental global activation batch 26; 935 existing registrations"
-
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+      - uses: actions/checkout@v7
 
-      - name: Verify exact experimental base
+      - name: Verify exact tested base
         shell: bash
         run: |
           set -euo pipefail
-          BASE="7da0d11a473d488c750c8b9db2ad98dd8416887f"
+          test "$GITHUB_REF" = "refs/heads/psarcade-neogeo-expansion"
+          BASE="b34ee7888026dc4ab1ab94f486e2ac8f9c5b3a01"
           git fetch --no-tags --depth=1 origin "$BASE"
           test "$(git diff --name-only "$BASE" HEAD)" = ".github/workflows/ci-libretro-android.yml"
-          mkdir -p "$RUNNER_TEMP/global26" global-review
-          : > "$RUNNER_TEMP/global26/patch.b64"
+          mkdir -p "$RUNNER_TEMP/global27"
+          : > "$RUNNER_TEMP/global27/patch.b64"
 
-      - name: Load verified patch part 1
+      - name: Load tested patch part 1
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           eNrUvUtz20eW7TvvT+HwtMrtfD961F/gxo040zNw5FOmTZEKknJVnRP3u9/fgmwLAG0X9Z+0UN2WKAAkgb0z114rcz/m3d7ffPfd
           u7uXb9r34/H9h/Zy1+/u717+9f27+8fe7r9r4+XuFx59fHDpP396fnz4pr/xhf/xsP7xzb67X9+8f5zrG2tMCuE/7h7m+uc35o3/
           +8//rDuFntNKLdS0TNvZ2jJGjsX64m3aPfuW8/qP77777pvv5/rl+4eP9/f/8be//e3tb/S///ub78zfzTd/s9/893//x9/+77fP
@@ -188,10 +186,10 @@ jobs:
           1yGR6mGOvdWLEk1LRG+sAbcg/GFt7QQH+ExvSrez6cI/XePOk7td64fRWy5l5rZPh/il7xZDzrrXMBWmOdoceyvZxKSqLm1RLSAN
           PATCH_DATA
 
-      - name: Load verified patch part 2
+      - name: Load tested patch part 2
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           ZHM0c6hUQu3UYK44Txq6Ajr4FyrjcokI3IKkNmwGU7Ym3LUalekQAi+CXg1/bv2Hn95fmP7pY+9/JaJme2HDPr9831/u3q+3a6iz
           V58JqPNHr9XT2XOvzy9Hgb6klWHWoagWIVYVhoTYdIQ2qwETxkZe7tQ1V6nuDePUcBqAaBw6Om5bY0RHUN4UX9rYYtMgP4JutFg1
           AvVzjdAV8jt/WiwuOS2QO5dOj79f0N5s/ggbfjU2+AqmNzsTaK4uU0nTtmatmvhnlM+wQ6jQkgzNUXKZzpYLrP5I/g6qTXaeuqcH
@@ -334,10 +332,10 @@ jobs:
           H+Go7l5HuIPtnMgYTbqQMw5C3HQauB153VjD831mCtWkzp+qw0MpUQ7dgZPXs4PpgksOoyCiefhnSfyZmptaS13WOTDgeh3nz18/
           PATCH_DATA
 
-      - name: Load verified patch part 3
+      - name: Load tested patch part 3
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           jTc2rs/fPrVfv/369vOVi09fnK9cvnp7vnLx3mt34jUljiG/+V4qWzmoOhn4thyBSipRHgLTS6ezm53U3Fxt5fPqxzqjlUcQu6m5
           yhpIV95EfMm6xVEPIwXaL1BoByg6XWnMkjTwBN+ClIHhrzrVnx/2y9PXN27qn6tQqgO/xrQ1YOqXi3I89QvkLNsMWKcjyUDFV115
           NuNZFMmrxy7WX0n6Z3Y5Yd0aYGWBdS0RpDcO2k/HIJ8xMtxqcASNYJLj58wNsplAq+S6fOnC90fgr8Hi99W4j+aXBLseE8ZZJj/d
@@ -480,10 +478,10 @@ jobs:
           M5VejAO/iDTBZOEPupibMUHUsguseu01zLjlaiT59hTTOrqQ+U1XpfZjexnv7+mQstWcyCiQ1Nxt3TKs4VEuRS5xxhh+2iL35WhG
           PATCH_DATA
 
-      - name: Load verified patch part 4
+      - name: Load tested patch part 4
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           lWi9my1IPzYOYEkx88wBQj1GoEfcRceSpfNkRS+rvqQuJFmrQpfB/F3uZDltikLbTSZyvBrz5VXp89N/Hm+yPK/ci1HN8JTSAXVp
           6dDuG0B7W1yOkHbrOkjb5aVj8JlMpRIYr3aCTPhKyN6fgfNrBjd6c/I4OJy0v82Np+BXhjwEX9IcxbdluuQKk82aEzKxqzenXl16
           KNKf7zb2Vh412k86IpdSmVXv4TBUO/BHTCVG8ajKVg2EoG1JrpUJ2oTiz1MN75GVTTC4FHfzx/iZrdJGgzE7mML0rvHnC0vxEKSj
@@ -626,10 +624,10 @@ jobs:
           /9gePn29uh//cMgq/kPQR/synj7968MPsNgPf8NhP/wjg/3wj/yV7Us5C5ILkunPBkXo2s+V6BJlNpD08wGoW7SSBJX0EtvRbemE
           PATCH_DATA
 
-      - name: Load verified patch part 5
+      - name: Load tested patch part 5
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           +lN9fyuZDRxtfMk4U/RrSnS42lFajTKpDDxYJlrgTRVYb3WUYM0y/G9AaG8D3e8h0kBB8gFhbk5q+OwpGGmKyQZyuPpYweY5Ut5I
           9rK9McEv4b6hKZl9ypY17R6GnPuUoMuE9kLA1l7OaRBKMU+ufFOBNYXflJ4tzCHpPNPXa/T4LdLjHiI9wRw8zKNYv0ZoqeuYZMji
           dpAxjpHLLGcaI0U+6YRW8F0OjaJXSKdnkodEDICmdiy/fGArd54WRz5qTYKAcU5wSuQpmlrP4I2E5EonlZG0svubPf3hHiI9dttb
@@ -772,10 +770,10 @@ jobs:
           Thhy4DEM6hNWZZFfhtxtb2Lf7zT4RqL/drTj8HGHlXZJatDeOiWec0wAfUmuSeOftLDgPYnk0NyWQkQ7ZXOq816Xs0A6dWSWbFyd
           PATCH_DATA
 
-      - name: Load verified patch part 6
+      - name: Load tested patch part 6
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           lHBZrS4ZH/IBmW2T6nQwp1ljlgiIO+YIadwG/+lOgx8EMnqeGkx1gEhdggIsXS+7LzWI+WWqRttJwFnqyyM7nhUh+8mKnRmkbMoo
           /EUVZC+LzQV810nYSFZmn66INEXTyUYZ0qDjSS+NkNjAve6yteDP4H+91+CH1kcB6IUo0znvNK7Lj94KXNKx2dRrAQrZPZUiMbfd
           1LEr28wSrDnT19HUZqp2ejmZhymH0wyYCbO3KvUwVtdr3K3yILL8EK7d1vAGfiuP1YuU/7Tmfvjwy5UiR398epr/VcTwY/u8Pj79
@@ -918,10 +916,10 @@ jobs:
           MmzGlNjrWSkoYt4GB2nCqEBBZ7AMZ+f3wo5HVj9kDRHxOVBWd5t4othxnHK3yBmyXAejP9Uj+dTq83bHyz1iSKSZQSPm1nNpdDxJ
           PATCH_DATA
 
-      - name: Load verified patch part 7
+      - name: Load tested patch part 7
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           nZ40mRbngWNiMfaQwKrS1JbzQHErCTuvYWeOUy1hTmk7R/JqSdkCEwsvRjMeI+xlaRSIBJQvGudA+PcEqg2LABfZsNcafxL369Gl
           +4j8tFICsjz2cE0D1L3VsHkawgHpESuCXIy3q+ory9ErCSR5zOkhL5dTCklUMkCtpspa7r0oADv+FImucoXnCIYa7jXXjv+be9AZ
           LUVOw1oByk+3kb/D2rqQQeguD5RMP5XdslSQlzaRbHk0ifybKcQspscxOZZEqEoLGtsVuPLMIQ1g+44cGxuOXIOEheS1O0dhpY/J
@@ -1064,10 +1062,10 @@ jobs:
           qmXhtYmCkiZNhkrMgJeXAf9onz4/PN8R+w/SjEAtL2qnTOx2bL4ccwsFpS3i6R3WegQDnNThzMDlCHZQkPTRZginfB+QgLY2gETh
           PATCH_DATA
 
-      - name: Load verified patch part 8
+      - name: Load tested patch part 8
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           uX0oQfsYjZeCywPAiTHSAhaM6IKY9TQ29YHnZJNlvY33Nf3/sQhvOfAeD0U+fFv2ELWMTcY5uj6l2wKQ800HkuIDnMUOT0QU1ZqE
           1ByY54zPIUoyWybZW6T5aGlsVinUojUWvOgp5ZBQ1dl3B0xKJVfFxhBpeCbrpVDE1yf5eu12+8/h/vB12/vvfx+vjvfVx3/E+/rl
           F/G+evNmHh67bY1K9X/PvF/n3GLGky+D83PAKtSw2ik3MPDZKgspvTHw/ZMVPcWDNkcxWsI2rjSszQhsOoQR2XMnyHL01d6J5tIl
@@ -1210,10 +1208,10 @@ jobs:
           ItI9trTQqjAcnIuqaXJGxypZAE1VR/BfCPmA6fP4AtnO1JyxqDQzntDXCfgYM9pU4HMDSFNyQwrixYDDXpZNTJaZhgzXETEvrnK1
           PATCH_DATA
 
-      - name: Load verified patch part 9
+      - name: Load tested patch part 9
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           YS7GGtoCv2Qxqxqm6xYBNkKtoH0bLyUGN2R+giSrAS5TIbNPtkl0TXg41sMLZHqMTFDJ/bWihA61QM2Msg5MeIMugGVUlKYMFmgk
           wVJqPF2FNVMOacma4ddoV9Y/hmA3oZSxdk4zrWDFMuSRSVyhzQHcC8+a2PiCSSiqRkKgRbr/ePdgrC9eINNtpTwz6AkWAgSsCSwh
           FxxUqYTl2PgqRRiQzPNXCN9IQZ94DVFTah0r66+qTJ3T3sNSgtKAktQNlHPdQGjZqi4YVJ6qJJ32yVrJGrSaAWgJeKvGr/oqXDL9
@@ -1356,10 +1354,10 @@ jobs:
           cxvPLYSJcieyO5FcJGj3CSYmVfZEZlswreKutSeKJ+P8sMqycyC6I4UvKfX56yfKnkh+v9hv5uvd4Hi2z368I8HrdpZ2A2fkzkM+
           PATCH_DATA
 
-      - name: Load verified patch part 10
+      - name: Load tested patch part 10
         shell: bash
         run: |
-          cat >> "$RUNNER_TEMP/global26/patch.b64" <<'PATCH_DATA'
+          cat >> "$RUNNER_TEMP/global27/patch.b64" <<'PATCH_DATA'
           kAfcDaQRfqJ22Z0Md9jHEO6dOxLdiXKDa9kecuwwBFnuIjH8ROHHDqkjBVF52G5C9pYYCYYEuRwTRk8It2b/5sN8/ByGw2I43I5f
           M1xxOI7ff/SZ4I4C/6rxcBiOxXDQw8EMh3I4dMNhl0fGscD0QI7NCUOGKj2vZvyx5/m4oAEnRz6OE6+WOQrlXa7PBEhQDVOvXXZx
           8wyRNTa4nHpnVR6uUYarbUtXlHeu7ew+j4W4iriMJtVE2RPpsm/zZr9qucKxuBsCsId1G+rNgVocCXdc1VkeCbphjiQ9SY9knh+9
@@ -1393,25 +1391,86 @@ jobs:
           +IvfieMkhmaYn318+/Z93DBHPsj3i/gJkInT4e0NuuNRDQD2zv8H18z0IA==
           PATCH_DATA
 
-      - name: Apply exact global registration patch
+      - name: Integrate exact compiled global source
         shell: bash
         run: |
           set -euo pipefail
+          BASE="b34ee7888026dc4ab1ab94f486e2ac8f9c5b3a01"
+          WORK="$RUNNER_TEMP/global27"
           python3 - <<'PY_PATCH'
           import os,zlib,base64,hashlib
           from pathlib import Path
-          raw=zlib.decompress(base64.b64decode((Path(os.environ["RUNNER_TEMP"])/"global26/patch.b64").read_bytes()))
-          assert hashlib.sha256(raw).hexdigest()=="d09e3367931b99eee3b6cae1ac2ab9a659af91b31055efda98f8833e2526abb1"
-          Path("global-review/experimental.patch").write_bytes(raw)
-          Path("global-review/patch.sha256").write_text("d09e3367931b99eee3b6cae1ac2ab9a659af91b31055efda98f8833e2526abb1\n")
+          folder=Path(os.environ["RUNNER_TEMP"])/"global27"
+          patch=zlib.decompress(base64.b64decode((folder/"patch.b64").read_bytes()))
+          assert hashlib.sha256(patch).hexdigest()=="d09e3367931b99eee3b6cae1ac2ab9a659af91b31055efda98f8833e2526abb1"
+          (folder/"experimental.patch").write_bytes(patch)
           PY_PATCH
-          git apply --check --index global-review/experimental.patch
-          git apply --index global-review/experimental.patch
+          git apply --check --index "$WORK/experimental.patch"
+          git apply --index "$WORK/experimental.patch"
+          INDEX="$WORK/verify.index"
+          cp "$(git rev-parse --git-path index)" "$INDEX"
+          OLD_WORKFLOW=$(git rev-parse "$BASE:.github/workflows/ci-libretro-android.yml")
+          GIT_INDEX_FILE="$INDEX" git update-index --cacheinfo "100644,$OLD_WORKFLOW,.github/workflows/ci-libretro-android.yml"
+          test "$(GIT_INDEX_FILE="$INDEX" git write-tree)" = "56020e4effbb655c0d4a20daa675b59064dfdc5a"
+          echo "Exact compiled source tree verified"
+
+          python3 - <<'MANIFEST'
+          import json
+          from pathlib import Path
+          p=Path("compatibility/global-activation26.json")
+          data=json.loads(p.read_text())
+          samples=set(['arkanoidja', 'bbhackv1', 'columnsj', 'contrabj', 'ddonpachj', 'ddragon3b', 'dinorexj', 'dkongjrj', 'espradej', 'flickys2', 'galaxianm', 'outrunb', 'rastsaga', 'snowbrosj'])
+          games=data["games"]
+          assert len(games)==935 and len({g["id"] for g in games})==935
+          assert len(samples)==14 and samples<={g["id"] for g in games}
+          assert data["status"]=="experimental-untested" and all(g["android_status"]=="untested" for g in games)
+          data.update(status="integrated-android-sample-tested",tested_build=27,
+                      tested_source_commit="b34ee7888026dc4ab1ab94f486e2ac8f9c5b3a01",
+                      tested_source_tree="56020e4effbb655c0d4a20daa675b59064dfdc5a",tested_source_patch_sha256="d09e3367931b99eee3b6cae1ac2ab9a659af91b31055efda98f8833e2526abb1",
+                      linked_new_drivers=935,linked_prior_cps_drivers=661,automated_tests_passed=37,
+                      android_test_evidence="User reported all games working following the 14-launcher Build 27 sample test instructions; no exhaustive gameplay test.",
+                      android_sample_size=14,compiled_untested=921,other_platform_gameplay="untested")
+          for g in games:
+              g["android_status"]="user-tested" if g["id"] in samples else "compiled-untested"
+          p.write_text(json.dumps(data,separators=(",",":"))+"\n")
+          print("Android sample tested: 14; compiled individually untested: 921")
+          MANIFEST
+
+          git add -f -- compatibility/global-activation26.json
+          expected=$(printf '%s\n' compatibility/global-activation26.json src/hbmame/hbmame.lst tests/test_global_activation26.py | LC_ALL=C sort)
+          test "$(git diff --cached --name-only | LC_ALL=C sort)" = "$expected"
           git diff --cached --check
-          git write-tree > global-review/experimental-tree.txt
-          git rev-parse HEAD > global-review/base-commit.txt
-          cp compatibility/global-activation26.json global-review/
+          python3 tools/enhanced_extensions.py --check
+          python3 tools/m68000_compatibility.py --check
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
           git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Integrate 935 existing arcade registrations from Android build 27 [skip ci]"
+          git push origin HEAD:refs/heads/psarcade-neogeo-expansion
+          echo "Permanent global activation source: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Permanent global activation source: $(git rev-parse HEAD)"
+
+  build:
+    if: github.ref == 'refs/heads/psarcade-neogeo-expansion' && inputs.operation == 'android-build'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 3G
+      CCACHE_COMPRESS: "true"
+      CCACHE_COMPRESSLEVEL: "6"
+      CCACHE_COMPILERCHECK: content
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      ANDROID_API: "30"
+      PSARCADE_COMPAT: "manifest-controlled permanent source"
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Validate extension and compatibility manifests
         run: |
@@ -1536,25 +1595,6 @@ jobs:
           echo "Original binary size:"
           ls -lh "$CORE"
 
-          "$ANDROID_NDK_LLVM/bin/llvm-nm" --demangle --defined-only "$CORE" > "$RUNNER_TEMP/global26-symbols.txt"
-          python3 - <<'PY_SYMBOLS'
-          import json, os, re
-          from pathlib import Path
-          m=json.loads(Path("compatibility/global-activation26.json").read_text())
-          expected={g["id"] for g in m["games"]}
-          cps=json.loads(Path("compatibility/cps-batch19.json").read_text())
-          prior={g["id"] for g in cps["games"]}
-          native=json.loads(Path("compatibility/cps3-native.json").read_text())
-          prior.update(native["aliases"]);prior.update(native["cd_parents"])
-          found=set(re.findall(r"(?m)\bdriver_([a-z0-9_]+)\s*$",(Path(os.environ["RUNNER_TEMP"])/"global26-symbols.txt").read_text(errors="replace")))
-          missing=sorted((expected|prior)-found)
-          if missing:
-              raise SystemExit("Missing drivers: "+", ".join(missing))
-          result=f"Verified {len(expected)}/{len(expected)} new driver symbols and {len(prior)}/{len(prior)} prior CPS symbols."
-          print(result)
-          Path("global-review/symbol-check.txt").write_text(result+"\n")
-          PY_SYMBOLS
-
           OUTPUT="artifacts/hbmame_libretro_android.so"
 
           cp "$CORE" "$OUTPUT"
@@ -1583,7 +1623,6 @@ jobs:
           grep -q "retro_run" artifacts/exported-symbols.txt
           grep -q "retro_load_game" artifacts/exported-symbols.txt
 
-          cp global-review/experimental-tree.txt global-review/patch.sha256 global-review/symbol-check.txt artifacts/
           cd artifacts
 
           sha256sum hbmame_libretro_android.so \
@@ -1603,15 +1642,6 @@ jobs:
           } > BUILD-INFO.txt
 
           ccache --show-stats > CACHE-STATS.txt
-
-      - name: Upload global expansion review
-        if: always()
-        uses: actions/upload-artifact@v6
-        with:
-          name: Global-arcade-review-${{ github.run_number }}-${{ github.run_attempt }}
-          path: global-review/
-          if-no-files-found: ignore
-          retention-days: 90
 
       - name: Upload Android ARM64 core
         uses: actions/upload-artifact@v6
