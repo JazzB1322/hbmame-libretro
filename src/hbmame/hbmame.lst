@@ -10,6 +10,8 @@
 
 
 @source:1942.cpp
+// PSArcade existing driver activation batch 26
+1942p
 1942                                   //parent
 1942h
 1942c64                                // 1942 with C64 sounds (by minwah)
@@ -41,6 +43,25 @@ karatblz01
 karatblz02
 
 @source:arkanoid.cpp
+// PSArcade existing driver activation batch 26
+arkangc
+arkangc2
+arkanoidj
+arkanoidja
+arkanoidjb
+arkanoidjbl
+arkanoidu
+arkanoiduo
+arkatayt
+arkatour
+arkbloc2
+arkbloc3
+arkblock
+arkgcbl
+arkgcbla
+arktayt2
+block2
+paddle2
 arkanoid                               //parent
 akblc2dx
 akgcdx
@@ -49,6 +70,23 @@ aktaytdx
 arkcrsn5
 
 @source:asteroid.cpp
+// PSArcade existing driver activation batch 26
+aerolitos
+astdelux1
+astdelux2
+asterock
+asterockv
+asteroid1
+asteroid2
+asteroidb1
+asteroidb2
+hyperspc
+llander
+llander1
+llandert
+meteorho
+meteorite
+meteorts
 asteroid                               //parent
 asteroid6
 astdelux4
@@ -57,6 +95,11 @@ astdelux
 //amulti                                // skeleton
 
 @source:astrocde.cpp
+// PSArcade existing driver activation batch 26
+ebases
+profpac
+robby
+spacezap
 tst_gorf
 tst_gor1
 tst_wow2
@@ -67,6 +110,15 @@ astrof                                 //parent
 astrofbl
 
 @source:asuka.cpp
+// PSArcade existing driver activation batch 26
+asukaj
+asukaja
+bonzeadvo
+bonzeadvp
+bonzeadvu
+eto
+galmedes
+jigkmgri
 asuka                                  //parent
 asuka01
 bonzeadv                               //parent
@@ -87,16 +139,35 @@ ataris1rt
 attackfc
 
 @source:bagman.cpp
+// PSArcade existing driver activation batch 26
+bagmans
+bagmans4
+bagnard
+bagnarda
+bagnardi
+bagnardio
+botanic
+botanicf
+squaitsa
 bagman                                 //parent
 bagturbo
 pickin                                 //parent
 pickinpi
 
 @source:blktiger.cpp
+// PSArcade existing driver activation batch 26
+blkdrgon
+blkdrgonb
+blktigera
+blktigerb1
+blktigerb2
+blktigerb3
 blktiger                               //parent
 blkdrgonk
 
 @source:blockhl.cpp
+// PSArcade existing driver activation batch 26
+quarth
 blockhl                                //parent
 quarth01
 
@@ -112,6 +183,22 @@ bombjred
 bombjack01
 
 @source:btime.cpp
+// PSArcade existing driver activation batch 26
+bnjm
+btime2
+btimem
+caractn
+caractn2
+cookrace
+disco
+discof
+dommy
+mmonkey
+protenn
+protennb
+sdtennis
+wtennis
+zoar
 btime                                  //parent
 brubber                                //parent
 lnc                                    //parent
@@ -121,6 +208,28 @@ stictime
 vecbtime
 
 @source:bublbobl.cpp
+// PSArcade existing driver activation batch 26
+bb2bmh
+bbaladar
+bbhackv1
+bbredux
+bbredux1
+bbredux2
+bbredux3
+boblbobl
+bub68705
+bublboblb
+dland
+sboblbobla
+sboblboblb
+sboblboblc
+sboblbobld
+sboblboble
+sboblboblf
+tokio
+tokiob
+tokioo
+tokiou
 bublbobl                               //parent
 bublboblu
 bublboblu2
@@ -151,6 +260,19 @@ cabal                                  //parent
 cabal01
 
 @source:cave.cpp
+// PSArcade existing driver activation batch 26
+crusherm
+ddonpachj
+dfeveron
+esprade
+espradej
+espradejo
+feversos
+hotdogst
+korokoro
+nmaster
+uopoko
+uopokoj
 ddonpach                               //parent
 ddonpacha                              // trap15 hack
 ddonpachjd
@@ -200,6 +322,29 @@ ckongpt2s01
 ckongpt2s02
 
 @source:centiped.cpp
+// PSArcade existing driver activation batch 26
+astropd2
+astroped
+caterplr
+cemescry
+centipb
+centipdb
+centipdb2
+centipdd
+centiped1
+centiped2
+centiped3
+killiped
+magworm
+magworm2
+mazeinv
+millipdd
+millpac
+multiped
+pacipede
+silliped
+vectiped
+vectrped
 centiped	//parent
 milliped	//parent
 astroped	/* Twisty Hack of Centipede */
@@ -234,6 +379,10 @@ comdelux				/* Twisty Hack */
 comdlux1				/* Twisty Hack */
 
 @source:contra.cpp
+// PSArcade existing driver activation batch 26
+contrab
+contrabj
+contrabj1
 contra                                 //parent
 contraj01
 
@@ -2359,6 +2508,22 @@ ddragon2                               //parent
 ddragon2s01
 
 @source:ddragon3.cpp
+// PSArcade existing driver activation batch 26
+ctribe
+ctribeb
+ctribeb2
+ctribej
+ctribeu1
+ctribeua
+ddragon3
+ddragon3b
+ddragon3j
+ddragon3p
+wwfwfestj
+wwfwfestk
+wwfwfestu
+wwfwfestu1
+wwfwfestub
 wwfwfest                               //parent
 wwewfest
 
@@ -2370,6 +2535,8 @@ dbz2s01
 dbz2s02
 
 @source:ddenlovr.cpp
+// PSArcade existing driver activation batch 26
+htengoku
 mjmyster                               //parent
 mjmyster01
 mjreach1                               //parent
@@ -2398,6 +2565,16 @@ avengrgs01
 avengrgs02
 
 @source:dkong.cpp
+// PSArcade existing driver activation batch 26
+dkingjr
+dkongjnrj
+dkongjr2
+dkongjrb
+dkongjre
+dkongjrj
+dkongjrpb
+jrking
+maguila
 dkong                                  //parent
 dkongjr                                //parent
 dkong01
@@ -2504,6 +2681,18 @@ mineswp
 dt7                                    // press 9 to coin up, sound breaks at end of game
 
 @source:dynax.cpp
+// PSArcade existing driver activation batch 26
+drgpunch
+gekisha
+hjingi
+hjingia
+jantouki
+maya
+mayaa
+mayab
+mayac
+mjfriday
+sprtmtch
 mjelctrn                               //parent
 mjelct3s01
 mjelctrns01
@@ -2514,6 +2703,22 @@ tenkaibbs01
 //armdemo				/* Charles Doty */  // totally broken
 
 @source:exidy.cpp
+// PSArcade existing driver activation batch 26
+fax
+fax2
+hardhat
+mtrap
+mtrap2
+mtrap3
+mtrap4
+mtrap4g
+mtrapb2
+pepper2
+pepper27
+venture
+venture4
+venture5a
+venture5b
 targ                                   //parent
 targtest
 spectar                                //parent
@@ -2562,6 +2767,24 @@ galactic                               // extra sounds
 spacmiss                               // extra sounds
 
 @source:galaga.cpp
+// PSArcade existing driver activation batch 26
+bosco
+bosco1
+bosco1o
+bosco3
+digdug
+digdug1
+digdugat
+digdugat1
+digsid
+dzigzag
+galagamf
+galagamk
+galagamw
+galagao
+xeviousa
+xeviousb
+xeviousc
 galaga		//parent
 xevious		//parent
 galagads
@@ -2599,6 +2822,175 @@ sxevious01
 hyxevious
 
 @source:galaxian.cpp
+// PSArcade existing driver activation batch 26
+600
+amidar1
+amidarb
+amidaro
+amidars
+amidaru
+amigo
+anteater
+anteaterg
+anteatergg
+anteateruk
+armorcar
+armorcar2
+asideral
+astrians
+atlantis
+atlantis2
+atlantisb
+azurian
+batman2
+blkhole
+bongo
+calipso
+ckongs
+devilfshg
+dingo
+eagle
+eagle2
+eagle3
+fantazia
+floritas
+floritasm
+frogf
+frogg
+froggermc
+froggers
+froggers1
+froggers2
+froggers3
+froggert
+froggervd
+froggrs
+galaktron
+galap1
+galap2
+galap4
+galapx
+galartic
+galaxbsf
+galaxbsf2
+galaxcirsa
+galaxian
+galaxiana
+galaxianbl
+galaxianbl2
+galaxianem
+galaxiani
+galaxianiii
+galaxianm
+galaxianmo
+galaxiant
+galaxrcgg
+galaxrf
+galaxrfgg
+galaxyx
+galemp
+galnamco
+galturbo
+ghostmun
+gmgalax
+gteikoku
+gteikokub
+gteikokub2
+gteikokub3
+kamakazi3
+kamikazesp
+kamikazp
+levers
+losttomb
+losttombh
+mcwars
+mimonkey
+mimonsco
+mimonscr
+mimonscra
+mltiwars
+moonaln
+mooncrecm
+mooncreg
+mooncreg2
+mooncrgx
+mooncrs2
+mooncrs3
+mooncrs4
+mooncrsb
+mooncrsl
+mooncrstg
+mooncrsto
+mooncrstso
+mooncrstu
+mooncrstuk
+mooncrstuku
+mooncrstuu
+moonqsr
+moonwar
+moonwara
+mrdonm
+mshuttle
+mshuttle2
+mshuttlea
+mshuttlej
+mshuttlej2
+namenayo
+offender
+offensiv
+olmandingc
+olmandingo
+orbitron
+ozon1
+pacmanbl
+pacmanblv
+pajaroes
+phoenxp2
+quaak
+redufo
+redufob
+redufob2
+redufob3
+scobrab
+scobrae2
+scobras
+scobrase
+scrambles
+scrambles2
+scrambp
+scramce
+scrampt
+scramrf
+skybase
+skyraidr
+spacbat2
+spacbatt
+spacempr
+spacian2
+spcdrag
+spdcoin
+starfght
+stera
+strfbomb
+superdog
+superg
+supergs
+suprheli
+swarm
+tazmania
+tdpgal
+theend
+theends
+trukker
+turpin
+turtles
+uniwarsa
+victoryc
+warofbug
+warofbugu
+zerotime
+zerotimed
+zerotimemc
 amidar                                 //parent
 amidar01
 amidar02
@@ -2662,6 +3054,15 @@ ginganin                               //parent
 ginganin01
 
 @source:gng.cpp
+// PSArcade existing driver activation batch 26
+gngbl
+gngblita
+gngprot
+gngt
+makaimur
+makaimurb
+makaimurc
+makaimurg
 gng                                    //parent
 gngknight
 gngknighta
@@ -2683,6 +3084,17 @@ makmaidenc
 makmaideng
 
 @source:gottlieb.cpp
+// PSArcade existing driver activation batch 26
+3stooges
+3stoogesa
+argusg
+curvebal
+insector
+krull
+mplanets
+mplanetsuk
+screwloo
+wizwarz
 qbert                                  //parent
 myqbert                                // in mame
 711qbert                               // Hack of myqbert
@@ -2692,6 +3104,8 @@ vbert
 qbtrktst                               // in mame, not working
 
 @source:gradius3.cpp
+// PSArcade existing driver activation batch 26
+gradius3a
 gradius3                               //parent
 gradius3s01
 
@@ -2715,6 +3129,28 @@ xymg                                   //parent
 wlcc01
 
 @source:itech8.cpp
+// PSArcade existing driver activation batch 26
+arlingtn
+arlingtna
+gpgolf
+gpgolfa
+grmatch
+gtg
+gtgj31
+gtgt10
+gtgt20
+gtgt21
+hstennis
+hstennis10
+neckneck
+ninclown
+peggle
+pegglet
+pokrdice
+stratab
+stratab1
+wfortune
+wfortunea
 itecdemo                               // Charles Doty
 
 @source:jrpacman.cpp
@@ -2754,6 +3190,10 @@ jrspeed
 jryumyum	/* Tim Appleton: Jr.Pacman vs Yum Yum */
 
 @source:kaneko16.cpp
+// PSArcade existing driver activation batch 26
+bonkadv
+oedfight
+oedfighta
 shogwarr                               //parent
 bloodwar                               //parent
 bloodwar01
@@ -5093,6 +5533,8 @@ superpcs	/* Paul Smith */
 vectrsup	/* T-Bone hack of Super Pac-Man */
 
 @source:mario.cpp
+// PSArcade existing driver activation batch 26
+masao
 mario                                  //parent
 cenmario
 
@@ -5101,6 +5543,19 @@ mcatadv                                //parent
 mcatadv01
 
 @source:mcr.cpp
+// PSArcade existing driver activation batch 26
+demoderb
+demoderbc
+domino
+dominoa
+dpoker
+kroozr
+rbtapper
+shollow2
+sutapper
+tapperg
+timber
+wacko
 shollow		//parent
 tron		//parent
 tapper		//parent
@@ -5110,6 +5565,13 @@ stapper		/* Tapper Simpsons Hack */
 stapper1	/* Tapper Simpsons Hack ver .81 */
 
 @source:mcr3.cpp
+// PSArcade existing driver activation batch 26
+demoderm
+maxrpm
+powerdrv
+spyhunt
+spyhuntp
+stargrds
 sarge		//parent
 sargex		/* Gatinho Sarge x-rated */
 
@@ -5152,6 +5614,9 @@ ncommandd				// 0050 (c) 1992 Alpha Denshi Co.
 wh1d					// 0053 (c) 1992 Alpha Denshi Co.
 
 @source:mhavoc.cpp
+// PSArcade existing driver activation batch 26
+mhavoc2
+mhavocp
 mhavoc                                 //parent
 mhavocrv
 mhavocrv2
@@ -5283,10 +5748,37 @@ mkyawdim6
 y_test
 
 @source:missile.cpp
+// PSArcade existing driver activation batch 26
+missile1
+missile2
+suprmatk
+suprmatkd
 missile                                //parent
 missilet                               // Tesla variant
 
 @source:mitchell.cpp
+// PSArcade existing driver activation batch 26
+7toitsu
+bbros
+block
+blockj
+blockr1
+blockr2
+cworld
+dokaben
+dokaben2
+hatena
+mgakuen
+mgakuen2
+pkladies
+pkladiesl
+pkladiesla
+pompingw
+qsangoku
+qtono1
+sbbros
+spang
+spangj
 mitcdemo
 pang                                   //parent
 pang01
@@ -5303,6 +5795,19 @@ srallyp                                // Kyle Hodgetts Sega Rally Pro Drivin
 monaco
 
 @source:mrdo.cpp
+// PSArcade existing driver activation batch 26
+mrdigdo
+mrdobl
+mrdofast
+mrdofix
+mrdot
+mrdoy
+mrdu
+mrlo
+mrpac
+newdigdo
+stickydo
+yankeedo
 mrdo                                   //parent
 mrdigdo				/* Justin Clark hack of Mr. Do! */
 mrdofast			/* Speedup hack from Evil Exidy*/
@@ -6907,6 +7412,9 @@ knckhead                               //parent
 knckhead01
 
 @source:namcos2.cpp
+// PSArcade existing driver activation batch 26
+luckywld
+luckywldj
 phelios
 pheliosx
 valkyrie
@@ -6917,6 +7425,13 @@ roishtar
 roishtarx
 
 @source:nemesis.cpp
+// PSArcade existing driver activation batch 26
+blkpnthr
+konamigt
+lifefrce
+nemesis
+nemesisuk
+salamandj
 salamand	//parent
 spclone		// v0.7.3
 spcloneo	// v0.7.2.2
@@ -8386,6 +8901,22 @@ wh2js02
 wh2js03
 
 @source:nmk16.cpp
+// PSArcade existing driver activation batch 26
+bubl2000
+bubl2000a
+hotbubl
+hotbubla
+mangchi
+popspops
+powerinsa
+redhawk
+redhawkb
+redhawke
+redhawkg
+redhawki
+redhawkk
+stagger1
+tomagic
 tdragon2		//parent
 tdragon2p		// trap15
 
@@ -8396,11 +8927,25 @@ paclandb
 paclandd	/* Blue Justice */
 
 @source:pcktgal.cpp
+// PSArcade existing driver activation batch 26
+pckgalgr
+pcktgal2
+pcktgal2j
+pcktgalb
+pcktgalk
+spool3
+spool3i
 pcktgal		//parent
 pckgalgr	/* Vag @ GreekRoms */
 pcktgalk	/* Korean Translation */
 
 @source:pengo.cpp
+// PSArcade existing driver activation batch 26
+pengo2
+pengo2u
+pengo3u
+pengo4
+pengo5
 pengo                                  //parent
 jrpacplus
 pacpen
@@ -9114,6 +9659,33 @@ pgmdemo		// HB Charles Doty
 pgmfrog		// HB Rastersoft
 
 @source:phoenix.cpp
+// PSArcade existing driver activation batch 26
+avefenix
+avefenixl
+avefenixrf
+condor
+condorn
+condorva
+falcon
+falconz
+fenixn
+griffon
+phoenix2
+phoenix3
+phoenixa
+phoenixass
+phoenixb
+phoenixc
+phoenixc3
+phoenixdal
+phoenixgu
+phoenixha
+phoenixj
+phoenixs
+phoenixt
+vautour
+vautourz
+vautourza
 phoenix                                //parent
 phoenixg                               // Vag @ GreekRoms
 phoenixr
@@ -9589,11 +10161,31 @@ zeroteam02
 zeroteam03
 
 @source:rallyx.cpp
+// PSArcade existing driver activation batch 26
+cottong
+jackler
+jungler
+junglers
+locoboot
+locomotn
+savanna
+tactcian
+tactcian2
 rallyx                                 //parent
 rxtron
 nrallyv
 
 @source:rastan.cpp
+// PSArcade existing driver activation batch 26
+rastana
+rastanb
+rastanu
+rastanua
+rastanub
+rastsaga
+rastsagaa
+rastsagaabl
+rastsagab
 rastan                                 //parent
 rastan01
 rastan02
@@ -9620,17 +10212,92 @@ schaser
 schasercv                              // extra sounds
 
 @source:scramble.cpp
+// PSArcade existing driver activation batch 26
+devilfsh
+harem
+hotshock
+hotshockb
+knockout
+knockoutb
+knockoutc
+mars
+mrkougar2
+mrkougb
+mrkougb2
+newsin7
+newsin7a
+triplep
+triplepa
 mrkougar                               //parent
 troopyx
 
 @source:segac2.cpp
+// PSArcade existing driver activation batch 26
+borench
+borencha
+borenchj
+column2j
+columns
+columns2
+columnsj
+columnsu
+headonch
+ichir
+ichirbl
+ichirj
+ichirjbl
+ichirk
+ooparts
+potopoto
+puyo
+puyobl
+puyopuy2
+soniccar
+sonicfgt
+sonicfgtj
+ssonicbr
+stkclmns
+stkclmnsj
+tantr
+tantrbl
+tantrbl2
+tantrbl3
+tantrbl4
+tantrkor
+tfrceac
+tfrceacb
+tfrceacj
+tfrceacjpb
+twinsqua
+wwanpanm
+wwmarine
+zunkyou
 c2frog                                 // HB
 
 @source:segahang.cpp
+// PSArcade existing driver activation batch 26
+enduror1
+enduror1d
+endurora
+endurorb
+endurord
+sharrier
 enduror                                //parent
 endurorrc
 
 @source:segaorun.cpp
+// PSArcade existing driver activation batch 26
+outrunb
+toutrun1
+toutrun2
+toutrun2d
+toutrun3
+toutrun3d
+toutrund
+toutrunj
+toutrunj1
+toutrunj1d
+toutrunjd
 outrun                                 //parent
 outrunen
 outrunen0
@@ -9642,6 +10309,12 @@ toutrun                                //parent
 toutrundt1
 
 @source:segag80r.cpp
+// PSArcade existing driver activation batch 26
+astrob2
+astrob2a
+astrob2b
+astrobg
+sindbadm
 astrob                                 //parent
 astrob2h
 
@@ -9657,6 +10330,23 @@ fantzone01
 aquario
 
 @source:segas24.cpp
+// PSArcade existing driver activation batch 26
+dcclub
+dcclubfd
+dcclubj
+ggroundj
+hotrod
+hotroda
+hotrodj
+hotrodja
+mahmajn
+mahmajn2
+qgh
+qrouka
+quizmeku
+roughrac
+sspiritj
+sspirits
 gground                                //parent
 gground01
 
@@ -9667,11 +10357,47 @@ brival                                 //parent
 brival01
 
 @source:segaxbd.cpp
+// PSArcade existing driver activation batch 26
+abcop
+abcopd
+abcopj
+abcopjd
+aburner2g
+gprider
+gpriderj
+gpriderjs
+gpriders
+gprideru
+gpriderus
+rachero
+racherod
+thndrbld
+thndrbld1
+thndrbldd
 aburner2
 aburtest
 aburtest1
 
 @source:seta.cpp
+// PSArcade existing driver activation batch 26
+atehate
+blockcar
+drgnunit
+gderby
+inttoote2
+jockeyc
+keroppi
+keroppij
+msgundamb
+oisipuzl
+orbs
+pairlove
+qzkklgy2
+qzkklogy
+stg
+triplfun
+triplfunk
+wits
 blandia                                //parent
 blandia01
 blandia02
@@ -9726,6 +10452,14 @@ grdians40
 grdians41
 
 @source:sf.cpp
+// PSArcade existing driver activation batch 26
+sfan
+sfj
+sfjan
+sfjbl
+sfp
+sfua
+sfw
 sf                                     //parent
 sfpp
 
@@ -9768,6 +10502,15 @@ sblast2b                               //parent
 sblast2b01
 
 @source:snowbros.cpp
+// PSArcade existing driver activation batch 26
+snowbrosa
+snowbrosb
+snowbrosc
+snowbrosd
+snowbrosj
+snowbroswb
+toto
+wintbob
 snowbros                               //parent
 snowbros01
 snowbros02
@@ -9791,6 +10534,79 @@ survarts                               //parent
 survarts01
 
 @source:system1.cpp
+// PSArcade existing driver activation batch 26
+4dwarrio
+blockgal
+blockgalb
+bullfgt
+dakkochn
+flicky
+flickya
+flickyo
+flickys1
+flickys2
+flickyup
+hvymetal
+imsorry
+imsorryj
+mrviking
+mrvikingj
+myhero
+myherok
+ninja
+nprinces
+nprincesb
+nprinceso
+nprincesu
+pitfall2a
+pitfall2u
+raflesia
+raflesiau
+regulus
+reguluso
+regulusu
+seganinj
+seganinja
+seganinju
+shtngmst
+spatter
+spattera
+ssanchan
+sscandal
+starjack
+starjacks
+swat
+teddybb
+teddybbo
+teddybbobl
+thetogyu
+tokisens
+tokisensa
+ufosensi
+upndown
+upndownu
+wbdeluxe
+wbmlb
+wbmlbge
+wbmld
+wbmlh
+wbmljb
+wbmljo
+wbmljod
+wbmlvcd
+wboy
+wboy2
+wboy2u
+wboy3
+wboy4
+wboy5
+wboy6
+wboyo
+wboysys2
+wboysys2a
+wboyu
+wboyub
+wmatch
 wbml                                   //parent
 wbml01
 wbml02
@@ -9811,18 +10627,117 @@ suikoenb                               //parent
 suikoenb01
 
 @source:taitosj.cpp
+// PSArcade existing driver activation batch 26
+alpinea
+bioatack
+elevator
+elevatora
+elevatorb
+frontlina
+hwrace
+jungleby
+jungleh
+junglehbr
+junglek
+junglekas
+junglekj2
+junglekj2a
+piratpet
+sfposeid
+spacecr
+spaceskr
+timetunl
+tinstar
+tinstara
+wwestern
+wwestern1
 alpine                                 //parent
 alpine01
 frontlin                               //parent
 frontlin01
 
 @source:taito_b.cpp
+// PSArcade existing driver activation batch 26
+ashura
+ashuraj
+ashurau
+bublbust
+crimecj
+crimecu
+masterw
+masterwj
+masterwu
+nastar
+nastarw
+qzshowby
+rastsag2
+ryujin
+ryujina
+selfeena
+silentd
+silentdj
+silentdu
+viofight
+viofightj
+viofightu
 pbobble                                //parent
 bubbleb
 crimec                                 //parent
 crimecb
 
 @source:taito_f2.cpp
+// PSArcade existing driver activation batch 26
+deadconxj
+dinorexj
+dinorexu
+dondokodj
+dondokodu
+driftout
+driftoutj
+driveout
+euroch92
+finalb
+finalbj
+finalbu
+footchmp
+growla
+growlp
+growlu
+gunfrontj
+koshien
+liquidku
+majest12j
+majest12u
+majest12ua
+majest12ub
+megablstj
+megablstu
+metalb
+metalbj
+mizubaku
+mjnquest
+mjnquestb
+ninjak
+ninjakj
+ninjaku
+pulirula
+pulirulaa
+pulirulaj
+qcrayon
+qcrayon2
+qjinsei
+qtorimon
+quizhq
+qzchikyu
+qzquest
+runark
+solfigtr
+ssi
+ssia
+ssib
+thundfoxj
+thundfoxu
+yuyugogo
 f2demo                                 // HB
 cameltry                               //parent
 cameltry01
@@ -9886,6 +10801,27 @@ twinqix                                //parent
 twinqix01
 
 @source:taito_l.cpp
+// PSArcade existing driver activation batch 26
+cachat
+fhawk
+fhawkj
+flipull
+horshoes
+kurikinta
+kurikintj
+kurikintu
+kurikintw
+lagirl
+palamed
+palamedj
+plgirls
+plottinga
+plottingb
+plottingu
+raimais
+raimaisj
+raimaisjo
+tubeit
 sokoban                                // HB Sokoban LE by cmonkey
 speccies                               // HB Speccies 2 by Sokurah
 sqij                                   // HB SQIJ by Sokurah
@@ -9933,6 +10869,13 @@ tkdensho03
 tkdensho04
 
 @source:tehkanwc.cpp
+// PSArcade existing driver activation batch 26
+gridiron
+teedoff
+teedoffj
+tehkanwcb
+tehkanwcd
+tehkanwch
 tehkanwc                               //parent
 ballonwc
 tehkangc
@@ -9962,6 +10905,8 @@ terracre                               //parent
 terracrc
 
 @source:timelimit.cpp
+// PSArcade existing driver activation batch 26
+progress
 timelimt                               //parent
 timelimit                              // dink colour hack
 
@@ -9980,6 +10925,11 @@ tmnt2s02
 tmnt2s03
 
 @source:tnzs.cpp
+// PSArcade existing driver activation batch 26
+insectxbl
+insectxj
+kabukiz
+kabukizj
 drtoppel                               //parent
 drtoppel01
 insectx                                //parent
@@ -10010,6 +10960,16 @@ toki                                   //parent
 toki01
 
 @source:trackfld.cpp
+// PSArcade existing driver activation batch 26
+atlantol
+hyprolym
+reaktor
+trackfldc
+trackfldnz
+trackfldu
+wizzquiz
+wizzquiza
+yieartf
 trackfld                               //parent
 athens04                               //Athens 2004 - Hack by The Gameland Crew: Maddog, Whacker, Badge, Geoanas
 trkftest07b
@@ -10024,6 +10984,18 @@ trkftest12t
 trkftest12tu
 
 @source:twin16.cpp
+// PSArcade existing driver activation batch 26
+darkadv
+devilw
+fround
+froundl
+gradius2
+gradius2a
+gradius2b
+hpuncher
+majuu
+vulcana
+vulcanb
 vulcan                                 //parent
 gradius2s01
 
@@ -10033,6 +11005,27 @@ twincobr01
 twincobr02
 
 @source:vamphalf.cpp
+// PSArcade existing driver activation batch 26
+boonggab
+coolmini
+coolminii
+dquizgo2
+dtfamily
+finalgdr
+jmpbreak
+luplup10
+luplup29
+mrdig
+mrkicker
+newxpang
+poosho
+puzlbang
+puzlbanga
+suplup
+toyland
+vamphalf
+vamphalfk
+vamphalfr1
 aoh                                    //parent
 aoh01
 aoh02
@@ -10076,6 +11069,10 @@ splatsc1
 conquesthb
 
 @source:wiz.cpp
+// PSArcade existing driver activation batch 26
+wiz
+wizt
+wizta
 stinger                                //parent
 stinger01
 stinger2s01
