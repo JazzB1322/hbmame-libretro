@@ -10,6 +10,11 @@
 
 
 @source:1942.cpp
+// PSArcade existing driver activation mega batch 29
+1942a
+1942abl
+1942b
+1942w
 // PSArcade existing driver activation batch 26
 1942p
 1942                                   //parent
@@ -19,6 +24,15 @@
 galagax
 
 @source:1943.cpp
+// PSArcade existing driver activation mega batch 29
+1943b
+1943bj
+1943j
+1943ja
+1943jah
+1943mii
+1943u
+1943ua
 1943                                   //parent
 1943h
 1943kai                                //parent
@@ -38,6 +52,22 @@ sinvtest3
 sinvtest4
 
 @source:vsystem/pspikes.cpp
+// PSArcade existing driver activation mega batch 29
+karatblza
+karatblzj
+karatblzt
+karatblzu
+pspikes
+pspikesb
+pspikesba
+pspikesk
+pspikesu
+svolly91
+turbofrc
+turbofrco
+turbofrcu
+turbofrcua
+wbbc97
 karatblz                               //parent
 karatblz01
 karatblz02
@@ -172,10 +202,23 @@ blockhl                                //parent
 quarth01
 
 @source:bloodbro.cpp
+// PSArcade existing driver activation mega batch 29
+bloodbroj
+bloodbroja
+bloodbrok
+bloodbrou
+skysmash
+weststry
+weststrya
 bloodbro                               //parent
 bloodbro01
 
 @source:bombjack.cpp
+// PSArcade existing driver activation mega batch 29
+bombjack2
+bombjackt
+calorie
+calorieb
 bombjack                               //parent
 bmbjckgr
 bombjckb
@@ -183,6 +226,9 @@ bombjred
 bombjack01
 
 @source:btime.cpp
+// PSArcade existing driver activation mega batch 29
+eggs
+scregg
 // PSArcade existing driver activation batch 26
 bnjm
 btime2
@@ -256,10 +302,55 @@ spacwarp		/* HB Jeff Hendrix - Proto on Space Duel HW */
 //bzone01          full of bugs
 
 @source:cabal.cpp
+// PSArcade existing driver activation mega batch 29
+cabala
+cabalbl2
+cabaluk
+cabalukj
+cabalus
+cabalus2
 cabal                                  //parent
 cabal01
 
 @source:cave.cpp
+// PSArcade existing driver activation mega batch 29
+agallet
+agalleta
+agalletah
+agalletaj
+agalletak
+agalletat
+agalletau
+agalleth
+agalletj
+agalletk
+agallett
+agalletu
+donpachi
+donpachihk
+donpachij
+donpachijs
+donpachikr
+mazinger
+mazingerj
+paceight
+plegendsj
+pwrinst2j
+sailormnh
+sailormnk
+sailormnnh
+sailormnnj
+sailormnnk
+sailormnnt
+sailormnnu
+sailormnoh
+sailormnoj
+sailormnok
+sailormnot
+sailormnou
+sailormnt
+sailormnu
+tjumpman
 // PSArcade existing driver activation batch 26
 crusherm
 ddonpachj
@@ -312,6 +403,32 @@ cball                                  //parent
 cballfix                               // MASH (fixed) gfx rom
 
 @source:cclimber.cpp
+// PSArcade existing driver activation mega batch 29
+bigkong
+ccboot
+ccboot2
+ccbootmr
+cclimbroper
+cclimbrrod
+ckongalc
+ckongdks
+ckongo
+ckongpt2a
+ckongpt2b
+ckongpt2j
+ckongpt2jeu
+ckongpt2ss
+dking
+guzzler
+guzzlers
+rpatrol
+rpatrolb
+rpatroln
+silvland
+swimmer
+swimmera
+swimmerb
+toprollr
 cclimber                               //parent
 cclimbrm                               // Tim Arcadecollecting Modded Version
 ckong                                  //parent
@@ -322,6 +439,8 @@ ckongpt2s01
 ckongpt2s02
 
 @source:centiped.cpp
+// PSArcade existing driver activation mega batch 29
+centipedj
 // PSArcade existing driver activation batch 26
 astropd2
 astroped
@@ -374,6 +493,15 @@ mutantf                                //parent
 deathbrd01
 
 @source:commando.cpp
+// PSArcade existing driver activation mega batch 29
+commandob2
+commandob3
+commandoj
+commandou
+commandou2
+mercenario
+sinvasn
+sinvasnb
 commando				//parent
 comdelux				/* Twisty Hack */
 comdlux1				/* Twisty Hack */
@@ -387,6 +515,43 @@ contra                                 //parent
 contraj01
 
 @source:cps1.cpp
+// PSArcade existing driver activation mega batch 29
+forgottna
+forgottnj
+forgottnu
+forgottnua
+forgottnuaa
+forgottnuc
+forgottnue
+ganbare
+lostwrld
+lostwrldo
+mbomberj
+pang3
+pang3b
+pang3b2
+pang3b3
+pang3b5
+pang3j
+pang3r1
+sf2amf2
+sf2amf3
+sf2cebltw
+sf2dkot2
+sf2ebbl
+sf2ebbl2
+sf2ebbl3
+sf2level
+sf2m10
+sf2m8
+sf2mkot
+sf2rk
+sf2rules
+sf2yyc
+slammastu
+striderj
+striderjr
+striderua
 // PSArcade CPS batch preview
 1941
 1941j
@@ -1820,6 +1985,66 @@ wofs14
 //sf2mdtb
 
 @source:cps2.cpp
+// PSArcade existing driver activation mega batch 29
+1944d
+19xxd
+armwar1d
+avspd
+batcird
+csclub1d
+cybotsjd
+cybotsud
+ddsomud
+ddtodd
+dimahoud
+dstlku1d
+ecofghtr
+ecofghtra
+ecofghtrd
+ecofghtrh
+ecofghtru
+ecofghtru1
+gigawingd
+gigawingjd
+hsf2d
+megamn2d
+mmatrixd
+mshud
+mshvsfu1d
+mvscjsing
+mvscud
+nwarrud
+progearjbl
+progearjd
+progearud
+pzloop2jd
+ringdstd
+sfa3ud
+sfad
+sfz2ad
+sfz2ald
+sfz2jd
+sfz3jr2d
+sgemfd
+spf2td
+spf2xjd
+ssf2tad
+ssf2tb
+ssf2tba
+ssf2tbd
+ssf2tbh
+ssf2tbj
+ssf2tbj1
+ssf2tbr1
+ssf2tbu
+ssf2ud
+ssf2xjr1d
+uecology
+vhunt2d
+vsav2d
+vsavd
+xmcotar1d
+xmvsfu1d
 // PSArcade CPS batch preview
 1944hc01
 1944j
@@ -2504,6 +2729,15 @@ futaribljc
 msmatsuri
 
 @source:ddragon.cpp
+// PSArcade existing driver activation mega batch 29
+darktowr
+ddungeon
+ddungeone
+stoffy
+stoffyu
+toffy
+tstrike
+tstrikea
 ddragon2                               //parent
 ddragon2s01
 
@@ -2535,6 +2769,29 @@ dbz2s01
 dbz2s02
 
 @source:ddenlovr.cpp
+// PSArcade existing driver activation mega batch 29
+akamaru
+daimyojn
+ddenlovj
+ddenlovr
+ddenlovrb
+ddenlovrk
+dtoyoken
+hanakanz
+hkagerou
+hparadis
+janshinp
+jongtei
+kotbinsp
+mjchuuka
+mjgnight
+mjmyorn2
+mjmyornt
+mjmyorntr
+mjmyuniv
+mjmywrld
+mjschuka
+mmpanic
 // PSArcade existing driver activation batch 26
 htengoku
 mjmyster                               //parent
@@ -2545,6 +2802,12 @@ mjdchuka                               //parent
 mjdchuka01
 
 @source:dec0.cpp
+// PSArcade existing driver activation mega batch 29
+birdtry
+birdtrya
+birdtryb
+drgninja
+hbarrel
 baddudes                               //parent
 baddudef
 //decodemo      // working in 245, broken in 288
@@ -2565,6 +2828,25 @@ avengrgs01
 avengrgs02
 
 @source:dkong.cpp
+// PSArcade existing driver activation mega batch 29
+dkong3
+dkong3b
+dkong3hs
+dkong3j
+dkonghrd
+dkonghs
+dkongike
+dkongj
+dkongjo
+dkongjo1
+dkongjrhs
+dkongo
+drakton
+drktnjr
+radarscp
+radarscpc
+strtheat
+strtheata
 // PSArcade existing driver activation batch 26
 dkingjr
 dkongjnrj
@@ -2668,6 +2950,19 @@ dkonghh
 dkongacc
 
 @source:docastle.cpp
+// PSArcade existing driver activation mega batch 29
+docastle
+docastle2
+docastleo
+dorunrun2
+dorunrunc
+dorunrunca
+douni
+dowild
+idsoccer
+jjack
+kickridr
+spiero
 dorunrun                               //parent
 sdreturn
 
@@ -2681,6 +2976,22 @@ mineswp
 dt7                                    // press 9 to coin up, sound breaks at end of game
 
 @source:dynax.cpp
+// PSArcade existing driver activation mega batch 29
+hanayara
+hnoridur
+mcnpshnt
+mjangels
+mjcomv1
+mjdialq2
+mjdialq2a
+mjelct3
+mjelct3a
+mjelctrb
+mjembase
+quiztvqq
+tenkaibb
+warahana
+yarunara
 // PSArcade existing driver activation batch 26
 drgpunch
 gekisha
@@ -2727,11 +3038,19 @@ teetert                                //parent
 teetertfp
 
 @source:exerion.cpp
+// PSArcade existing driver activation mega batch 29
+exerionb
+exerionba
+exeriont
 exerion					//parent
 exerionj				// Japanese version
 exeriongr				// Vag @ GreekRoms 2004
 
 @source:fcrash.cpp
+// PSArcade existing driver activation mega batch 29
+cawingb2
+cawingbl
+mtwinsb
 //cawingb2
 //cawingbl
 fcrash                                 // bad gfx in mame
@@ -2822,6 +3141,23 @@ sxevious01
 hyxevious
 
 @source:galaxian.cpp
+// PSArcade existing driver activation mega batch 29
+bigkonggx
+checkman
+checkmanj
+ckongg
+ckonggx
+ckongmc
+devilfshgb
+galactica2
+kingballj
+moonal2
+moonal2b
+pacmanbla
+pacmanblb
+pacmanblci
+zigzagb
+zigzagb2
 // PSArcade existing driver activation batch 26
 600
 amidar1
@@ -3044,12 +3380,42 @@ gmultic
 smulti                                 // skeleton
 
 @source:gauntlet.cpp
+// PSArcade existing driver activation mega batch 29
+gaunt22p
+gaunt22p1
+gaunt22pg
+gaunt2g
+gauntlet
+gauntlet2p
+gauntlet2pg
+gauntlet2pg1
+gauntlet2pj
+gauntlet2pj2
+gauntlet2pr3
+gauntletg
+gauntletgr3
+gauntletgr6
+gauntletgr8
+gauntletj
+gauntletj12
+gauntletr1
+gauntletr2
+gauntletr4
+gauntletr5
+gauntletr7
+gauntletr9
+gauntlets
+vindctr2
+vindctr2r1
+vindctr2r2
 gaunt2                                 //parent
 gaunt2ls                               // Orange Elf - new levels
 gaunt2s                                // Speed Hack
 gaunt2f                                // graphics hack
 
 @source:ginganin.cpp
+// PSArcade existing driver activation mega batch 29
+ginganina
 ginganin                               //parent
 ginganin01
 
@@ -3110,6 +3476,9 @@ gradius3                               //parent
 gradius3s01
 
 @source:gyruss.cpp
+// PSArcade existing driver activation mega batch 29
+gyrussb
+venus
 gyruss                                 //parent
 gyrutest
 gyrutest2
@@ -3119,10 +3488,30 @@ gnw_bride                              // HB
 spicegirls                             // HB
 
 @source:hyperspt.cpp
+// PSArcade existing driver activation mega batch 29
+hpolym84
+roadf
+roadf2
+roadfh
+roadfu
 hyperspt                               //parent
 hypetest
 
 @source:igs011.cpp
+// PSArcade existing driver activation mega batch 29
+dbc
+drgnwrld
+drgnwrldv11h
+drgnwrldv11ha
+drgnwrldv20j
+drgnwrldv21
+drgnwrldv21j
+drgnwrldv30
+lhb
+lhbv33c
+nkishusp
+ryukobou
+wlcc
 lhb2                                   //parent
 lhb2s01
 xymg                                   //parent
@@ -3190,6 +3579,26 @@ jrspeed
 jryumyum	/* Tim Appleton: Jr.Pacman vs Yum Yum */
 
 @source:kaneko16.cpp
+// PSArcade existing driver activation mega batch 29
+bakubrkr
+brapboys
+brapboysp
+brapboysp2
+brapboyspj
+brapboyspu
+explbrkr
+explbrkrk
+fjbuster
+gtmr
+gtmr2
+gtmr2a
+gtmra
+gtmrb
+gtmre
+gtmro
+gtmrusa
+shogwarrk
+shogwarru
 // PSArcade existing driver activation batch 26
 bonkadv
 oedfight
@@ -3202,6 +3611,10 @@ shogwarr02
 fjbuster01
 
 @source:kikikai.cpp
+// PSArcade existing driver activation mega batch 29
+kicknrun
+kicknrunu
+knightb
 kikikai                                //parent
 kikikai01
 
@@ -5426,6 +5839,23 @@ dragoona03
 dragoona04
 
 @source:kyugo.cpp
+// PSArcade existing driver activation mega batch 29
+99lstwar
+99lstwara
+99lstwark
+buzzard
+flashgal
+flashgala
+flashgalk
+gyrodine
+gyrodinet
+legend
+legendb
+repulse
+skywolf
+skywolf2
+sonofphx
+srdmissn
 airwolf                                //parent
 airwolf01                              // french
 
@@ -5434,16 +5864,49 @@ lkage                                  //parent
 lkage01
 
 @source:lordgun.cpp
+// PSArcade existing driver activation mega batch 29
+alienchac
 aliencha                               //parent
 aliencha01
 aliencha02
 
 @source:m52.cpp
+// PSArcade existing driver activation mega batch 29
+alpha1v
+mpatrolw
+mranger
 mpatrol                                //parent
 mpatrolut
 spatrol
 
 @source:m92.cpp
+// PSArcade existing driver activation mega batch 29
+bmaster
+crossbld
+geostorm
+geostorma
+gunforc2
+gunforce
+gunforcej
+gunforceu
+gunhohki
+hookj
+hooku
+inthunt
+inthuntu
+kaiteids
+lethalth
+mysticri
+mysticrib
+psoldier
+rtypeleo
+rtypeleoj
+ssoldier
+thndblst
+uccopsar
+uccopsaru
+uccopsj
+uccopsu
 hook                                   //parent
 hook01
 hook02
@@ -5521,6 +5984,28 @@ wavybug
 zap				/* HB - Widel Games */
 
 @source:mappy.cpp
+// PSArcade existing driver activation mega batch 29
+crackhea
+digdug2
+digdug2o
+grobda
+grobda2
+grobda3
+housepty
+mappyj
+motos
+pacnchmp
+pacnpal
+pacnpal2
+superpacm
+superpc1
+superpcn
+superpcp
+superpcs
+todruaga
+todruagao
+todruagas
+vectrsup
 mappy		//parent
 superpac	//parent
 crackhea	/* Cary Barnhard hack of Mappy */
@@ -5539,6 +6024,11 @@ mario                                  //parent
 cenmario
 
 @source:mcatadv.cpp
+// PSArcade existing driver activation mega batch 29
+mcatadvj
+nost
+nostj
+nostk
 mcatadv                                //parent
 mcatadv01
 
@@ -5576,6 +6066,20 @@ sarge		//parent
 sargex		/* Gatinho Sarge x-rated */
 
 @source:megasys1.cpp
+// PSArcade existing driver activation mega batch 29
+kickoff
+lomakai
+makaiden
+p47
+p47j
+p47je
+rittam
+rodland
+rodlanda
+rodlandj
+rodlandjb
+rodlandjb2
+soldamj
 soldam
 soldam01
 
@@ -5614,6 +6118,9 @@ ncommandd				// 0050 (c) 1992 Alpha Denshi Co.
 wh1d					// 0053 (c) 1992 Alpha Denshi Co.
 
 @source:mhavoc.cpp
+// PSArcade existing driver activation mega batch 29
+alphaone
+alphaonea
 // PSArcade existing driver activation batch 26
 mhavoc2
 mhavocp
@@ -5648,6 +6155,30 @@ mhavocpedete100
 mhavocpefrte100
 
 @source:midtunit.cpp
+// PSArcade existing driver activation mega batch 29
+jdreddp
+mk2chal
+mk2r11
+mk2r14
+mk2r20
+mk2r21
+mk2r30
+mk2r31e
+mk2r32e
+mk2r42
+mk2r91
+mkr4
+mktturbo
+nbajam
+nbajamr1
+nbajamr2
+nbajamte1
+nbajamte2
+nbajamte2a
+nbajamte3
+nbajamte3a
+nbajamte4
+nbajamten
 mk                                     //parent
 mk01
 mk02
@@ -5678,6 +6209,19 @@ umk2s04
 umk2s05                                // Ultimate MKII Tournament Edition r5.0.053
 
 @source:midwunit.cpp
+// PSArcade existing driver activation mega batch 29
+mk3p40
+mk3r10
+mk3r20
+openice
+openicea
+rmpgwt
+rmpgwt11
+umk3r10
+umk3r11
+wwfmaniab
+wwfmaniac
+wwfmaniap
 mk08
 mk09
 mk2s07
@@ -5741,6 +6285,32 @@ umk3plus20190921
 umk3plus20220307                       // umk3pb2
 
 @source:midyunit.cpp
+// PSArcade existing driver activation mega batch 29
+mazebl
+mkla1
+mkla2
+mkla3
+mkla3bl
+mkla4
+mknifty
+mknifty666
+mkprot4
+mkprot8
+mkprot9
+mkyawdim
+mkyturbo
+mkyturboe
+strkforc
+totcarn
+totcarnp1
+totcarnp2
+trog
+trog3
+trog3a
+trog4
+trogpa4
+trogpa5
+trogpa6
 smashtv                                //parent
 mkla4d                                 // MK protection hack
 mk                                     //parent
@@ -5757,6 +6327,12 @@ missile                                //parent
 missilet                               // Tesla variant
 
 @source:mitchell.cpp
+// PSArcade existing driver activation mega batch 29
+blockbl
+pangb
+pangb2
+pangbc
+pangbold
 // PSArcade existing driver activation batch 26
 7toitsu
 bbros
@@ -7390,6 +7966,8 @@ superabc
 superabco
 
 @source:mustache.cpp
+// PSArcade existing driver activation mega batch 29
+mustachei
 mustache                               //parent
 mustache01
 
@@ -7406,12 +7984,57 @@ viostorm02
 viostorm03
 
 @source:namcona1.cpp
+// PSArcade existing driver activation mega batch 29
+bkrtmaq
+cgangpzl
+cgangpzlj
+exvania
+exvaniaj
+fa
+fghtatck
+knckheadj
+knckheadjp
+numanath
+numanathj
+quiztou
+swcourt
+swcourtb
+swcourtj
+tinklpit
 emeralda                               //parent
 emeralda01
 knckhead                               //parent
 knckhead01
 
 @source:namcos2.cpp
+// PSArcade existing driver activation mega batch 29
+assault
+assaultj
+assaultp
+burnforc
+burnforco
+dsaber
+dsabera
+dsaberj
+finehour
+kyukaidk
+kyukaidko
+marvland
+mirninja
+mirninjaa
+ordyne
+ordynej
+ordyneje
+pheliosj
+rthun2
+sgunner
+sgunner2
+sgunner2j
+sgunnerj
+sws
+sws92
+sws92g
+sws93
 // PSArcade existing driver activation batch 26
 luckywld
 luckywldj
@@ -7421,10 +8044,25 @@ valkyrie
 valkyrien
 
 @source:namcos86.cpp
+// PSArcade existing driver activation mega batch 29
+hopmappy
+skykiddx
+skykiddxo
 roishtar
 roishtarx
 
 @source:nemesis.cpp
+// PSArcade existing driver activation mega batch 29
+citybomb
+citybombj
+gradius
+gwarrior
+hcrash
+hcrashc
+kittenk
+nyanpani
+rf2
+twinbee
 // PSArcade existing driver activation batch 26
 blkpnthr
 konamigt
@@ -8901,6 +9539,46 @@ wh2js02
 wh2js03
 
 @source:nmk16.cpp
+// PSArcade existing driver activation mega batch 29
+acrobatm
+airattck
+airattcka
+arcadian
+bigbang
+bigbanga
+bioship
+blkheart
+blkheartj
+cactus
+dolmen
+macross2
+macross2g
+macross2k
+mustang
+mustangb
+mustangb2
+mustangs
+powerinsb
+powerinsj
+powerinspj
+powerinspu
+raphero
+rapheroa
+sabotenb
+sabotenba
+sbsgomo
+ssmissin
+strahl
+strahlj
+strahlja
+strahljbl
+tdragon
+tdragon2a
+tdragonb
+twinactn
+vandyke
+vandykejal
+vandykejal2
 // PSArcade existing driver activation batch 26
 bubl2000
 bubl2000a
@@ -8921,6 +9599,13 @@ tdragon2		//parent
 tdragon2p		// trap15
 
 @source:pacland.cpp
+// PSArcade existing driver activation mega batch 29
+paclandd
+paclandj
+paclandjo
+paclandjo2
+paclandm
+paclandm2
 pacland		//parent
 mariopac
 paclandb
@@ -8940,6 +9625,8 @@ pckgalgr	/* Vag @ GreekRoms */
 pcktgalk	/* Korean Translation */
 
 @source:pengo.cpp
+// PSArcade existing driver activation mega batch 29
+penta
 // PSArcade existing driver activation batch 26
 pengo2
 pengo2u
@@ -9799,10 +10486,23 @@ pc_smb3_ps05
 pc_smb3_ps06
 
 @source:polepos.cpp
+// PSArcade existing driver activation mega batch 29
+polepos2
+polepos2a
+polepos2b
+poleposa1
+poleposa2
+poleposj
+ppspeed
+topracer
+topracera
 polepos                                //parent
 mmadness                               // Mars Madness - Tesla in-car entertainment
 
 @source:pooyan.cpp
+// PSArcade existing driver activation mega batch 29
+pootan
+pooyans
 pooyan                                 // parent
 pooytest
 pooytest2
@@ -9825,6 +10525,16 @@ gunbird                                //parent
 gunbird01
 
 @source:psikyosh.cpp
+// PSArcade existing driver activation mega batch 29
+dragnblz
+gnbarich
+gunbird2a
+mjgtaste
+sbomber
+sbombera
+soldividk
+tgm2
+tgm2p
 s1945ii                                //parent
 s1945iiex
 s1945iii                               //parent
@@ -9839,6 +10549,24 @@ soldivid                               //parent
 soldivid01
 
 @source:puckman.cpp
+// PSArcade existing driver activation mega batch 29
+ctrpllrp
+hangly
+hangly2
+hangly3
+joyman
+newpuc2
+newpuc2b
+newpuckx
+pacheart
+pacman
+pacmanf
+pacmod
+pacplus
+puckmana
+puckmanb
+puckmanf
+puckmod
 pacyuyu
 mcpacman
 bevpac
@@ -10144,6 +10872,9 @@ pacplusx
 pheartx
 
 @source:r2dx_v33.cpp
+// PSArcade existing driver activation mega batch 29
+r2dx_v33
+r2dx_v33_r2
 nzeroteam                              //parent
 nzeroteam01
 
@@ -10155,12 +10886,45 @@ rabbit03
 rabbit04
 
 @source:raiden2.cpp
+// PSArcade existing driver activation mega batch 29
+raiden2
+raiden2au
+raiden2dx
+raiden2e
+raiden2ea
+raiden2eg
+raiden2es
+raiden2eu
+raiden2eua
+raiden2eub
+raiden2eup
+raiden2f
+raiden2g
+raiden2hk
+raiden2i
+raiden2j
+raiden2k
+raiden2nl
+raiden2sw
+raiden2u
+raidendx
+raidendxa2
+raidendxch
+raidendxg
+raidendxj
+raidendxja
+raidendxk
+raidendxnl
+raidendxpt
+raidendxu
 zeroteam                               //parent
 zeroteam01
 zeroteam02
 zeroteam03
 
 @source:rallyx.cpp
+// PSArcade existing driver activation mega batch 29
+junglero
 // PSArcade existing driver activation batch 26
 cottong
 jackler
@@ -10195,6 +10959,10 @@ rastan05
 rastsaga01
 
 @source:retofinv.cpp
+// PSArcade existing driver activation mega batch 29
+retofinvb
+retofinvb1
+retofinvb2
 retofinv                               //parent
 retofinv4
 
@@ -10203,6 +10971,10 @@ schmeisr                               //parent
 schmeisr01
 
 @source:schaser.cpp
+// PSArcade existing driver activation mega batch 29
+schasera
+schaserb
+schaserm
 schaser
 //schasera
 //schaserb
@@ -10212,6 +10984,8 @@ schaser
 schasercv                              // extra sounds
 
 @source:scramble.cpp
+// PSArcade existing driver activation mega batch 29
+cavelon
 // PSArcade existing driver activation batch 26
 devilfsh
 harem
@@ -10232,6 +11006,10 @@ mrkougar                               //parent
 troopyx
 
 @source:segac2.cpp
+// PSArcade existing driver activation mega batch 29
+bloxeedc
+ribbit
+ribbitj
 // PSArcade existing driver activation batch 26
 borench
 borencha
@@ -10275,6 +11053,12 @@ zunkyou
 c2frog                                 // HB
 
 @source:segahang.cpp
+// PSArcade existing driver activation mega batch 29
+endurobl
+shangonho
+shangonrb
+shangonrb2
+shangonro
 // PSArcade existing driver activation batch 26
 enduror1
 enduror1d
@@ -10286,6 +11070,21 @@ enduror                                //parent
 endurorrc
 
 @source:segaorun.cpp
+// PSArcade existing driver activation mega batch 29
+outrundx
+outrundxa
+outrundxeh
+outrundxeha
+outrundxj
+outruneh
+outruneha
+outrunra
+shangon
+shangon1
+shangon2
+shangon3
+shangon3d
+shangonle
 // PSArcade existing driver activation batch 26
 outrunb
 toutrun1
@@ -10319,6 +11118,107 @@ astrob                                 //parent
 astrob2h
 
 @source:segas16b.cpp
+// PSArcade existing driver activation mega batch 29
+aliensyn
+aliensyn3
+aliensyn7
+aliensynj
+altbeast2
+altbeast4
+altbeast5
+altbeast5d
+altbeast6
+altbeastj
+altbeastj3
+altbeastj3d
+atomicp
+aurail
+aurail1
+aurail1d
+aurailj
+aurailjd
+bayroute
+bayrouted
+bayroutej
+bayroutejd
+bullet
+bulletd
+cencourt
+cotton
+cottond
+cottonj
+cottonja
+cottonjad
+cottonjd
+cottonu
+cottonud
+ddux
+ddux1
+dduxd
+dduxj
+dduxjd
+dfjail
+dunkshot
+dunkshota
+dunkshoto
+eswat
+eswatd
+eswatj
+eswatj1
+eswatj1d
+eswatjd
+eswatu
+eswatud
+exctleag
+exctleagd
+fantzn2x
+fantzn2xp
+fpoint
+fpoint1
+fpoint1d
+fpointbl
+fpointd
+goldnaxe
+goldnaxe1
+goldnaxe1d
+goldnaxe2
+goldnaxe3
+goldnaxe3d
+goldnaxej
+goldnaxejd
+goldnaxeu
+goldnaxeud
+hwchamp
+hwchampa
+hwchampj
+hwchampjd
+mvp
+mvpd
+mvpj
+mvpjd
+passsht
+passshta
+passshtad
+passshtd
+passshtj
+passshtjd
+ryukyu
+ryukyua
+ryukyud
+sjryuko
+snapper
+sonicbom
+sonicbomd
+suprleag
+timescan
+timescan3
+toryumon
+ultracin
+wrestwar
+wrestwar1
+wrestwar1d
+wrestwar2
+wrestwar2d
 altbeast                               //parent
 altbeast01
 altbeast02
@@ -10327,9 +11227,50 @@ altbeast04
 fantzone01
 
 @source:sagas18.cpp
+// PSArcade existing driver activation mega batch 29
+astorm
+astorm3
+astorm3d
+astormj
+astormjd
+astormu
+astormud
+bloxeed
+bloxeeda
+bloxeedd
+cltchitr
+cltchitrd
+cltchitrj
+cltchitrjd
+desertbr
+desertbrd
+desertbrj
+desertbrjd
+hamaway
+lghost
+lghostd
+lghostj
+lghostu
+lghostud
+mwalk
+mwalkd
+mwalkj
+mwalku
+mwalkud
+shdancer
+shdancer1
+shdancerj
+wwallyj
+wwallyja
+wwallyja3p
+wwallyjad
+wwallyjd
 aquario
 
 @source:segas24.cpp
+// PSArcade existing driver activation mega batch 29
+bnzabros
+bnzabrosj
 // PSArcade existing driver activation batch 26
 dcclub
 dcclubfd
@@ -10379,6 +11320,8 @@ aburtest
 aburtest1
 
 @source:seta.cpp
+// PSArcade existing driver activation mega batch 29
+magspeed
 // PSArcade existing driver activation batch 26
 atehate
 blockcar
@@ -10408,6 +11351,11 @@ rezon                                  //parent
 rezon01
 
 @source:seta2.cpp
+// PSArcade existing driver activation mega batch 29
+ablast
+mj4simai
+penbros
+pzlbowl
 grdians                                //parent
 grdians01
 grdians02
@@ -10467,20 +11415,31 @@ sfpp
 sflush
 
 @source:shadfrce.cpp
+// PSArcade existing driver activation mega batch 29
+shadfrcej
+shadfrceu
 shadfrce                               //parent
 shadfrce01
 
 @source:sidepckt.cpp
+// PSArcade existing driver activation mega batch 29
+sidepcktb
+sidepcktj
 sidepckt                               //parent
 sidepcktb2
 
 @source:silkroad.cpp
+// PSArcade existing driver activation mega batch 29
+silkroada
 silkroad                               //parent
 silkroad01
 silkroad02
 silkroad03
 
 @source:shaolins.cpp
+// PSArcade existing driver activation mega batch 29
+shaolinb
+shaolins
 kicker                                 //parent
 kfjohnny
 
@@ -10491,9 +11450,22 @@ skimaxx                                // HB, no parent
 skylove
 
 @source:snk6502.cpp
+// PSArcade existing driver activation mega batch 29
+nibbler
+nibbler6
+nibbler7
+nibbler8
+nibblero
+nibblerp
+pballoon
+pballoonr
 vantris                                // HB, no parent
 
 @source:simple_st0016.cpp
+// PSArcade existing driver activation mega batch 29
+gostop
+mayjisn2
+nratechu
 renju                                  //parent
 renjuk
 
@@ -10502,6 +11474,16 @@ sblast2b                               //parent
 sblast2b01
 
 @source:snowbros.cpp
+// PSArcade existing driver activation mega batch 29
+4in1boot
+cookbib2
+cookbib2a
+honeydol
+hyperpac
+hyperpacb
+multi96
+twinadv
+twinadvk
 // PSArcade existing driver activation batch 26
 snowbrosa
 snowbrosb
@@ -10518,10 +11500,14 @@ snowbros03
 snowbros04
 
 @source:solomon.cpp
+// PSArcade existing driver activation mega batch 29
+solomonj
 solomon                                //parent
 solomon01
 
 @source:sonson.cpp
+// PSArcade existing driver activation mega batch 29
+sonsonj
 sonson                                 //parent
 sonson01
 
@@ -10530,10 +11516,38 @@ spcenctr                               //parent
 senctest
 
 @source:ssv.cpp
+// PSArcade existing driver activation mega batch 29
+cairblad
+drifto94
+gdfs
+hypreac2
+hypreact
+jsk
+keithlcy
+koikois2
+mslider
+ryorioh
+srmp4
+srmp4o
+survartsj
+survartsu
+sxyreac2
+sxyreact
+twineag2
+vasara
+vasara2
+vasara2a
 survarts                               //parent
 survarts01
 
 @source:system1.cpp
+// PSArcade existing driver activation mega batch 29
+gardia
+myherobl
+nob
+nobb
+wbmlbg
+wbmlvc
 // PSArcade existing driver activation batch 26
 4dwarrio
 blockgal
@@ -10657,6 +11671,8 @@ frontlin                               //parent
 frontlin01
 
 @source:taito_b.cpp
+// PSArcade existing driver activation mega batch 29
+yukiwo
 // PSArcade existing driver activation batch 26
 ashura
 ashuraj
@@ -10841,10 +11857,24 @@ contcirc                               //parent
 contcirc01
 
 @source:taotaido.cpp
+// PSArcade existing driver activation mega batch 29
+taotaido3
+taotaidoa
 taotaido                               //parent
 taotaido01
 
 @source:tecmo.cpp
+// PSArcade existing driver activation mega batch 29
+geminib
+geminij
+rygar2
+rygar3
+rygarj
+rygarj2
+silkwormb
+silkwormb2
+silkwormj
+silkwormp
 gemini                                 //parent
 gemini01
 gemini02
@@ -10856,6 +11886,13 @@ silkworm                               //parent
 silkworm01
 
 @source:tecmo16.cpp
+// PSArcade existing driver activation mega batch 29
+fstarfrcj
+fstarfrcja
+fstarfrcw
+ginkun
+riot
+riotw
 fstarfrc                               //parent
 fstarfrc01
 
@@ -10901,6 +11938,12 @@ aliensv
 aliensva
 
 @source:terracre.cpp
+// PSArcade existing driver activation mega batch 29
+amatelas
+amazon
+amazont
+horekid
+horekidb
 terracre                               //parent
 terracrc
 
@@ -10911,10 +11954,33 @@ timelimt                               //parent
 timelimit                              // dink colour hack
 
 @source:timeplt.cpp
+// PSArcade existing driver activation mega batch 29
+spaceplt
+spaceplta
+timeplta
+timepltc
 timeplt                                //parent
 timepltdiag
 
 @source:tmnt.cpp
+// PSArcade existing driver activation mega batch 29
+blswhstl
+blswhstla
+detatwin
+lgtnfght
+lgtnfghta
+lgtnfghtu
+punkshot
+punkshot2
+punkshot2e
+punkshotj
+qgakumon
+tmht22pe
+tmht24pe
+tmnt22pu
+tmnt24pu
+tmnt2a
+trigon
 ssriders                               //parent
 ssriders01
 ssriders02
@@ -10936,6 +12002,29 @@ insectx                                //parent
 insectx01
 
 @source:toaplan2.cpp
+// PSArcade existing driver activation mega batch 29
+batsuguna
+batsugunb
+batsugunc
+batsugunsp
+bgareggabl
+bgareggabla
+bgareggablj
+bgareggacn
+bgareggahk
+bgaregganv
+bgareggat
+bgareggat2
+bgareggatw
+mahoudai
+pipibibsa
+pipibibsbl
+pipibibsbl3
+pipibibsp
+shippumd
+snowbro2b
+snowbro2b2
+sstrikerk
 kingdmgp                               //parent
 kgpe
 sstriker                               //parent
@@ -10956,6 +12045,14 @@ truxton2                               //parent
 truxton2s01
 
 @source:toki.cpp
+// PSArcade existing driver activation mega batch 29
+juju
+jujub
+tokia
+tokib
+tokip
+tokiu
+tokiua
 toki                                   //parent
 toki01
 
@@ -11000,6 +12097,14 @@ vulcan                                 //parent
 gradius2s01
 
 @source:twincobr.cpp
+// PSArcade existing driver activation mega batch 29
+fnshark
+fshark
+gulfwar2
+gulfwar2a
+ktiger
+ktigera
+twincobru
 twincobr                               //parent
 twincobr01
 twincobr02
@@ -11031,10 +12136,63 @@ aoh01
 aoh02
 
 @source:volfied.cpp
+// PSArcade existing driver activation mega batch 29
+volfiedj
+volfiedjo
+volfiedo
+volfiedu
+volfieduo
 volfied                                //parent
 volfiedg	/* Vag @ GreekRoms 2005 */
 
 @source:vsnes.cpp
+// PSArcade existing driver activation mega batch 29
+balonfgt
+bnglngby
+btlecity
+cluclu
+cstlevna
+duckhunt
+excitebk
+excitebkj
+excitebko
+goonies
+hogalley
+iceclimb
+iceclimba
+iceclmrd
+jajamaru
+ladygolf
+ladygolfe
+nvs_platoon
+rbibb
+rbibba
+skatekds
+smgolf
+smgolfb
+smgolfj
+starlstr
+suprmrioa
+supxevs
+tkoboxng
+topgun
+vsbball
+vsbballj
+vsbballja
+vsbballjb
+vsfdf
+vsgradus
+vsgshoe
+vsmahjng
+vspinbal
+vspinbalj
+vsskykid
+vssoccer
+vssoccera
+vstennis
+vstennisa
+vstetris
+wrecking
 suprmrio                               //parent
 mrio2002                               // Vs. Super Mario Bros. 2002
 suprsktr                               // Vs. Super Skater Bros. - Vs. Super Mario Skaters
@@ -11056,6 +12214,49 @@ twcup90s01
 twcup90s02
 
 @source:williams.cpp
+// PSArcade existing driver activation mega batch 29
+alienar
+alienaru
+blaster
+blasterkit
+blastero
+bubbles
+bubblesp
+bubblesr
+colony7
+colony7a
+defcmnd
+defence
+defenderb
+defenderg
+defenderj
+defenderw
+galwars2
+inferno
+jin
+joust
+joust2
+joust2r1
+joustr
+jousty
+lottofun
+playball
+robotron12
+robotron87
+robotrontd
+robotronun
+robotronyo
+sinistar2
+sinistarc
+sinistarc2
+sinistarp
+spdball
+stargate
+startrkd
+tornado1
+tshoot
+zero
+zero2
 defender                               //parent
 defender2
 robotron                               //parent
@@ -11081,10 +12282,19 @@ stinger2s01
 wmg
 
 @source:wwfsstar.cpp
+// PSArcade existing driver activation mega batch 29
+wwfsstarb
+wwfsstarc
+wwfsstarj
+wwfsstaru4
+wwfsstaru6
+wwfsstaru7
 wwfsstar                               //parent
 wwesstar
 
 @source:yiear.cpp
+// PSArcade existing driver activation mega batch 29
+yiear2
 yiear                                  //parent
 nacho
 
