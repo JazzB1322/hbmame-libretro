@@ -69,3 +69,6 @@ LAYOUTS += \
 	$(SRC)/mame/layout/dblaxle.lay \
 	$(SRC)/mame/layout/enforceja.lay \
 
+
+# Generated stock hardware layout prerequisites
+include src/hbmame/psarcade_stock31.mak

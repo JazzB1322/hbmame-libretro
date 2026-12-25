@@ -182,6 +182,7 @@ BUSES["SCSI"] = true
 
 function linkProjects_hbmame_hbmame(_target, _subtarget)
 	links {
+		"psarcade_stock31",
 --		"acorn",
 		"atari",
 		"capcom",
@@ -1112,5 +1113,10 @@ files {
 	MAME_DIR .. "src/devices/video/x1_020_dx_101.cpp",
 }
 
+createPSArcadeStock31Projects(_target, _subtarget)
+
 end
 
+
+-- Generated stock hardware module; regenerate with tools/psarcade_stock31.py.
+dofile(MAME_DIR .. "scripts/target/hbmame/psarcade_stock31.lua")

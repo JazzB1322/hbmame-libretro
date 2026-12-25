@@ -12314,3 +12314,3898 @@ sfex2p01
 sfexp                                  //parent
 sfexp01
 
+
+@source:alliedleisure/killcom.cpp
+// PSArcade stock hardware batch 31
+challeng
+kaos
+killcom
+megatack
+megatacka
+piratetr
+
+@source:alliedleisure/trvquest.cpp
+// PSArcade stock hardware batch 31
+trvquest
+
+@source:alpha/alpha68k_i.cpp
+// PSArcade stock hardware batch 31
+paddlema
+tnextspc
+tnextspc2
+tnextspcj
+
+@source:alpha/champbas.cpp
+// PSArcade stock hardware batch 31
+champbas
+champbasj
+champbasja
+champbb2
+champbb2j
+exctscc2
+exctsccr
+exctsccra
+exctsccrb
+exctsccrj
+exctsccrjo
+exctsccru
+talbot
+
+@source:alpha/shougi.cpp
+// PSArcade stock hardware batch 31
+shougi
+shougi2
+
+@source:amcoe/sfbonus.cpp
+// PSArcade stock hardware batch 31
+abnudge
+abnudgeb
+abnudged
+abnudgeo
+act2000
+act2000b1
+act2000bx
+act2000d1
+act2000dx
+act2000o
+act2000o2
+act2000o3
+act2000v1
+act2000vx
+anibonus
+anibonusb1
+anibonusb2
+anibonusd1
+anibonusd2
+anibonuso
+anibonusv1
+anibonusv2
+anibonusxo
+anithunt
+anithuntd1
+anithunto
+anithunto2
+anithuntv1
+atworld
+atworldd1
+atworlde1
+bugfever
+bugfeverd
+bugfevero
+bugfeverv
+bugfeverv2
+ch2000
+ch2000b1
+ch2000b2
+ch2000c1
+ch2000c2
+ch2000d1
+ch2000d2
+ch2000o
+ch2000o2
+ch2000o3
+ch2000v1
+ch2000v2
+dblchal
+dblchalc1
+dblchald1
+dblchalo
+dblchalv1
+dvisland
+dvislando
+fb2gen
+fb2genc1
+fb2genc2
+fb2gend1
+fb2gend2
+fb2geno
+fb2geno2
+fb2genv1
+fb2genv2
+fb2nd
+fb2ndc2
+fb2ndd1
+fb2ndd2
+fb2ndo
+fb2ndv1
+fb2ndv2
+fb6
+fb6d1
+fb6d2
+fb6s1
+fb6s2
+fb6s3
+fb6se
+fb6sed1
+fb6sed2
+fb6sev
+fb6sev1
+fb6sev2
+fb6v
+fb6v1
+fb6v2
+fcnudge
+fcnudgeo
+fcnudgeo2
+fcnudgeo3
+funriver
+funriverd1
+funriverv
+hldspin1
+hldspin1dt
+hldspin1o
+hldspin1vt
+hldspin2
+hldspin2d1
+hldspin2o
+hldspin2v1
+mcircus
+moneymac
+moneymacd1
+moneymacd2
+moneymacv1
+moneymacv2
+parrot3
+parrot3b1
+parrot3d1
+parrot3o
+parrot3v1
+pickwin
+pickwinb1
+pickwinbt
+pickwind1
+pickwindt
+pickwino
+pickwino2
+pickwinv1
+pickwinvt
+pir2001
+pir2001b1
+pir2001bx
+pir2001d1
+pir2001dx
+pir2001o
+pir2001o2
+pir2001o3
+pir2001v1
+pir2001vx
+pir2002
+pir2002b1
+pir2002bx
+pir2002d1
+pir2002dx
+pir2002o
+pir2002o2
+pir2002o3
+pir2002v1
+pir2002vx
+pirpok2
+pirpok2b1
+pirpok2d1
+pirpok2o
+pirpok2v1
+robadv
+robadv2
+robadv2c1
+robadv2c2
+robadv2c3
+robadv2d1
+robadv2d2
+robadv2d3
+robadv2o
+robadv2o2
+robadv2v1
+robadv2v2
+robadv2v3
+robadvc1
+robadvd1
+robadvo
+robadvv1
+seawld
+seawldd1
+sfbonus
+sfbonusd1
+sfbonuso
+sfbonuso2
+sfbonusv1
+sfruitb
+sfruitbb1
+sfruitbb2
+sfruitbbh
+sfruitbd1
+sfruitbd2
+sfruitbdh
+sfruitbh
+sfruitbo
+sfruitbo2
+sfruitboh
+sfruitbv1
+sfruitbv2
+sfruitbvh
+suprball
+tighook
+tighookc1
+tighookc2
+tighookd1
+tighookd2
+tighooko
+tighooko2
+tighookv1
+tighookv2
+
+@source:atari/akkaarrh.cpp
+// PSArcade stock hardware batch 31
+akkaarrh
+
+@source:atari/arcadecl.cpp
+// PSArcade stock hardware batch 31
+arcadecl
+sparkz
+
+@source:atari/atarig1.cpp
+// PSArcade stock hardware batch 31
+hydra
+pitfight
+pitfight1p2
+pitfight2
+pitfight3
+pitfight4
+pitfight5
+pitfight6
+pitfight7
+pitfightb
+pitfightj
+
+@source:atari/atarisy2.cpp
+// PSArcade stock hardware batch 31
+apb
+apb1
+apb2
+apb3
+apb4
+apb5
+apb6
+apbf
+apbg
+csprint
+csprint1
+csprint2
+csprintf
+csprintg
+csprintg1
+csprints
+csprints1
+ssprint
+ssprint1
+ssprint3
+ssprintf
+ssprintg
+ssprintg1
+ssprints
+
+@source:atari/atetris.cpp
+// PSArcade stock hardware batch 31
+atetris
+atetrisa
+atetrisb
+atetrisb2
+atetrisb4
+atetrisc
+atetrisc2
+
+@source:atari/badlands.cpp
+// PSArcade stock hardware batch 31
+badlands
+
+@source:atari/batman.cpp
+// PSArcade stock hardware batch 31
+batman
+
+@source:atari/beathead.cpp
+// PSArcade stock hardware batch 31
+beathead
+
+@source:atari/blstroid.cpp
+// PSArcade stock hardware batch 31
+blstroid
+blstroid2
+blstroid3
+blstroidg
+blstroidh
+
+@source:atari/bsktball.cpp
+// PSArcade stock hardware batch 31
+bsktball
+
+@source:atari/ccastles.cpp
+// PSArcade stock hardware batch 31
+ccastles
+ccastles1
+ccastles2
+ccastles3
+ccastlesf
+ccastlesg
+ccastlesj
+ccastlesp
+
+@source:atari/cloak.cpp
+// PSArcade stock hardware batch 31
+agentx1
+agentx2
+agentx3
+agentx4
+cloak
+cloakfr
+cloakgr
+cloaksp
+
+@source:atari/cloud9.cpp
+// PSArcade stock hardware batch 31
+firebeas
+
+@source:atari/cyberbal.cpp
+// PSArcade stock hardware batch 31
+cyberbal
+cyberbal1
+cyberbal2
+cyberbal2p
+cyberbal2p1
+cyberbal2p2
+cyberbal2p3
+cyberbalp
+cyberbalt
+cyberbalt1
+
+@source:atari/cybstorm.cpp
+// PSArcade stock hardware batch 31
+cybstorm
+
+@source:atari/eprom.cpp
+// PSArcade stock hardware batch 31
+eprom
+eprom2
+guts
+
+@source:atari/firetrk.cpp
+// PSArcade stock hardware batch 31
+montecar
+superbug
+
+@source:atari/foodf.cpp
+// PSArcade stock hardware batch 31
+foodf
+foodf1
+foodf2
+foodfc
+
+@source:atari/harddriv.cpp
+// PSArcade stock hardware batch 31
+harddriv
+harddriv1
+harddriv2
+harddriv3
+harddrivb
+harddrivb5
+harddrivb6
+harddrivc
+harddrivc1
+harddrivcb
+harddrivcg
+harddrivg
+harddrivg4
+harddrivj
+harddrivj6
+strtdriv
+stunrun
+stunrun0
+stunrun2
+stunrun2e
+stunrun3
+stunrun3e
+stunrun4
+stunrun5
+stunrune
+stunrunj
+stunrunp
+
+@source:atari/irobot.cpp
+// PSArcade stock hardware batch 31
+irobot
+
+@source:atari/jaguar.cpp
+// PSArcade stock hardware batch 31
+fishfren
+freezeat
+freezeat2
+freezeat3
+freezeat4
+freezeat5
+freezeat6
+freezeatjp
+
+@source:atari/jedi.cpp
+// PSArcade stock hardware batch 31
+jedi
+
+@source:atari/marblmd2.cpp
+// PSArcade stock hardware batch 31
+marblmd2
+
+@source:atari/quantum.cpp
+// PSArcade stock hardware batch 31
+quantum
+quantum1
+quantump
+
+@source:atari/rampart.cpp
+// PSArcade stock hardware batch 31
+rampart
+rampart2p
+rampart2pa
+rampartj
+
+@source:atari/relief.cpp
+// PSArcade stock hardware batch 31
+relief
+relief2
+relief3
+
+@source:atari/runaway.cpp
+// PSArcade stock hardware batch 31
+qwak
+runaway
+
+@source:atari/sbrkout.cpp
+// PSArcade stock hardware batch 31
+sbrkout
+sbrkoutc
+sbrkoutct
+
+@source:atari/skullxbo.cpp
+// PSArcade stock hardware batch 31
+skullxbo
+skullxbo1
+skullxbo2
+skullxbo3
+skullxbo4
+
+@source:atari/skydiver.cpp
+// PSArcade stock hardware batch 31
+skydiver
+
+@source:atari/sprint8.cpp
+// PSArcade stock hardware batch 31
+sprint8
+
+@source:atari/starwars.cpp
+// PSArcade stock hardware batch 31
+esb
+starwars
+starwars1
+starwarso
+
+@source:atari/thunderj.cpp
+// PSArcade stock hardware batch 31
+thunderj
+thunderja
+
+@source:atari/tomcat.cpp
+// PSArcade stock hardware batch 31
+tomcat
+
+@source:atari/toobin.cpp
+// PSArcade stock hardware batch 31
+toobin
+toobin1
+toobin2
+toobin2e
+toobine
+toobing
+
+@source:atari/tourtabl.cpp
+// PSArcade stock hardware batch 31
+tourtab2
+tourtabl
+
+@source:atari/vindictr.cpp
+// PSArcade stock hardware batch 31
+vindictr
+vindictr1
+vindictr2
+vindictr4
+vindictre
+vindictre3
+vindictre4
+vindictrg
+
+@source:atari/xybots.cpp
+// PSArcade stock hardware batch 31
+xybots
+xybots1
+xybotsf
+xybotsg
+
+@source:atlus/ohmygod.cpp
+// PSArcade stock hardware batch 31
+naname
+ohmygod
+
+@source:atlus/patapata.cpp
+// PSArcade stock hardware batch 31
+patapata
+
+@source:bally/omegrace.cpp
+// PSArcade stock hardware batch 31
+deltrace
+omegrace
+omegrace2
+omegrace3
+
+@source:bally/spyhuntertec.cpp
+// PSArcade stock hardware batch 31
+spyhuntsp
+
+@source:barcrest/mpu4dealem.cpp
+// PSArcade stock hardware batch 31
+v4dealem
+
+@source:bmc/bmcpokr.cpp
+// PSArcade stock hardware batch 31
+bmcpokr
+mjmaglmp
+
+@source:bordun/skylncr.cpp
+// PSArcade stock hardware batch 31
+butrfly
+butrflybl
+leader
+madzoo
+mbutrfly
+skylncr
+
+@source:capcom/bionicc.cpp
+// PSArcade stock hardware batch 31
+bionicc
+bionicc1
+bionicc2
+bioniccbl
+bioniccbl2
+topsecrt
+topsecrt2
+
+@source:capcom/cbasebal.cpp
+// PSArcade stock hardware batch 31
+cbasebal
+
+@source:capcom/egghunt.cpp
+// PSArcade stock hardware batch 31
+egghunt
+
+@source:capcom/gunsmoke.cpp
+// PSArcade stock hardware batch 31
+gunsmoke
+gunsmokeb
+gunsmokeg
+gunsmokej
+gunsmokeu
+gunsmokeua
+gunsmokeub
+gunsmokeuc
+
+@source:capcom/higemaru.cpp
+// PSArcade stock hardware batch 31
+higemaru
+
+@source:capcom/lastduel.cpp
+// PSArcade stock hardware batch 31
+lastduel
+lastduelb
+lastduelj
+lastduelo
+leds2011
+leds2011p
+leds2011u
+ledstorm
+madgear
+madgearj
+
+@source:capcom/lwings.cpp
+// PSArcade stock hardware batch 31
+lwings
+lwingsb
+lwingsj
+lwingsja
+sectionz
+sectionza
+trojan
+trojana
+trojanb
+trojanj
+trojanjo
+trojanlt
+trojanr
+
+@source:capcom/sidearms.cpp
+// PSArcade stock hardware batch 31
+dyger
+dygera
+turtship
+turtshipj
+turtshipk
+turtshipkn
+turtshipko
+twinfalc
+whizz
+
+@source:capcom/srumbler.cpp
+// PSArcade stock hardware batch 31
+rushcrsh
+srumbler
+srumbler2
+srumbler3
+
+@source:capcom/supduck.cpp
+// PSArcade stock hardware batch 31
+supduck
+
+@source:capcom/tigeroad.cpp
+// PSArcade stock hardware batch 31
+pushman
+pushmana
+pushmans
+pushmant
+tigeroad
+tigeroadb
+tigeroadu
+toramich
+
+@source:capcom/vulgus.cpp
+// PSArcade stock hardware batch 31
+mach9
+vulgus
+vulgusa
+vulgusj
+
+@source:cinematronics/cchasm.cpp
+// PSArcade stock hardware batch 31
+cchasm
+cchasm1
+
+@source:cinematronics/jack.cpp
+// PSArcade stock hardware batch 31
+brix
+freeze
+jack
+jack2
+jack3
+sucasino
+treahunt
+zzyzzyxx
+zzyzzyxx2
+
+@source:cinematronics/leland.cpp
+// PSArcade stock hardware batch 31
+aafb
+aafbc
+aafbd2p
+asylum
+ataxx
+ataxxa
+ataxxe
+ataxxj
+basebal2
+brutforc
+cerberus
+dangerz
+dangerz0
+dblplay
+indyheat
+mayhem
+offroad
+offroad3
+offroadt
+offroadt2p
+powrplay
+quarterb
+quarterba
+quarterbc
+strkzone
+teamqb
+teamqb2
+viper
+wseries
+wseries0
+wsf
+wsf3
+
+@source:comad/funybubl.cpp
+// PSArcade stock hardware batch 31
+funybubl
+funybublc
+
+@source:comad/galspnbl.cpp
+// PSArcade stock hardware batch 31
+galspnbl
+hotpinbl
+
+@source:comad/zerozone.cpp
+// PSArcade stock hardware batch 31
+lvgirl94
+zerozone
+
+@source:dataeast/brkthru.cpp
+// PSArcade stock hardware batch 31
+darwin
+
+@source:dataeast/bwing.cpp
+// PSArcade stock hardware batch 31
+bwings
+bwingsa
+bwingso
+zaviga
+zavigaj
+
+@source:dataeast/chanbara.cpp
+// PSArcade stock hardware batch 31
+chanbara
+
+@source:dataeast/compgolf.cpp
+// PSArcade stock hardware batch 31
+compgolf
+compgolfo
+
+@source:dataeast/dec8.cpp
+// PSArcade stock hardware batch 31
+cobracom
+cobracoma
+cobracomb
+cobracomj
+cobracomjb
+csilver
+ghostb
+ghostb2a
+ghostb3
+oscar
+oscarj1
+oscarj2
+oscaru
+srdarwin
+
+@source:dataeast/dreambal.cpp
+// PSArcade stock hardware batch 31
+dreambal
+
+@source:dataeast/exprraid.cpp
+// PSArcade stock hardware batch 31
+exprraid
+exprraidi
+exprraidu
+wexpress
+wexpressb1
+wexpressb2
+wexpressb3
+
+@source:dataeast/firetrap.cpp
+// PSArcade stock hardware batch 31
+firetrap
+firetrapa
+firetrapbl
+firetrapj
+
+@source:dataeast/hvysmsh.cpp
+// PSArcade stock hardware batch 31
+hvysmsh
+hvysmsha
+hvysmshj
+
+@source:dataeast/karnov.cpp
+// PSArcade stock hardware batch 31
+chelnov
+chelnovj
+chelnovjbl
+chelnovjbla
+chelnovu
+karnov
+wndrplnt
+
+@source:dataeast/kchamp.cpp
+// PSArcade stock hardware batch 31
+karateda
+karatedo
+kchamp
+kchamp2p
+
+@source:dataeast/kingofb.cpp
+// PSArcade stock hardware batch 31
+kingofb
+kingofbj
+ringking
+ringking2
+ringking3
+ringkingw
+
+@source:dataeast/lemmings.cpp
+// PSArcade stock hardware batch 31
+lemmings
+
+@source:dataeast/liberate.cpp
+// PSArcade stock hardware batch 31
+boomrang
+boomranga
+dualaslt
+kamikcab
+liberate
+liberateb
+prosoccr
+yellowcbb
+yellowcbj
+
+@source:dataeast/madalien.cpp
+// PSArcade stock hardware batch 31
+madalien
+madaliena
+
+@source:dataeast/metlclsh.cpp
+// PSArcade stock hardware batch 31
+metlclsh
+
+@source:dataeast/mirage.cpp
+// PSArcade stock hardware batch 31
+mirage
+
+@source:dataeast/pktgaldx.cpp
+// PSArcade stock hardware batch 31
+pktgaldx
+pktgaldxa
+pktgaldxj
+
+@source:dataeast/shootout.cpp
+// PSArcade stock hardware batch 31
+shootout
+shootoutb
+shootoutj
+
+@source:dataeast/simpl156.cpp
+// PSArcade stock hardware batch 31
+candance
+chainrec
+charlien
+gangonta
+joemacr
+joemacra
+joemacrj
+magdrop
+magdropp
+osman
+prtytime
+
+@source:dataeast/sshangha.cpp
+// PSArcade stock hardware batch 31
+sshangha
+sshanghab
+sshanghaj
+sshanghak
+
+@source:dataeast/stadhero.cpp
+// PSArcade stock hardware batch 31
+stadhero
+
+@source:dataeast/thedeep.cpp
+// PSArcade stock hardware batch 31
+rundeep
+thedeep
+
+@source:dataeast/tryout.cpp
+// PSArcade stock hardware batch 31
+tryout
+
+@source:dataeast/tumbleb.cpp
+// PSArcade stock hardware batch 31
+fncywld
+htchctch
+jumpkids
+magipur
+suprtrio
+wlstar
+wondl96
+
+@source:dgrm/onetwo.cpp
+// PSArcade stock hardware batch 31
+onetwo
+onetwoe
+
+@source:dooyong/dooyong.cpp
+// PSArcade stock hardware batch 31
+bluehawk
+bluehawkn
+ddaydoo
+flytiger
+flytigera
+gulfstrm
+gulfstrma
+gulfstrmb
+gulfstrmk
+gulfstrmm
+gundl94
+lastday
+lastdaya
+pollux
+polluxa
+polluxa2
+popbingo
+primella
+rshark
+sadari
+superx
+superxm
+
+@source:dynax/hnayayoi.cpp
+// PSArcade stock hardware batch 31
+hnayayoi
+hnfubuki
+untoucha
+
+@source:dynax/royalmah.cpp
+// PSArcade stock hardware batch 31
+cafetime
+daisyari
+dondenmj
+ippatsu
+jangtaku
+janptr96
+janptrsp
+janyoup2
+jongshin
+majs101b
+makaijan
+mjapinky
+mjderngr
+mjdiplob
+mjifb
+mjifb2
+mjifb3
+mjvegasa
+royalmah
+royalmj
+seljan
+suzume
+tahjong
+tontonb
+
+@source:edevices/stlforce.cpp
+// PSArcade stock hardware batch 31
+stlforce
+twinbrat
+twinbrata
+twinbratb
+
+@source:edevices/twins.cpp
+// PSArcade stock hardware batch 31
+twins
+twinsa
+twinsed1
+twinsed2
+
+@source:eolith/eolith16.cpp
+// PSArcade stock hardware batch 31
+klondkp
+
+@source:excellent/aquarium.cpp
+// PSArcade stock hardware batch 31
+aquarium
+aquariumj
+
+@source:excellent/d9final.cpp
+// PSArcade stock hardware batch 31
+d9final
+rpanic
+
+@source:excellent/lastbank.cpp
+// PSArcade stock hardware batch 31
+lastbank
+
+@source:exidy/exidy440.cpp
+// PSArcade stock hardware batch 31
+catch22
+cheyenne
+chiller
+claypign
+combat
+cracksht
+crossbow
+hitnmiss
+hitnmiss2
+showdown
+topsecex
+whodunit
+whodunit8
+yukon
+yukon1
+
+@source:exidy/starfire.cpp
+// PSArcade stock hardware batch 31
+fireone
+starfir2
+starfire
+starfirea
+
+@source:exidy/victory.cpp
+// PSArcade stock hardware batch 31
+victorba
+victory
+
+@source:f32/crospang.cpp
+// PSArcade stock hardware batch 31
+bestri
+bestria
+crospang
+heuksun
+pitapat
+pitapata
+
+@source:f32/f-32.cpp
+// PSArcade stock hardware batch 31
+mosaicf2
+
+@source:f32/silvmil.cpp
+// PSArcade stock hardware batch 31
+puzzlove
+puzzlovek
+silvmil
+
+@source:funtech/funtech_z80.cpp
+// PSArcade stock hardware batch 31
+fts2in1
+
+@source:funworld/snookr10.cpp
+// PSArcade stock hardware batch 31
+apple10
+crystalc
+crystalca
+snookr10
+
+@source:gaelco/blmbycar.cpp
+// PSArcade stock hardware batch 31
+blmbycar
+blmbycaru
+
+@source:gaelco/gaelco.cpp
+// PSArcade stock hardware batch 31
+lastkm
+maniacsp
+squash
+
+@source:gaelco/mastboyo.cpp
+// PSArcade stock hardware batch 31
+mastboyo
+mastboyoa
+mastboyob
+mastboyoc
+
+@source:gaelco/splash.cpp
+// PSArcade stock hardware batch 31
+roldfrog
+roldfroga
+
+@source:gaelco/xorworld.cpp
+// PSArcade stock hardware batch 31
+xorworld
+
+@source:galaxian/dambustr.cpp
+// PSArcade stock hardware batch 31
+dambustr
+dambustra
+dambustruk
+
+@source:galaxian/fastfred.cpp
+// PSArcade stock hardware batch 31
+boggy84
+boggy84b
+fastfred
+flyboy
+flyboyb
+imago
+imagoa
+jumpcoas
+jumpcoasa
+jumpcoast
+redrobin
+
+@source:galaxian/scobra.cpp
+// PSArcade stock hardware batch 31
+aponow
+billiard
+darkplnt
+hustler
+hustlerb
+hustlerb2
+hustlerb4
+hustlerb5
+hustlerd
+minefld
+minefldfe
+rescue
+rescueb
+stratgys
+stratgyx
+strongx
+tazmani2
+tazmani3
+
+@source:gametron/gatron.cpp
+// PSArcade stock hardware batch 31
+bingo
+poker41
+pulltabs
+
+@source:gottlieb/exterm.cpp
+// PSArcade stock hardware batch 31
+exterm
+
+@source:ice/lethalj.cpp
+// PSArcade stock hardware batch 31
+eggventr
+eggventr1
+eggventr2
+eggventr7
+eggventr8
+eggventra
+eggventrd
+lethalj
+
+@source:igs/dunhuang.cpp
+// PSArcade stock hardware batch 31
+dunhuang
+
+@source:igs/goldstar.cpp
+// PSArcade stock hardware batch 31
+cmaster
+cmasterb
+cmasterc
+cmasterd
+cmastere
+cmasterf
+cmasterg
+cmasterh
+cmasteri
+cmasterj
+cmasterk
+cmezspin
+cmfun
+cmv4
+lucky8
+lucky8b
+lucky8c
+lucky8d
+lucky8f
+lucky8g
+lucky8h
+match98
+nc96
+nc96a
+nc96b
+nc96c
+nc96d
+nc96e
+nc96f
+nc96j
+nc96k
+nc96l
+nc96txt
+nfb96
+nfb96a
+nfb96b
+nfb96c
+nfb96d
+nfb96e
+nfb96f
+nfb96g
+nfb96h
+nfb96i
+nfb96j
+nfb96k
+nfb96l
+nfb96m
+nfb96se
+nfb96txt
+pokonl97
+roypok96
+roypok96a
+roypok96b
+schery97
+schery97a
+skill98
+tonypok
+
+@source:igs/igs009.cpp
+// PSArcade stock hardware batch 31
+gp98
+
+@source:igs/igspoker.cpp
+// PSArcade stock hardware batch 31
+chleague
+number10
+
+@source:igs/iqblock.cpp
+// PSArcade stock hardware batch 31
+grndtour
+iqblock
+
+@source:irem/m107.cpp
+// PSArcade stock hardware batch 31
+airass
+dsoccr94
+dsoccr94k
+firebarr
+
+@source:irem/m57.cpp
+// PSArcade stock hardware batch 31
+newtangl
+troangel
+
+@source:irem/m58.cpp
+// PSArcade stock hardware batch 31
+10yard
+10yard85
+10yardj
+vs10yard
+vs10yardj
+vs10yardu
+
+@source:irem/m63.cpp
+// PSArcade stock hardware batch 31
+atomboy
+atomboya
+fghtbskt
+wilytowr
+
+@source:irem/m72.cpp
+// PSArcade stock hardware batch 31
+airduel
+airdueljm72
+airduelm72
+airduelu
+bchopper
+cosmccop
+dbreed
+dbreedjm72
+dkgensan
+dkgensanm82
+gallop
+hharry
+hharryb
+hharryu
+imgfight
+imgfightj
+imgfightjb
+kengo
+kengoj
+loht
+lohtb2
+lohtb3
+lohtj
+ltswords
+mrheli
+rtype
+rtype2
+rtype2j
+rtype2jc
+rtypeb
+rtypej
+rtypejp
+rtypeu
+xmultipl
+xmultiplm72
+
+@source:irem/m90.cpp
+// PSArcade stock hardware batch 31
+atompunk
+bbmanw
+bbmanwj
+bbmanwja
+bombrman
+dicegame
+dynablst
+dynablstb
+dynablstb2
+dynablstb3
+gussun
+hasamu
+matchit2
+newapunk
+quizf1
+riskchal
+shisen2
+
+@source:irem/travrusa.cpp
+// PSArcade stock hardware batch 31
+motorace
+mototour
+travrusa
+travrusab
+travrusab2
+
+@source:irem/vigilant.cpp
+// PSArcade stock hardware batch 31
+vigilant
+vigilanta
+vigilantb
+vigilantbl
+vigilantc
+vigilantd
+vigilantg
+vigilanto
+
+@source:itech/capbowl.cpp
+// PSArcade stock hardware batch 31
+bowlrama
+capbowl
+capbowl2
+capbowl3
+capbowl4
+clbowl
+
+@source:itech/itech32.cpp
+// PSArcade stock hardware batch 31
+gt2k
+gt2kp100
+gt2ks100
+gt2kt500
+gt3d
+gt3dl19
+gt3dl191
+gt3dl192
+gt3ds192
+gt3dt211
+gt3dt231
+gt3dv14
+gt3dv15
+gt3dv16
+gt3dv17
+gt3dv18
+gt97
+gt97s121
+gt97t240
+gt97t243
+gt97v120
+gt97v121
+gt97v122
+gt98
+gt98c100
+gt98s100
+gt98t302
+gt98t303
+gt98v100
+gt99
+gt99s100
+gt99t400
+gtclassc
+gtclasscp
+gtclasscs
+gtdiamond
+gtroyal
+gtsupreme
+hardyard
+hardyard10
+hardyard11
+hotmemry
+hotmemry11
+pairs
+pairsa
+pairsred
+pubball
+sftm
+sftm110
+sftm111
+sftmj112
+sftmj114
+shufshot
+shufshot135
+shufshot137
+shufshot138
+shufshot139
+timekill
+timekill100
+timekill120
+timekill121
+timekill121a
+timekill131
+timekill132i
+wcbowl
+wcbowl10
+wcbowl11
+wcbowl12
+wcbowl13
+wcbowl130
+wcbowl13j
+wcbowl14
+wcbowl140
+wcbowl15
+wcbowl16
+wcbowl161
+wcbowl165
+wcbowldx
+
+@source:jaleco/blueprnt.cpp
+// PSArcade stock hardware batch 31
+blueprnt
+blueprntj
+saturnzi
+
+@source:jaleco/citycon.cpp
+// PSArcade stock hardware batch 31
+citycon
+citycona
+cruisin
+
+@source:jaleco/momoko.cpp
+// PSArcade stock hardware batch 31
+momoko
+momokob
+momokoe
+
+@source:jaleco/psychic5.cpp
+// PSArcade stock hardware batch 31
+psychic5
+
+@source:jaleco/skyfox.cpp
+// PSArcade stock hardware batch 31
+exerizer
+exerizerb
+skyfox
+
+@source:jaleco/tetrisp2.cpp
+// PSArcade stock hardware batch 31
+rockn
+rockn2
+rockn3
+rockn4
+rockna
+tetrisp2
+tetrisp2a
+tetrisp2j
+tetrisp2ja
+
+@source:jpm/jpmimpct.cpp
+// PSArcade stock hardware batch 31
+coronatn
+coronatnd
+scrabble
+scrabbled
+tqst
+tqstp
+trivialp
+trivialpd
+trivialpo
+
+@source:jpm/jpmsys5.cpp
+// PSArcade stock hardware batch 31
+monoplcl
+monoplcld
+monopldx
+monopldxd
+monopoly
+monopoly3
+monopoly4
+monopolyd
+
+@source:kaneko/djboy.cpp
+// PSArcade stock hardware batch 31
+djboy
+djboyj
+djboyja
+djboyu
+djboyua
+
+@source:kaneko/expro02.cpp
+// PSArcade stock hardware batch 31
+fantsia2
+fantsia2a
+fantsia2n
+fantsy95
+galsnew
+galsnewj
+galsnewk
+galsnewt
+galsnewu
+hotnight
+missmw96
+missw96
+missw96a
+missw96b
+missw96c
+newfant
+newfanta
+smissw
+supmodel
+supmodl2
+wownfant
+
+@source:kaneko/galpanic.cpp
+// PSArcade stock hardware batch 31
+galpanic
+galpanica
+galpanicb
+galpanicc
+
+@source:kaneko/hvyunit.cpp
+// PSArcade stock hardware batch 31
+hvyunit
+hvyunitj
+hvyunitjo
+hvyunitu
+
+@source:kaneko/sandscrp.cpp
+// PSArcade stock hardware batch 31
+sandscrp
+sandscrpa
+sandscrpb
+
+@source:konami/88games.cpp
+// PSArcade stock hardware batch 31
+88games
+hypsptsp
+konami88
+
+@source:konami/ajax.cpp
+// PSArcade stock hardware batch 31
+ajax
+ajaxj
+typhoon
+
+@source:konami/aliens.cpp
+// PSArcade stock hardware batch 31
+aliens
+aliens2
+aliens3
+aliens4
+aliensa
+aliensj
+aliensj2
+aliensu
+
+@source:konami/battlnts.cpp
+// PSArcade stock hardware batch 31
+battlnts
+battlntsa
+battlntsj
+rackemup
+thehustl
+thehustlj
+
+@source:konami/bladestl.cpp
+// PSArcade stock hardware batch 31
+bladestl
+bladestle
+bladestll
+
+@source:konami/bottom9.cpp
+// PSArcade stock hardware batch 31
+bottom9
+bottom9n
+mstadium
+
+@source:konami/circusc.cpp
+// PSArcade stock hardware batch 31
+circusc
+circusc2
+circusc3
+circusc4
+circuscc
+circusce
+
+@source:konami/crimfght.cpp
+// PSArcade stock hardware batch 31
+crimfght
+crimfghtj
+crimfghtu
+
+@source:konami/ddribble.cpp
+// PSArcade stock hardware batch 31
+ddribble
+ddribblep
+
+@source:konami/fastlane.cpp
+// PSArcade stock hardware batch 31
+fastlane
+
+@source:konami/finalizr.cpp
+// PSArcade stock hardware batch 31
+finalizr
+finalizra
+
+@source:konami/gberet.cpp
+// PSArcade stock hardware batch 31
+gberet
+mrgoemon
+rushatck
+
+@source:konami/hcastle.cpp
+// PSArcade stock hardware batch 31
+akumajou
+akumajoun
+hcastle
+hcastlee
+hcastlek
+
+@source:konami/hexion.cpp
+// PSArcade stock hardware batch 31
+hexion
+hexionb
+
+@source:konami/ironhors.cpp
+// PSArcade stock hardware batch 31
+dairesya
+ironhors
+ironhorsh
+
+@source:konami/jackal.cpp
+// PSArcade stock hardware batch 31
+jackal
+jackalj
+topgunbl
+topgunr
+
+@source:konami/jailbrek.cpp
+// PSArcade stock hardware batch 31
+jailbrek
+jailbrekb
+manhatan
+
+@source:konami/junofrst.cpp
+// PSArcade stock hardware batch 31
+junofrst
+junofrstg
+
+@source:konami/konmedal.cpp
+// PSArcade stock hardware batch 31
+fuusenpn
+mariorou
+shuriboy
+tsukande
+tsupenta
+
+@source:konami/labyrunr.cpp
+// PSArcade stock hardware batch 31
+labyrunr
+labyrunrk
+tricktrp
+
+@source:konami/mainevt.cpp
+// PSArcade stock hardware batch 31
+mainevt
+mainevt2p
+mainevto
+ringohja
+
+@source:konami/megazone.cpp
+// PSArcade stock hardware batch 31
+megazone
+megazonea
+megazoneb
+megazoneh
+megazonei
+megazonej
+
+@source:konami/mikie.cpp
+// PSArcade stock hardware batch 31
+mikie
+mikiehs
+mikiej
+mikiek
+
+@source:konami/mogura.cpp
+// PSArcade stock hardware batch 31
+mogura
+
+@source:konami/pandoras.cpp
+// PSArcade stock hardware batch 31
+pandoras
+
+@source:konami/parodius.cpp
+// PSArcade stock hardware batch 31
+parodius
+parodiusa
+parodiuse
+parodiusj
+
+@source:konami/pingpong.cpp
+// PSArcade stock hardware batch 31
+merlinmm
+pingpong
+
+@source:konami/rockrage.cpp
+// PSArcade stock hardware batch 31
+rockrage
+rockragea
+rockragej
+
+@source:konami/rollerg.cpp
+// PSArcade stock hardware batch 31
+rollerg
+rollergj
+
+@source:konami/sbasketb.cpp
+// PSArcade stock hardware batch 31
+sbasketb
+sbaskete
+sbasketg
+sbasketh
+
+@source:konami/scotrsht.cpp
+// PSArcade stock hardware batch 31
+scotrsht
+
+@source:konami/simpsons.cpp
+// PSArcade stock hardware batch 31
+simpsons
+simpsons2p
+simpsons2p2
+simpsons2p3
+simpsons2pa
+simpsons2pj
+simpsons4pa
+simpsons4pe
+simpsons4pe2
+
+@source:konami/spy.cpp
+// PSArcade stock hardware batch 31
+spy
+spyu
+
+@source:konami/surpratk.cpp
+// PSArcade stock hardware batch 31
+suratk
+suratka
+suratkj
+
+@source:konami/thunderx.cpp
+// PSArcade stock hardware batch 31
+crazycop
+gbusters
+gbustersa
+scontra
+scontraa
+scontraj
+thunderx
+thunderxa
+thunderxb
+thunderxj
+
+@source:konami/tmnt.cpp
+// PSArcade stock hardware batch 31
+cuebrick
+mia
+mia2
+tmht
+tmht2p
+tmht2pa
+tmhta
+tmhtb
+tmnt
+tmnt2pj
+tmnt2po
+tmnta
+tmntj
+tmntu
+tmntua
+tmntub
+tmntuc
+
+@source:konami/tp84.cpp
+// PSArcade stock hardware batch 31
+tp84
+tp84a
+tp84b
+
+@source:konami/ultraman.cpp
+// PSArcade stock hardware batch 31
+ultraman
+
+@source:konami/vendetta.cpp
+// PSArcade stock hardware batch 31
+esckids
+esckidsj
+
+@source:konami/wecleman.cpp
+// PSArcade stock hardware batch 31
+hotchase
+hotchasea
+wecleman
+weclemana
+weclemanb
+weclemanc
+
+@source:meadows/meadows.cpp
+// PSArcade stock hardware batch 31
+deadeye
+
+@source:merit/merit.cpp
+// PSArcade stock hardware batch 31
+bigappg
+casino5
+casino5a
+casino5b
+iowapp
+mroundup
+trvwz3
+trvwz3a
+trvwz3b
+trvwz3v
+
+@source:metro/hyprduel.cpp
+// PSArcade stock hardware batch 31
+hyprduel
+hyprduel2
+magerror
+
+@source:metro/metro.cpp
+// PSArcade stock hardware batch 31
+balcube
+bangball
+batlbubl
+dharma
+dharmag
+dharmaj
+dharmak
+dokyusei
+dokyusp
+gakusai2
+gunmast
+karatour
+karatourj
+lastfort
+lastforte
+lastfortea
+lastfortg
+lastfortj
+lastfortk
+mouja
+pangpoms
+pangpomsm
+pangpomsn
+poitto
+pururun
+pururuna
+skyalert
+vmetal
+vmetaln
+
+@source:midcoin/wallc.cpp
+// PSArcade stock hardware batch 31
+wallc
+wallca
+
+@source:misc/4enraya.cpp
+// PSArcade stock hardware batch 31
+4enraya
+4enrayaa
+
+@source:misc/amspdwy.cpp
+// PSArcade stock hardware batch 31
+amspdwy
+amspdwya
+
+@source:misc/artmagic.cpp
+// PSArcade stock hardware batch 31
+cheesech
+stonebal
+stonebal2
+stonebal2o
+ultennis
+ultennisj
+
+@source:misc/attckufo.cpp
+// PSArcade stock hardware batch 31
+attckufo
+
+@source:misc/cocoloco.cpp
+// PSArcade stock hardware batch 31
+cocoloco
+cocolocoa
+cocolocob
+
+@source:misc/coinmstr.cpp
+// PSArcade stock hardware batch 31
+jpcoin
+jpcoin2
+jpjcoin
+
+@source:misc/coolpool.cpp
+// PSArcade stock hardware batch 31
+9ballsht
+9ballsht2
+9ballsht3
+9ballshtc
+amerdart
+amerdart2
+amerdart3
+coolpool
+
+@source:misc/corona.cpp
+// PSArcade stock hardware batch 31
+luckyrlt
+re800ea
+re800v1
+winner81b
+winner82
+
+@source:misc/dcheese.cpp
+// PSArcade stock hardware batch 31
+cecmatch
+dcheese
+fredmem
+fredmemc
+fredmemj
+fredmemuk
+fredmemus
+fredmesp
+lottof2
+
+@source:misc/dfruit.cpp
+// PSArcade stock hardware batch 31
+dfruit
+gemcrush
+
+@source:misc/dominob.cpp
+// PSArcade stock hardware batch 31
+dominob
+dominobv2
+
+@source:misc/dreamwld.cpp
+// PSArcade stock hardware batch 31
+dreamwld
+
+@source:misc/enigma2.cpp
+// PSArcade stock hardware batch 31
+enigma2
+
+@source:misc/epos.cpp
+// PSArcade stock hardware batch 31
+beastf
+dealer
+eeekk
+igmo
+megadon
+revngr84
+suprglob
+theglob
+theglob2
+theglob3
+
+@source:misc/esd16.cpp
+// PSArcade stock hardware batch 31
+deluxe4u
+deluxe5
+deluxe5a
+deluxe5b
+hedpanic
+hedpanica
+hedpanicf
+hedpanico
+jumppop
+jumppope
+mchampdx
+mchampdxa
+mchampdxb
+swatpolc
+tangtang
+
+@source:misc/esripsys.cpp
+// PSArcade stock hardware batch 31
+turbosub
+turbosubb8
+turbosubc5
+turbosubc5s
+turbosubc6
+turbosubc7
+turbosubc8
+
+@source:misc/ettrivia.cpp
+// PSArcade stock hardware batch 31
+promutrv
+promutrva
+promutrvb
+promutrvc
+
+@source:misc/fortecar.cpp
+// PSArcade stock hardware batch 31
+fortecrd
+fortecrde
+
+@source:misc/freekick.cpp
+// PSArcade stock hardware batch 31
+freekick
+freekicka
+freekickb2
+freekickb3
+gigas
+gigasb
+gigasm2
+gigasm2b
+omega
+omegaa
+pbillrd
+pbillrdbl
+pbillrds
+pbillrdsa
+
+@source:misc/galaxi.cpp
+// PSArcade stock hardware batch 31
+galaxi
+lastfour
+magjoker
+
+@source:misc/gluck2.cpp
+// PSArcade stock hardware batch 31
+gluck2
+
+@source:misc/goldnpkr.cpp
+// PSArcade stock hardware batch 31
+bonuspkr
+brasil86
+brasil87
+brasil89
+brasil89a
+brasil93
+bsuerte
+bsuertea
+bsuerteb
+bsuertec
+bsuerted
+bsuertee
+bsuertef
+bsuerteg
+bsuerteh
+bsuertei
+bsuertej
+bsuertek
+bsuertel
+bsuertem
+bsuerten
+bsuerteo
+bsuertep
+bsuerteq
+bsuerter
+bsuertes
+bsuertet
+bsuerteu
+bsuertev
+caspoker
+caspokera
+goldnpkb
+goldnpke
+goldnpkf
+goldnpkr
+goodluck
+pmpoker
+poker91
+pokermon
+silverga
+sloco93
+sloco93a
+witchcrd
+witchcrda
+witchcrdb
+witchcrdc
+witchcrdd
+witchcrde
+witchcrdh
+witchcrdi
+witchgme
+
+@source:misc/good.cpp
+// PSArcade stock hardware batch 31
+good
+
+@source:misc/gotcha.cpp
+// PSArcade stock hardware batch 31
+gotcha
+ppchamp
+ppchampa
+
+@source:misc/gumbo.cpp
+// PSArcade stock hardware batch 31
+dblpoint
+dblpointd
+gumbo
+msbingo
+mspuzzle
+mspuzzlea
+mspuzzleg
+
+@source:misc/gunpey.cpp
+// PSArcade stock hardware batch 31
+gunpey
+
+@source:misc/highvdeo.cpp
+// PSArcade stock hardware batch 31
+brasil
+cfever1k
+cfever40
+cfever50
+cfever51
+cfever61
+ciclone
+fashion
+galeone
+girotutt
+newmcard
+nyjoker
+record
+tour4000
+tour4010
+
+@source:misc/homedata.cpp
+// PSArcade stock hardware batch 31
+lastapos
+lemnangl
+mhgaiden
+mjclinic
+mjclinica
+mjhokite
+mjjoship
+mjkinjas
+mjkojink
+mjprivat
+mjyougo
+reikaids
+vitaminc
+
+@source:misc/hotchili.cpp
+// PSArcade stock hardware batch 31
+hotchili
+
+@source:misc/limenko.cpp
+// PSArcade stock hardware batch 31
+spotty
+
+@source:misc/ltcasino.cpp
+// PSArcade stock hardware batch 31
+ltcasino
+mv4in1
+
+@source:misc/magic10.cpp
+// PSArcade stock hardware batch 31
+magic10
+magic10a
+magic10b
+sgsafari
+
+@source:misc/meyc8088.cpp
+// PSArcade stock hardware batch 31
+gldarrow
+
+@source:misc/miniboy7.cpp
+// PSArcade stock hardware batch 31
+miniboy7
+miniboy7a
+
+@source:misc/mjsenpu.cpp
+// PSArcade stock hardware batch 31
+mjsenpu
+
+@source:misc/mosaic.cpp
+// PSArcade stock hardware batch 31
+mosaic
+mosaica
+
+@source:misc/norautp.cpp
+// PSArcade stock hardware batch 31
+cdrawpkr
+cgip23b
+cgip30b
+cgip30cs
+ndxron10
+norautjp
+norautp
+norautrh
+
+@source:misc/oneshot.cpp
+// PSArcade stock hardware batch 31
+komocomo
+maddonna
+
+@source:misc/pass.cpp
+// PSArcade stock hardware batch 31
+pass
+
+@source:misc/pkscram.cpp
+// PSArcade stock hardware batch 31
+pkscram
+
+@source:misc/policetr.cpp
+// PSArcade stock hardware batch 31
+policetr
+policetr10
+policetr11
+policetr13
+policetr13a
+policetr13b
+sshooter
+sshooter11
+sshooter12
+sshooter17
+
+@source:misc/quizo.cpp
+// PSArcade stock hardware batch 31
+quizo
+quizoa
+
+@source:misc/re900.cpp
+// PSArcade stock hardware batch 31
+bs94
+re900
+
+@source:misc/shangkid.cpp
+// PSArcade stock hardware batch 31
+chinhero
+chinhero2
+chinhero3
+chinherot
+dynamski
+hiryuken
+shangkid
+
+@source:misc/skyarmy.cpp
+// PSArcade stock hardware batch 31
+skyarmy
+
+@source:misc/smsmcorp.cpp
+// PSArcade stock hardware batch 31
+secondch
+sms4in1
+sms4in1a
+sureshot
+
+@source:misc/statriv2.cpp
+// PSArcade stock hardware batch 31
+bigcsino
+funcsino
+hangman
+sextriv
+statriv4
+supertr3
+
+@source:misc/tapatune.cpp
+// PSArcade stock hardware batch 31
+tapatune
+
+@source:misc/tickee.cpp
+// PSArcade stock hardware batch 31
+ghoshunt
+maletmad
+mouseatk
+rapidfir
+rapidfira
+rapidfire
+tickee
+tutstomb
+
+@source:misc/tvg01.cpp
+// PSArcade stock hardware batch 31
+theboat
+
+@source:misc/umipoker.cpp
+// PSArcade stock hardware batch 31
+saiyukip
+
+@source:misc/usgames.cpp
+// PSArcade stock hardware batch 31
+superten
+usg182
+usg185
+usg187c
+usg32
+usg82
+usg83x
+usgames
+
+@source:msx/forte2.cpp
+// PSArcade stock hardware batch 31
+pesadelo
+
+@source:msx/pengadvb.cpp
+// PSArcade stock hardware batch 31
+pengadvb
+pengadvb2
+
+@source:msx/sangho.cpp
+// PSArcade stock hardware batch 31
+sexyboom
+sprpuzzle
+
+@source:msx/sfkick.cpp
+// PSArcade stock hardware batch 31
+sfkick
+spinkick
+
+@source:namco/30test.cpp
+// PSArcade stock hardware batch 31
+30test
+
+@source:namco/baraduke.cpp
+// PSArcade stock hardware batch 31
+aliensec
+baraduke
+metrocrs
+metrocrsa
+
+@source:namco/namconb1.cpp
+// PSArcade stock hardware batch 31
+gslgr94j
+gslgr94u
+gslugrsj
+gunbuletj
+gunbuletw
+machbrkr
+machbrkrj
+nebulray
+nebulrayj
+nebulrayp
+outfxies
+outfxiesa
+outfxiesj
+outfxiesja
+ptblank
+ptblanka
+sws95
+sws96
+sws97
+vshoot
+
+@source:namco/namcos1.cpp
+// PSArcade stock hardware batch 31
+bakutotu
+berabohm
+berabohmb
+blastoff
+blazer
+boxyboy
+boxyboya
+dangseed
+dspirit
+dspirit1
+dspirit2
+faceoff
+galaga88
+galaga88a
+galaga88j
+mmaze
+mmaze2
+pacmania
+pacmaniaj
+pacmaniao
+pistoldm
+quester
+questers
+rompers
+romperso
+shadowld
+soukobdx
+splatter
+splatter2
+splatterj
+tankfrce
+tankfrce4
+tankfrcej
+wldcourt
+ws
+ws89
+ws90
+youkaidk1
+youkaidk2
+
+@source:namco/skykid.cpp
+// PSArcade stock hardware batch 31
+drgnbstr
+skykid
+skykidd
+skykido
+skykids
+
+@source:namco/tceptor.cpp
+// PSArcade stock hardware batch 31
+tceptor
+tceptor2
+
+@source:namco/toypop.cpp
+// PSArcade stock hardware batch 31
+liblrabl
+toypop
+
+@source:namco/warpwarp.cpp
+// PSArcade stock hardware batch 31
+bombbee
+cutieq
+geebee
+geebeea
+geebeeb
+geebeeg
+kaitei
+kaitein
+warpwarp
+warpwarpr
+warpwarpr2
+
+@source:nasco/crgolf.cpp
+// PSArcade stock hardware batch 31
+crgolf
+crgolfa
+crgolfb
+crgolfbt
+crgolfc
+crgolfhi
+
+@source:nasco/himesiki.cpp
+// PSArcade stock hardware batch 31
+androidp
+himesiki
+
+@source:nichibutsu/armedf.cpp
+// PSArcade stock hardware batch 31
+armedf
+armedff
+cclimbr2
+cclimbr2a
+kozure
+legion
+legionj
+legionj2
+legionjb
+legionjb2
+terraf
+terrafb
+terrafj
+terrafjb
+terrafu
+terrafua
+
+@source:nichibutsu/dacholer.cpp
+// PSArcade stock hardware batch 31
+dacholer
+itaten
+kickboy
+
+@source:nichibutsu/galivan.cpp
+// PSArcade stock hardware batch 31
+dangar
+dangara
+dangarb
+dangarbt
+dangarj
+galivan
+galivan2
+galivan3
+
+@source:nichibutsu/gomoku.cpp
+// PSArcade stock hardware batch 31
+gomoku
+
+@source:nichibutsu/hyhoo.cpp
+// PSArcade stock hardware batch 31
+hyhoo
+hyhoo2
+
+@source:nichibutsu/jangou.cpp
+// PSArcade stock hardware batch 31
+cntrygrl
+cntrygrla
+fruitbun
+jangou
+jngolady
+luckygrl
+macha
+roylcrdn
+roylcrdna
+
+@source:nichibutsu/magmax.cpp
+// PSArcade stock hardware batch 31
+magmax
+magmaxa
+
+@source:nichibutsu/nbmj8688.cpp
+// PSArcade stock hardware batch 31
+apparel
+bijokkog
+bijokkoy
+citylove
+crystal2
+crystalg
+housemn2
+housemnq
+idhimitu
+iemoto
+iemotom
+kaguya
+kaguya2
+kaguya2f
+kanatuen
+korinai
+korinaim
+kyuhito
+livegal
+mcitylov
+mjgaiden
+mjsikakb
+mjsikakc
+mjsikakd
+mjsikaku
+mmsikaku
+ojousan
+ojousanm
+orangec
+orangeci
+otonano
+ryuuha
+secolove
+seiha
+seiham
+swinggal
+vipclub
+
+@source:nichibutsu/nbmj8891.cpp
+// PSArcade stock hardware batch 31
+abunai
+bananadr
+chinmoku
+club90s
+club90sa
+gionbana
+hanamomb
+hanamomo
+hanaoji
+hanaojia
+lovehous
+maiko
+mgion
+mgmen89
+mjfocus
+mjfocusm
+mjnanpaa
+mjnanpas
+mjnanpau
+mladyhtr
+mmaiko
+msjiken
+omotesnd
+pairsnb
+pairsten
+peepshow
+scandal
+scandalm
+telmahjn
+
+@source:nichibutsu/nbmj8900.cpp
+// PSArcade stock hardware batch 31
+togenkyo
+
+@source:nichibutsu/nbmj8991.cpp
+// PSArcade stock hardware batch 31
+finalbny
+galkaika
+galkoku
+hyouban
+ladymakr
+mcontest
+mjgottub
+mjlstory
+ntopstar
+pstadium
+qmhayaku
+tokimbsj
+tokyogal
+triplew1
+triplew2
+uchuuai
+vanilla
+
+@source:nichibutsu/nbmj9195.cpp
+// PSArcade stock hardware batch 31
+bakuhatu
+cmehyou
+gal10ren
+imekura
+janbari
+jituroku
+koinomp
+mjanbari
+mjegolf
+mjgottsu
+mjkoiura
+mjlaman
+mjuraden
+mkeibaou
+mkoiuraa
+mmehyou
+mscoutm
+ngpgal
+otatidai
+pachiten
+patimono
+psailor1
+psailor2
+renaiclb
+sailorwa
+sailorwr
+sailorws
+ultramhm
+wcatcher
+yosimotm
+yosimoto
+
+@source:nichibutsu/nyanpai.cpp
+// PSArcade stock hardware batch 31
+4psimasy
+mhhonban
+musobana
+
+@source:nichibutsu/pastelg.cpp
+// PSArcade stock hardware batch 31
+galds
+pastelg
+threeds
+threedsa
+
+@source:nichibutsu/seicross.cpp
+// PSArcade stock hardware batch 31
+friskyt
+friskyta
+friskytb
+radrad
+sectrzont
+seicross
+
+@source:nichibutsu/wiping.cpp
+// PSArcade stock hardware batch 31
+rugrats
+wiping
+
+@source:nintendo/multigam.cpp
+// PSArcade stock hardware batch 31
+multigam
+multigm2
+multigm3
+multigmb
+multigmt
+sgmt1
+supergm3
+
+@source:nintendo/n8080.cpp
+// PSArcade stock hardware batch 31
+bandido
+highsplt
+highsplta
+highspltb
+sheriff
+spacefev
+spacefevo
+spacefevo2
+spacelnc
+westgun2
+
+@source:nintendo/punchout.cpp
+// PSArcade stock hardware batch 31
+armwrest
+punchita
+punchout
+punchouta
+punchoutj
+spnchout
+spnchouta
+spnchoutj
+
+@source:nmk/cultures.cpp
+// PSArcade stock hardware batch 31
+cultures
+
+@source:nmk/macrossp.cpp
+// PSArcade stock hardware batch 31
+macrossp
+
+@source:nmk/quizdna.cpp
+// PSArcade stock hardware batch 31
+gakupara
+gekiretu
+quizdna
+
+@source:nmk/quizpani.cpp
+// PSArcade stock hardware batch 31
+quizpani
+
+@source:omori/popper.cpp
+// PSArcade stock hardware batch 31
+popper
+
+@source:orca/espial.cpp
+// PSArcade stock hardware batch 31
+espial
+espialj
+espialn
+espialu
+netwars
+
+@source:orca/funkybee.cpp
+// PSArcade stock hardware batch 31
+funkybee
+funkybeeb
+skylancr
+skylancre
+
+@source:orca/marineb.cpp
+// PSArcade stock hardware batch 31
+bcruzm12
+changes
+changesa
+hoccer
+hoccer2
+hopprobo
+looper
+marineb
+springer
+wanted
+
+@source:orca/sub.cpp
+// PSArcade stock hardware batch 31
+sub
+
+@source:orca/vastar.cpp
+// PSArcade stock hardware batch 31
+pprobe
+vastar
+vastar2
+vastar3
+vastar4
+
+@source:orca/zodiack.cpp
+// PSArcade stock hardware batch 31
+bounty
+percuss
+
+@source:pacific/mrflea.cpp
+// PSArcade stock hardware batch 31
+mrflea
+
+@source:phoenix/naughtyb.cpp
+// PSArcade stock hardware batch 31
+naughtyb
+naughtyba
+naughtybb
+naughtybc
+popflame
+popflamea
+popflameb
+popflamen
+trvgns
+trvmstr
+trvmstra
+trvmstrb
+trvmstrc
+trvmstrd
+
+@source:playmark/drtomy.cpp
+// PSArcade stock hardware batch 31
+drtomy
+
+@source:playmark/playmark.cpp
+// PSArcade stock hardware batch 31
+bigtwin
+bigtwinb
+excelsr
+excelsra
+hrdtimes
+hrdtimesa
+
+@source:playmark/sderby.cpp
+// PSArcade stock hardware batch 31
+luckboom
+sderby
+sderbya
+spacewin
+
+@source:promat/1945kiii.cpp
+// PSArcade stock hardware batch 31
+1945kiii
+1945kiiin
+1945kiiio
+flagrall
+slspirit
+
+@source:promat/3x3puzzl.cpp
+// PSArcade stock hardware batch 31
+3x3puzzl
+3x3puzzla
+
+@source:promat/gstream.cpp
+// PSArcade stock hardware batch 31
+gstream
+
+@source:psikyo/psikyo4.cpp
+// PSArcade stock hardware batch 31
+hgkairak
+hotdebut
+hotgm4ev
+hotgmck
+hotgmck3
+hotgmcki
+loderndf
+loderndfa
+
+@source:ramtek/hitme.cpp
+// PSArcade stock hardware batch 31
+hitme
+hitme1
+mirco21
+super21
+
+@source:rare/xtheball.cpp
+// PSArcade stock hardware batch 31
+xtheball
+
+@source:sanritsu/appoooh.cpp
+// PSArcade stock hardware batch 31
+appoooh
+robowres
+robowresb
+
+@source:sanritsu/chinsan.cpp
+// PSArcade stock hardware batch 31
+chinsan
+mayumi
+
+@source:sanritsu/drmicro.cpp
+// PSArcade stock hardware batch 31
+drmicro
+
+@source:sanritsu/jantotsu.cpp
+// PSArcade stock hardware batch 31
+jantotsu
+
+@source:sanritsu/mrjong.cpp
+// PSArcade stock hardware batch 31
+blkbustr
+crazyblk
+mrjong
+
+@source:sanritsu/sprcros2.cpp
+// PSArcade stock hardware batch 31
+sprcros2
+sprcros2a
+
+@source:sega/angelkds.cpp
+// PSArcade stock hardware batch 31
+angelkds
+spcpostn
+
+@source:sega/calcune.cpp
+// PSArcade stock hardware batch 31
+calcune
+
+@source:sega/deniam.cpp
+// PSArcade stock hardware batch 31
+croquis
+croquisg
+karianx
+logicpr2
+
+@source:sega/megadriv_acbl.cpp
+// PSArcade stock hardware batch 31
+barek2ch
+barek3mb
+barekch
+mk3mdb
+sonic2mb
+srmdb
+ssf2mdb
+
+@source:sega/megadriv_sunmix.cpp
+// PSArcade stock hardware batch 31
+topshoot
+
+@source:sega/segas16a.cpp
+// PSArcade stock hardware batch 31
+afighter
+afightera
+afighterb
+afighterc
+afighterd
+alexkidd
+aliensyn2
+aliensyn5
+aliensynjo
+bodyslam
+fantzone
+fantzone1
+fantzonep
+mjleague
+passsht16a
+sdi
+sdia
+shinobi
+shinobi1
+shinobi1d
+shinobls
+sjryuko1
+tetris
+tetris3
+tetris3d
+tetrisd
+timescan1
+
+@source:sega/segaybd.cpp
+// PSArcade stock hardware batch 31
+gloc
+glocr360
+glocr360j
+glocu
+rchase
+rchasej
+strkfgtr
+strkfgtrj
+
+@source:sega/sg1000a.cpp
+// PSArcade stock hardware batch 31
+chboxing
+chwrestl
+dokidoki
+
+@source:sega/suprloco.cpp
+// PSArcade stock hardware batch 31
+suprloco
+suprlocoo
+
+@source:sega/vicdual.cpp
+// PSArcade stock hardware batch 31
+tranqgun
+
+@source:seibu/airraid.cpp
+// PSArcade stock hardware batch 31
+failgate
+
+@source:seibu/darkmist.cpp
+// PSArcade stock hardware batch 31
+darkmist
+
+@source:seibu/dcon.cpp
+// PSArcade stock hardware batch 31
+dcon
+sdgndmps
+
+@source:seibu/deadang.cpp
+// PSArcade stock hardware batch 31
+deadang
+ghunter
+ghunters
+leadang
+
+@source:seibu/dynduke.cpp
+// PSArcade stock hardware batch 31
+dbldynj
+dbldynu
+dynduke
+dyndukea
+dyndukej
+dyndukeja
+dyndukeu
+
+@source:seibu/feversoc.cpp
+// PSArcade stock hardware batch 31
+feversoc
+
+@source:seibu/kncljoe.cpp
+// PSArcade stock hardware batch 31
+bcrusher
+kncljoe
+kncljoea
+
+@source:seibu/legionna.cpp
+// PSArcade stock hardware batch 31
+denjinmk
+denjinmka
+godzilla
+grainbow
+grainbowk
+heatbrl
+heatbrl2
+heatbrl3
+heatbrle
+heatbrlo
+heatbrlu
+legionna
+legionnaj
+legionnau
+
+@source:seibu/seibuspi.cpp
+// PSArcade stock hardware batch 31
+ejsakura
+ejsakura12
+
+@source:seta/champbwl.cpp
+// PSArcade stock hardware batch 31
+champbwl
+champbwla
+
+@source:seta/downtown.cpp
+// PSArcade stock hardware batch 31
+arbalest
+calibr50
+downtown
+downtown2
+downtownj
+downtownp
+metafox
+tndrcade
+tndrcadej
+twineagl
+usclssic
+
+@source:seta/kiwame.cpp
+// PSArcade stock hardware batch 31
+kiwame
+
+@source:seta/rmhaihai.cpp
+// PSArcade stock hardware batch 31
+rmhaihai
+rmhaihai2
+rmhaihib
+rmhaijin
+rmhaisei
+themj
+themj2
+
+@source:seta/vsmjtria.cpp
+// PSArcade stock hardware batch 31
+vsmjtria
+
+@source:sigma/r2dtank.cpp
+// PSArcade stock hardware batch 31
+r2dtank
+
+@source:sigma/sammymdl.cpp
+// PSArcade stock hardware batch 31
+gocowboy
+
+@source:sigma/sigmab98.cpp
+// PSArcade stock hardware batch 31
+b3rinsya
+gegege
+lufykzku
+pepsiman
+sushimar
+tbeastw2
+ucytokyu
+
+@source:snk/lasso.cpp
+// PSArcade stock hardware batch 31
+chameleo
+lasso
+photof
+pinbo
+pinboa
+pinbos
+wwjgtin
+
+@source:snk/mainsnk.cpp
+// PSArcade stock hardware batch 31
+canvas
+mainsnk
+
+@source:snk/miconkit.cpp
+// PSArcade stock hardware batch 31
+micon2
+smiconk
+
+@source:snk/munchmo.cpp
+// PSArcade stock hardware batch 31
+joyfulr
+mnchmobl
+
+@source:snk/prehisle.cpp
+// PSArcade stock hardware batch 31
+gensitou
+prehisle
+prehisleb
+prehislek
+prehisleu
+
+@source:snk/snk.cpp
+// PSArcade stock hardware batch 31
+alphamis
+arian
+aso
+athena
+athenab
+countryc
+fitegolf
+fitegolfu
+fitegolfua
+fsoccer
+fsoccerb
+fsoccerba
+fsoccerj
+gwar
+gwara
+gwarab
+gwarb
+gwarj
+hal21
+hal21j
+jcross
+jcrossa
+madcrash
+madcrush
+marvins
+psychos
+psychosj
+sathena
+sgladiat
+tdfever
+tdfever2
+tdfever2b
+tdfeverj
+tnk3
+tnk3b
+tnk3j
+vangrd2
+
+@source:snk/snk68.cpp
+// PSArcade stock hardware batch 31
+ikari3
+ikari3j
+ikari3k
+ikari3u
+ikari3w
+pow
+powa
+powj
+searchar
+searcharj
+searcharu
+
+@source:stern/berzerk.cpp
+// PSArcade stock hardware batch 31
+berzerk
+berzerka
+berzerkb
+berzerkf
+berzerkg
+berzerks
+frenzy
+
+@source:success/big10.cpp
+// PSArcade stock hardware batch 31
+big10
+
+@source:success/kurukuru.cpp
+// PSArcade stock hardware batch 31
+kurukuru
+ppj
+
+@source:success/sothello.cpp
+// PSArcade stock hardware batch 31
+sothello
+
+@source:success/tonton.cpp
+// PSArcade stock hardware batch 31
+tonton
+
+@source:suna/go2000.cpp
+// PSArcade stock hardware batch 31
+go2000
+
+@source:suna/suna16.cpp
+// PSArcade stock hardware batch 31
+bestbest
+bssoccer
+bssoccera
+sunaq
+uballoon
+
+@source:suna/suna8.cpp
+// PSArcade stock hardware batch 31
+brickzn
+brickzn11
+brickznv4
+brickznv5
+hardhea2
+hardhea2a
+hardhead
+hardheadb
+pop_hh
+sparkman
+sparkmana
+
+@source:sunelectronics/arabian.cpp
+// PSArcade stock hardware batch 31
+arabian
+arabiana
+
+@source:sunelectronics/ikki.cpp
+// PSArcade stock hardware batch 31
+farmer
+ikki
+
+@source:sunelectronics/kangaroo.cpp
+// PSArcade stock hardware batch 31
+fnkyfish
+
+@source:sunelectronics/markham.cpp
+// PSArcade stock hardware batch 31
+guiness
+markham
+strnskil
+
+@source:sunelectronics/route16.cpp
+// PSArcade stock hardware batch 31
+speakres
+speakresb
+stratvox
+stratvoxa
+stratvoxb
+
+@source:sunelectronics/shangha3.cpp
+// PSArcade stock hardware batch 31
+heberpop
+shangha3
+shangha3j
+shangha3u
+shangha3up
+
+@source:sunelectronics/shanghai.cpp
+// PSArcade stock hardware batch 31
+shangha2
+shangha2a
+
+@source:sunwise/jankenmn.cpp
+// PSArcade stock hardware batch 31
+jankenmn
+
+@source:taito/40love.cpp
+// PSArcade stock hardware batch 31
+fieldday
+undoukai
+
+@source:taito/ashnojoe.cpp
+// PSArcade stock hardware batch 31
+ashnojoe
+scessjoe
+
+@source:taito/bigevglf.cpp
+// PSArcade stock hardware batch 31
+bigevglf
+bigevglfj
+
+@source:taito/chaknpop.cpp
+// PSArcade stock hardware batch 31
+chaknpop
+
+@source:taito/changela.cpp
+// PSArcade stock hardware batch 31
+changela
+
+@source:taito/darius.cpp
+// PSArcade stock hardware batch 31
+darius
+dariuse
+dariusj
+dariuso
+dariusu
+
+@source:taito/exzisus.cpp
+// PSArcade stock hardware batch 31
+exzisus
+
+@source:taito/invqix.cpp
+// PSArcade stock hardware batch 31
+invqix
+
+@source:taito/jollyjgr.cpp
+// PSArcade stock hardware batch 31
+fspiderb
+jollyjgr
+
+@source:taito/mlanding.cpp
+// PSArcade stock hardware batch 31
+mlanding
+mlandingj
+
+@source:taito/qix.cpp
+// PSArcade stock hardware batch 31
+complexx
+elecyoyo
+kram
+qix
+qix2
+qixa
+qixb
+qixo
+sdungeon
+sdungeona
+slither
+slithera
+zookeep
+zookeep2
+zookeep3
+zookeepbl
+
+@source:taito/rbisland.cpp
+// PSArcade stock hardware batch 31
+rbisland
+rbislande
+rbislando
+
+@source:taito/roundup.cpp
+// PSArcade stock hardware batch 31
+desertdn
+dockman
+dockmanb
+fitter
+fitterbl
+funnymou
+intrepid
+intrepid2
+intrepidb
+intrepidb2
+intrepidb3
+machomou
+portman
+portmanj
+roundup
+suprmous
+thehole
+thepit
+thepitj
+thepitu1
+thepitu2
+thepitu3
+ttfitter
+
+@source:taito/slapshot.cpp
+// PSArcade stock hardware batch 31
+slapshot
+slapshotj
+
+@source:taito/sspeedr.cpp
+// PSArcade stock hardware batch 31
+sspeedr
+
+@source:taito/superqix.cpp
+// PSArcade stock hardware batch 31
+hotsmash
+pbillian
+pbillianb
+perestro
+perestrof
+sqix
+sqixb1
+sqixb2
+sqixr0
+sqixr1
+sqixu
+
+@source:taito/taito_h.cpp
+// PSArcade stock hardware batch 31
+dleague
+dleaguej
+gogold
+recordbr
+syvalion
+syvalionp
+syvalionu
+syvalionw
+tetristh
+
+@source:taito/taito_x.cpp
+// PSArcade stock hardware batch 31
+ballbros
+daisenpu
+gigandes
+gigandesa
+kyustrkr
+superman
+supermanj
+supermanu
+twinhawk
+twinhawku
+
+@source:taito/topspeed.cpp
+// PSArcade stock hardware batch 31
+fullthrl
+topspeed
+topspeedu
+
+@source:taito/tsamurai.cpp
+// PSArcade stock hardware batch 31
+ladymstr
+m660
+m660b
+m660j
+tsamurai
+tsamuraih
+
+@source:tch/kickgoal.cpp
+// PSArcade stock hardware batch 31
+kickgoal
+kickgoala
+
+@source:tch/speedspn.cpp
+// PSArcade stock hardware batch 31
+speedspn
+
+@source:tecfri/ambush.cpp
+// PSArcade stock hardware batch 31
+ambush
+ambushh
+ambushj
+ambushv
+
+@source:tecfri/sauro.cpp
+// PSArcade stock hardware batch 31
+sauro
+sauroa
+saurob
+saurobl
+sauroc
+saurop
+saurorr
+seawolft
+trckydoc
+trckydoca
+
+@source:tecfri/speedbal.cpp
+// PSArcade stock hardware batch 31
+musicbal
+speedbal
+
+@source:technos/battlane.cpp
+// PSArcade stock hardware batch 31
+battlane
+battlane2
+battlane3
+
+@source:technos/blockout.cpp
+// PSArcade stock hardware batch 31
+agress
+agressb
+blockout
+blockout2
+blockout3
+blockoutj
+
+@source:technos/dogfgt.cpp
+// PSArcade stock hardware batch 31
+dogfgt
+dogfgtj
+dogfgtu
+
+@source:technos/matmania.cpp
+// PSArcade stock hardware batch 31
+excthour
+maniach
+maniach2
+matmania
+
+@source:technos/mystston.cpp
+// PSArcade stock hardware batch 31
+mystston
+myststono
+
+@source:technos/renegade.cpp
+// PSArcade stock hardware batch 31
+kuniokun
+kuniokunb
+renegade
+renegadeb
+
+@source:technos/spdodgeb.cpp
+// PSArcade stock hardware batch 31
+nkdodge
+spdodgeb
+
+@source:technos/ssozumo.cpp
+// PSArcade stock hardware batch 31
+ssozumo
+
+@source:technos/xain.cpp
+// PSArcade stock hardware batch 31
+solrwarr
+xsleena
+xsleenab
+xsleenaba
+xsleenabb
+xsleenaj
+
+@source:tecmo/gaiden.cpp
+// PSArcade stock hardware batch 31
+drgnbowl
+drgnbowla
+gaiden
+ryukendn
+ryukendna
+shadoww
+
+@source:tecmo/lvcards.cpp
+// PSArcade stock hardware batch 31
+lvcards
+lvcardsa
+lvpoker
+ponttehk
+
+@source:tecmo/pbaction.cpp
+// PSArcade stock hardware batch 31
+pbaction
+pbaction2
+pbaction3
+pbaction4
+pbactiont
+
+@source:tecmo/senjyo.cpp
+// PSArcade stock hardware batch 31
+baluba
+megaforc
+megaforcu
+senjyo
+starforc
+starforca
+starforce
+
+@source:tecmo/tbowl.cpp
+// PSArcade stock hardware batch 31
+tbowl
+tbowla
+tbowlj
+tbowlp
+
+@source:toaplan/dogyuun.cpp
+// PSArcade stock hardware batch 31
+dogyuun
+dogyuuna
+dogyuunb
+dogyuunt
+dogyuunto
+
+@source:toaplan/enmadaio.cpp
+// PSArcade stock hardware batch 31
+enmadaio
+
+@source:toaplan/fireshrk.cpp
+// PSArcade stock hardware batch 31
+fireshrk
+fireshrka
+fireshrkd
+fireshrkdh
+samesame
+samesame2
+samesamecn
+samesamenh
+
+@source:toaplan/fixeight.cpp
+// PSArcade stock hardware batch 31
+fixeight
+fixeighta
+fixeightat
+fixeightbl
+fixeighth
+fixeightht
+fixeightj
+fixeightjt
+fixeightk
+fixeightkt
+fixeightt
+fixeighttw
+fixeighttwt
+fixeightu
+fixeightut
+
+@source:toaplan/ghox.cpp
+// PSArcade stock hardware batch 31
+ghox
+ghoxj
+ghoxjo
+
+@source:toaplan/kbash.cpp
+// PSArcade stock hardware batch 31
+kbash
+kbash2
+kbashk
+kbashp
+
+@source:toaplan/mjsister.cpp
+// PSArcade stock hardware batch 31
+mjsister
+
+@source:toaplan/raizing_batrider.cpp
+// PSArcade stock hardware batch 31
+batrider
+batriderc
+batriderhk
+batriderj
+batriderja
+batriderk
+batridert
+batrideru
+bbakraid
+bbakraidc
+bbakraidj
+bbakraidja
+
+@source:toaplan/rallybik.cpp
+// PSArcade stock hardware batch 31
+rallybik
+
+@source:toaplan/slapfght.cpp
+// PSArcade stock hardware batch 31
+alcon
+getstarb2
+getstarj
+grdian
+perfrman
+perfrmanu
+slapfigh
+slapfigha
+slapfighb1
+slapfighb2
+slapfighb3
+
+@source:toaplan/sunwise.cpp
+// PSArcade stock hardware batch 31
+burgkids
+othldrby
+pwrkick
+
+@source:toaplan/tekipaki.cpp
+// PSArcade stock hardware batch 31
+tekipaki
+tekipakit
+whoopee
+
+@source:toaplan/vfive.cpp
+// PSArcade stock hardware batch 31
+grindstm
+grindstma
+vfive
+
+@source:unico/drgnmst.cpp
+// PSArcade stock hardware batch 31
+drgnmst
+drgnmst2
+
+@source:unico/goori.cpp
+// PSArcade stock hardware batch 31
+goori
+
+@source:unico/unico.cpp
+// PSArcade stock hardware batch 31
+burglarx
+zeropnt
+zeropnt2
+zeropnta
+zeropntj
+
+@source:universal/ladybug.cpp
+// PSArcade stock hardware batch 31
+cavenger
+ladybug
+ladybugb
+ladybugb2
+snapjack
+
+@source:universal/sraider.cpp
+// PSArcade stock hardware batch 31
+mrsdyna
+sraider
+
+@source:upl/ninjakd2.cpp
+// PSArcade stock hardware batch 31
+arkarea
+jt104
+mnight
+mnightj
+ninjakd2
+ninjakd2a
+ninjakd2b
+ninjakd2c
+rdaction
+
+@source:upl/nova2001.cpp
+// PSArcade stock hardware batch 31
+ninjakun
+nova2001
+nova2001h
+nova2001u
+pkunwar
+pkunwarj
+pkunwarja
+raiders5
+raiders5t
+raiders5ta
+
+@source:upl/xxmissio.cpp
+// PSArcade stock hardware batch 31
+xxmissio
+
+@source:valadon/tankbust.cpp
+// PSArcade stock hardware batch 31
+tankbust
+
+@source:videogames/supertnk.cpp
+// PSArcade stock hardware batch 31
+supertnk
+
+@source:vsystem/aerofgt.cpp
+// PSArcade stock hardware batch 31
+aerofgt
+
+@source:vsystem/crshrace.cpp
+// PSArcade stock hardware batch 31
+crshrace
+crshrace2
+crshrace2a
+
+@source:vsystem/fromanc2.cpp
+// PSArcade stock hardware batch 31
+fromanc2
+fromanc2o
+fromancr
+
+@source:vsystem/fromance.cpp
+// PSArcade stock hardware batch 31
+daiyogen
+fromance
+idolmj
+mfunclub
+mjnatsu
+natsuiro
+nmsengen
+
+@source:vsystem/inufuku.cpp
+// PSArcade stock hardware batch 31
+inufuku
+
+@source:vsystem/ojankohs.cpp
+// PSArcade stock hardware batch 31
+ccasino
+ojanko2
+ojankoc
+ojankoca
+ojankocb
+ojankohs
+ojankoy
+
+@source:vsystem/pipedrm.cpp
+// PSArcade stock hardware batch 31
+hatris
+hatrisj
+hatrisp
+pipedrm
+pipedrmj
+pipedrmt
+pipedrmu
+
+@source:vsystem/rpunch.cpp
+// PSArcade stock hardware batch 31
+rabiolep
+rpunch
+svolley
+svolleyk
+svolleyu
+svolleyua
+
+@source:vsystem/welltris.cpp
+// PSArcade stock hardware batch 31
+quiz18k
+welltris
+welltrisj
+
+@source:williams/midvunit.cpp
+// PSArcade stock hardware batch 31
+offroadc
+offroadc0
+offroadc1
+offroadc3
+offroadc4
+offroadc5
+
+@source:williams/tmaster.cpp
+// PSArcade stock hardware batch 31
+tm
+tm2k
+tm2ka
+tm2kb
+tm2kspeval
+tm3k
+tm3ka
+tm3keval
+tm3ksp
+tm4k
+tm4ka
+tm4kb
+tm4kca
+tm4kmn
+tm4knj
+tm4kuk
+tm5k
+tm5ka
+tm5kca
+tm5kmn
+tm5kuk
+tm7k
+tm7ka
+tm7kde
+tm7keval
+tm7kmn
+tm7kmna
+tm7knj
+tm8k
+tm8k902
+tmdo
+
+@source:wing/lucky74.cpp
+// PSArcade stock hardware batch 31
+lucky74
+lucky74a
+
+@source:yachiyo/mole.cpp
+// PSArcade stock hardware batch 31
+mole
+
+@source:yunsung/nmg5.cpp
+// PSArcade stock hardware batch 31
+7ordi
+garogun
+nmg5
+nmg5a
+nmg5e
+pclubys
+pclubysa
+searchey
+searcheya
+searchp2
+
+@source:yunsung/paradise.cpp
+// PSArcade stock hardware batch 31
+madball
+madballn
+paradise
+paradisea
+paradisee
+penky
+penkyi
+tgtbal96
+tgtball
+tgtballn
+torus
+
+@source:yunsung/yunsun16.cpp
+// PSArcade stock hardware batch 31
+bombkick
+bombkicka
+paprazzi
+shocking
+shockingk
+shockingko
+
+@source:yunsung/yunsung8.cpp
+// PSArcade stock hardware batch 31
+cannball
+cannballv
