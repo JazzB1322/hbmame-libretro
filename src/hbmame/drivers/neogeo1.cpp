@@ -7076,3 +7076,6 @@ ROM_START( wjammershc01 )
 	ROM_LOAD16_BYTE( "065.c4", 0x200001, 0x100000, CRC(715e15ff) SHA1(ac8b8b01f5c7384b883afbe0cf977430378e3fef) )
 ROM_END
 GAME( 1994, wjammershc01, wjammers, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "Windjammers (Traduction French) [wjammershc01]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_neogeo1.inc"

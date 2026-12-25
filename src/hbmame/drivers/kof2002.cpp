@@ -13040,3 +13040,6 @@ GAME( 2002, kf2k2plas48,    kof2002,  neogeo_noslot, neogeo, neogeo_state, init_
 GAME( 2002, kof2k2ps2as01,  kof2002,  neogeo_noslot, neogeo, neogeo_state, init_kof2002, ROT0, "Creamymami", "Kof2002 (Unlock Potential Super kill Limit)(PlayStation 2 ver 0.4)", MACHINE_SUPPORTS_SAVE )
 GAME( 2002, kof2k2ps2as02,  kof2002,  neogeo_noslot, neogeo, neogeo_state, init_kof2002, ROT0, "Ding machine", "Kof2002 (The Ultimate Simplified)(PlayStation 2 ver 0.4)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_kof2002.inc"

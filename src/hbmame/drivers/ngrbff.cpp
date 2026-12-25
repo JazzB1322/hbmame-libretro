@@ -1381,3 +1381,6 @@ ROM_START( rbffspechc02 )
 	ROM_LOAD16_BYTE( "223.c8", 0x1800001, 0x400000, CRC(5ad62102) SHA1(e28cc9840caed2a1a8bd65a03bef05231071040c) )
 ROM_END
 GAME( 1996, rbffspechc02, rbffspec, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "Real Bout Fatal Fury Special (Enable Hidden Characters) [rbffspechc02]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_ngrbff.inc"

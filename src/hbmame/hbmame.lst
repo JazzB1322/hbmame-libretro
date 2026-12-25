@@ -52,6 +52,10 @@ sinvtest3
 sinvtest4
 
 @source:vsystem/pspikes.cpp
+// PSArcade combined compatibility review
+aerofgtb
+aerofgtc
+sonicwi
 // PSArcade existing driver activation mega batch 29
 karatblza
 karatblzj
@@ -73,6 +77,10 @@ karatblz01
 karatblz02
 
 @source:arkanoid.cpp
+// PSArcade combined compatibility review
+arkanoidhc01
+arkanoidhc02
+arkanoidhc03
 // PSArcade existing driver activation batch 26
 arkangc
 arkangc2
@@ -140,6 +148,8 @@ astrof                                 //parent
 astrofbl
 
 @source:asuka.cpp
+// PSArcade combined compatibility review
+asukahc01
 // PSArcade existing driver activation batch 26
 asukaj
 asukaja
@@ -295,6 +305,16 @@ sboblboblh		/* level select hack */
 bublbobl01
 
 @source:bwidow.cpp
+// PSArcade combined compatibility review
+bwidow
+gravitar
+gravitar1
+gravitar2
+lunarba1
+lunarbat
+spacduel
+spacduel0
+spacduel1
 spacwarp		/* HB Jeff Hendrix - Proto on Space Duel HW */
 
 @source:bzone.cpp
@@ -1094,6 +1114,30 @@ wofch
 //wonder3
 
 @source:cps1mis.cpp
+// PSArcade combined compatibility review
+sf2cehc43
+sf2cehc48
+sf2cehc49
+sf2cehc62
+sf2cehc90
+sk3hc04
+sk3hc05
+sk3hc06
+sk3hc09
+tk2chc01
+tk2chc02
+tk2chc03
+tk2chc04
+tk2chc05
+tk2chc06
+tk2chc07
+tk2chc08
+tk2chc09
+tk2chc10
+tk2chc11
+tk2chc12
+tk2chc13
+tk2chc14
 3wonders01
 3wonders02
 3wonders03
@@ -1985,6 +2029,8 @@ wofs14
 //sf2mdtb
 
 @source:cps2.cpp
+// PSArcade combined compatibility review
+ssf2us2
 // PSArcade existing driver activation mega batch 29
 1944d
 19xxd
@@ -2409,6 +2455,10 @@ xmcota
 xmvsf
 
 @source:cps2mis.cpp
+// PSArcade combined compatibility review
+mshhc02
+mshvsfhc03
+xmvsfhc02
 1944s01
 1944s02
 1944s03
@@ -2644,6 +2694,17 @@ sfz3mix31
 sfz3mix
 
 @source:cps3.cpp
+// PSArcade combined compatibility review
+jojon
+jojonr1
+jojonr2
+redearthn
+redearthnr1
+sfiii2n
+sfiii3n
+sfiii3nr1
+sfiiin
+sfiiina
 // PSArcade native CD parents (matched BIOS and CHD metadata)
 jojo
 redearth
@@ -2802,6 +2863,8 @@ mjdchuka                               //parent
 mjdchuka01
 
 @source:dec0.cpp
+// PSArcade combined compatibility review
+drgninjab2
 // PSArcade existing driver activation mega batch 29
 birdtry
 birdtrya
@@ -2976,6 +3039,8 @@ mineswp
 dt7                                    // press 9 to coin up, sound breaks at end of game
 
 @source:dynax.cpp
+// PSArcade combined compatibility review
+janyuki
 // PSArcade existing driver activation mega batch 29
 hanayara
 hnoridur
@@ -3141,6 +3206,8 @@ sxevious01
 hyxevious
 
 @source:galaxian.cpp
+// PSArcade combined compatibility review
+ladybugg
 // PSArcade existing driver activation mega batch 29
 bigkonggx
 checkman
@@ -3498,6 +3565,9 @@ hyperspt                               //parent
 hypetest
 
 @source:igs011.cpp
+// PSArcade combined compatibility review
+drgnwrldv10c
+drgnwrldv40k
 // PSArcade existing driver activation mega batch 29
 dbc
 drgnwrld
@@ -3579,6 +3649,8 @@ jrspeed
 jryumyum	/* Tim Appleton: Jr.Pacman vs Yum Yum */
 
 @source:kaneko16.cpp
+// PSArcade combined compatibility review
+wingforc
 // PSArcade existing driver activation mega batch 29
 bakubrkr
 brapboys
@@ -3619,6 +3691,12 @@ kikikai                                //parent
 kikikai01
 
 @source:kof94.cpp
+// PSArcade combined compatibility review
+kof94hc03
+kof94hc06
+kof94hc07
+kof94hc08
+kof94hc10
 // PSARCADE BATCH PREVIEW
 kof94hc05
 kof94s01
@@ -3666,6 +3744,8 @@ kof94s42
 kof94s43
 
 @source:kof95.cpp
+// PSArcade combined compatibility review
+kof95hc04
 // PSARCADE BATCH PREVIEW
 kof95hc05
 kof95hc07
@@ -3718,6 +3798,19 @@ kof95s48
 kof95s49
 
 @source:kof96.cpp
+// PSArcade combined compatibility review
+kof96ep
+kof96hc01
+kof96hc06
+kof96hc08
+kof96hc09
+kof96hc10
+kof96hc11
+kof96hc12
+kof96hc13
+kof96hc14
+kof96hc15
+kof96hc16
 // PSARCADE BATCH PREVIEW
 kof96hc07
 kof96p
@@ -3814,6 +3907,167 @@ kof96s98
 kof96s99
 
 @source:kof97.cpp
+// PSArcade combined compatibility review
+kof97hc01
+kof97hc02
+kof97hc04
+kof97hc05
+kof97hc07
+kof97hc08
+kof97hc09
+kof97hc10
+kof97hc101
+kof97hc102
+kof97hc107
+kof97hc108
+kof97hc109
+kof97hc11
+kof97hc111
+kof97hc113
+kof97hc117
+kof97hc118
+kof97hc12
+kof97hc13
+kof97hc133
+kof97hc134
+kof97hc135
+kof97hc136
+kof97hc137
+kof97hc138
+kof97hc139
+kof97hc14
+kof97hc140
+kof97hc141
+kof97hc142
+kof97hc145
+kof97hc146
+kof97hc149
+kof97hc151
+kof97hc152
+kof97hc155
+kof97hc156
+kof97hc159
+kof97hc161
+kof97hc162
+kof97hc164
+kof97hc165
+kof97hc166
+kof97hc167
+kof97hc168
+kof97hc169
+kof97hc17
+kof97hc170
+kof97hc171
+kof97hc172
+kof97hc173
+kof97hc174
+kof97hc175
+kof97hc176
+kof97hc177
+kof97hc178
+kof97hc18
+kof97hc180
+kof97hc181
+kof97hc182
+kof97hc183
+kof97hc184
+kof97hc185
+kof97hc186
+kof97hc187
+kof97hc19
+kof97hc192
+kof97hc193
+kof97hc194
+kof97hc195
+kof97hc196
+kof97hc199
+kof97hc20
+kof97hc200
+kof97hc202
+kof97hc204
+kof97hc207
+kof97hc208
+kof97hc209
+kof97hc21
+kof97hc210
+kof97hc219
+kof97hc220
+kof97hc223
+kof97hc224
+kof97hc225
+kof97hc226
+kof97hc227
+kof97hc230
+kof97hc231
+kof97hc232
+kof97hc233
+kof97hc234
+kof97hc235
+kof97hc237
+kof97hc238
+kof97hc239
+kof97hc240
+kof97hc243
+kof97hc244
+kof97hc246
+kof97hc247
+kof97hc248
+kof97hc249
+kof97hc250
+kof97hc251
+kof97hc252
+kof97hc260
+kof97hc261
+kof97hc262
+kof97hc265
+kof97hc266
+kof97hc268
+kof97hc269
+kof97hc270
+kof97hc271
+kof97hc272
+kof97hc273
+kof97hc32
+kof97hc34
+kof97hc35
+kof97hc37
+kof97hc38
+kof97hc41
+kof97hc42
+kof97hc43
+kof97hc44
+kof97hc48
+kof97hc50
+kof97hc54
+kof97hc55
+kof97hc57
+kof97hc58
+kof97hc59
+kof97hc60
+kof97hc65
+kof97hc66
+kof97hc67
+kof97hc68
+kof97hc73
+kof97hc74
+kof97hc75
+kof97hc76
+kof97hc78
+kof97hc79
+kof97hc80
+kof97hc85
+kof97hc86
+kof97hc87
+kof97hc89
+kof97hc90
+kof97hc91
+kof97hc92
+kof97hc93
+kof97hc95
+kof97hc96
+kof97hc97
+kof97pla
+kof97plusp
 // PSARCADE BATCH PREVIEW
 kof97hc100
 kof97hc112
@@ -4466,6 +4720,73 @@ kof97s645
 kof97s646
 
 @source:kof98.cpp
+// PSArcade combined compatibility review
+kof98hc05
+kof98hc06
+kof98hc11
+kof98hc113
+kof98hc114
+kof98hc116
+kof98hc12
+kof98hc120
+kof98hc121
+kof98hc122
+kof98hc123
+kof98hc124
+kof98hc126
+kof98hc127
+kof98hc128
+kof98hc129
+kof98hc13
+kof98hc130
+kof98hc14
+kof98hc19
+kof98hc20
+kof98hc25
+kof98hc27
+kof98hc32
+kof98hc33
+kof98hc38
+kof98hc39
+kof98hc40
+kof98hc50
+kof98hc51
+kof98hc52
+kof98hc53
+kof98hc54
+kof98hc55
+kof98hc56
+kof98hc57
+kof98hc58
+kof98hc59
+kof98hc60
+kof98hc64
+kof98hc66
+kof98hc67
+kof98hc69
+kof98hc70
+kof98hc71
+kof98hc72
+kof98hc73
+kof98hc75
+kof98hc76
+kof98hc77
+kof98hc78
+kof98hc79
+kof98hc81
+kof98hc82
+kof98hc83
+kof98hc85
+kof98hc86
+kof98hc87
+kof98hc88
+kof98hc89
+kof98hc90
+kof98hc91
+kof98hc94
+kof98hc95
+kof98hc98
+kof98hc99
 kof98aas
 kof98bge
 kof98bh
@@ -4718,6 +5039,40 @@ kof98xz14
 kof98xz15
 
 @source:kof99.cpp
+// PSArcade combined compatibility review
+kof99d
+kof99hc15
+kof99hc25
+kof99hc26
+kof99hc27
+kof99hc30
+kof99hc32
+kof99hc33
+kof99hc34
+kof99hc35
+kof99hc37
+kof99hc38
+kof99hc39
+kof99hc40
+kof99hc43
+kof99hc44
+kof99hc47
+kof99hc48
+kof99hc49
+kof99hc50
+kof99hc51
+kof99hc52
+kof99hc53
+kof99hc56
+kof99hc62
+kof99hc66
+kof99hc72
+kof99hc73
+kof99hc74
+kof99hc87
+kof99hc88
+kof99hc89
+kof99kd
 kof99p00
 kof99p01
 kof99p02
@@ -4936,6 +5291,30 @@ kof99s189
 kof99s190
 
 @source:kof2000.cpp
+// PSArcade combined compatibility review
+kof2000hc04
+kof2000hc05
+kof2000hc06
+kof2000hc07
+kof2000hc08
+kof2000hc09
+kof2000hc10
+kof2000hc11
+kof2000hc12
+kof2000hc13
+kof2000hc14
+kof2000hc17
+kof2000hc20
+kof2000hc21
+kof2000hc22
+kof2000hc23
+kof2000hc24
+kof2000hc25
+kof2000hc26
+kof2000hc27
+kof2000hc28
+kof2000hc30
+kof2kd
 kof2000d
 kof2000ev
 kof2000r
@@ -5049,6 +5428,9 @@ kof2000s69
 kof2000s70
 
 @source:kof2001.cpp
+// PSArcade combined compatibility review
+kof2001hc07
+kof2001hc15
 kof2001d
 kof2001n
 kof2k1ay
@@ -5181,6 +5563,79 @@ kof2001s51
 kof2001s52
 
 @source:kof2002.cpp
+// PSArcade combined compatibility review
+kof2002hc02
+kof2002hc03
+kof2002hc04
+kof2002hc100
+kof2002hc102
+kof2002hc103
+kof2002hc104
+kof2002hc105
+kof2002hc109
+kof2002hc111
+kof2002hc112
+kof2002hc113
+kof2002hc12
+kof2002hc125
+kof2002hc127
+kof2002hc128
+kof2002hc129
+kof2002hc13
+kof2002hc130
+kof2002hc133
+kof2002hc134
+kof2002hc136
+kof2002hc137
+kof2002hc14
+kof2002hc140
+kof2002hc141
+kof2002hc142
+kof2002hc143
+kof2002hc145
+kof2002hc146
+kof2002hc147
+kof2002hc148
+kof2002hc15
+kof2002hc151
+kof2002hc152
+kof2002hc153
+kof2002hc16
+kof2002hc17
+kof2002hc21
+kof2002hc27
+kof2002hc30
+kof2002hc32
+kof2002hc33
+kof2002hc34
+kof2002hc35
+kof2002hc36
+kof2002hc37
+kof2002hc38
+kof2002hc39
+kof2002hc42
+kof2002hc43
+kof2002hc48
+kof2002hc50
+kof2002hc55
+kof2002hc57
+kof2002hc60
+kof2002hc61
+kof2002hc62
+kof2002hc64
+kof2002hc67
+kof2002hc70
+kof2002hc71
+kof2002hc72
+kof2002hc74
+kof2002hc75
+kof2002hc76
+kof2002hc79
+kof2002hc91
+kof2002hc94
+kof2002hc96
+kof2002hc97
+kof2k2p
 kof200215
 kof2002bs25
 kof2002d
@@ -5686,6 +6141,23 @@ kof2k2ps2as01
 kof2k2ps2as02
 
 @source:kof2003.cpp
+// PSArcade combined compatibility review
+kf2k3pd
+kf2k3upd
+kof2003f
+kof2003hc01
+kof2003hc02
+kof2003hc03
+kof2003hc04
+kof2003hc05
+kof2003hc06
+kof2003hc07
+kof2003hc10
+kof2003hc11
+kof2003hc12
+kof2003hc13
+kof2003hc14
+kof2k3nd
 kof2003d
 kof2003fd
 kof2003nd
@@ -5880,6 +6352,8 @@ mpatrolut
 spatrol
 
 @source:m92.cpp
+// PSArcade combined compatibility review
+dsoccr94j
 // PSArcade existing driver activation mega batch 29
 bmaster
 crossbld
@@ -6327,6 +6801,9 @@ missile                                //parent
 missilet                               // Tesla variant
 
 @source:mitchell.cpp
+// PSArcade combined compatibility review
+marukin
+marukina
 // PSArcade existing driver activation mega batch 29
 blockbl
 pangb
@@ -6457,6 +6934,26 @@ mslugrmhp04
 mslugunity
 
 @source:mslug2.cpp
+// PSArcade combined compatibility review
+mslug2hc17
+mslug2la01
+mslug2la02
+mslug2la03
+mslug2la04
+mslug2la05
+mslug2la06
+mslug2la07
+mslug2la08
+mslug2lb01
+mslug2lb02
+mslug2lb03
+mslug2lb04
+mslug2lb05
+mslug2lb06
+mslug2lb07
+mslug2lb08
+mslug2rma01
+mslug2rmb01
 // PSARCADE BATCH PREVIEW
 mslug2at01
 mslug2ctma01
@@ -6586,6 +7083,116 @@ mslug2rmhbhv02
 mslug2unity
 
 @source:mslug3.cpp
+// PSArcade combined compatibility review
+mslug31v2
+mslug3ctma02
+mslug3ctma09
+mslug3ctma15
+mslug3ctma19
+mslug3ctmb02
+mslug3ctmb09
+mslug3ctmb15
+mslug3ctmb19
+mslug3ctmc02
+mslug3ctmc09
+mslug3ctmc15
+mslug3ctmc19
+mslug3ctmd02
+mslug3ctmd09
+mslug3ctmd15
+mslug3ctmd19
+mslug3ctme02
+mslug3ctme03
+mslug3ctme04
+mslug3ctme05
+mslug3ctme06
+mslug3ctme07
+mslug3ctme08
+mslug3ctme09
+mslug3ctme10
+mslug3ctme11
+mslug3ctme12
+mslug3ctme13
+mslug3ctme14
+mslug3ctme15
+mslug3ctmf02
+mslug3ctmf03
+mslug3ctmf04
+mslug3ctmf05
+mslug3ctmf06
+mslug3ctmf07
+mslug3ctmf08
+mslug3ctmf09
+mslug3ctmf10
+mslug3ctmf11
+mslug3ctmf12
+mslug3ctmf13
+mslug3ctmf14
+mslug3ctmf15
+mslug3ctmg02
+mslug3ctmg03
+mslug3ctmg04
+mslug3ctmg05
+mslug3ctmg06
+mslug3ctmg07
+mslug3ctmg08
+mslug3ctmg09
+mslug3ctmg10
+mslug3ctmg11
+mslug3ctmg12
+mslug3ctmg13
+mslug3ctmg14
+mslug3ctmg15
+mslug3ctmh02
+mslug3ctmh03
+mslug3ctmh04
+mslug3ctmh05
+mslug3ctmh06
+mslug3ctmh07
+mslug3ctmh08
+mslug3ctmh09
+mslug3ctmh10
+mslug3ctmh11
+mslug3ctmh12
+mslug3ctmh13
+mslug3ctmh14
+mslug3ctmh15
+mslug3dh
+mslug3hc01
+mslug3hc02
+mslug3hc04
+mslug3hc05
+mslug3hc08
+mslug3hc10
+mslug3hc11
+mslug3hc12
+mslug3hc13
+mslug3hc16
+mslug3hc20
+mslug3hc21
+mslug3hc22
+mslug3hc23
+mslug3hc26
+mslug3hc27
+mslug3hc28
+mslug3hc29
+mslug3hc30
+mslug3hc31
+mslug3hc33
+mslug3hc34
+mslug3hc35
+mslug3hc36
+mslug3hc39
+mslug3hd
+mslug3lc06
+mslug3ld06
+mslug3le06
+mslug3lf06
+mslug3lg06
+mslug3lh06
+mslug3li06
+mslug3lj01
+mslug3rmj01
 mslug3e02
 mslug3e03
 mslug3e04
@@ -6875,6 +7482,13 @@ mslug3rmg04
 mslug3unity
 
 @source:mslug4.cpp
+// PSArcade combined compatibility review
+mslug4hc01
+mslug4hc03
+mslug4hc04
+mslug4hc06
+mslug4hc07
+mslug4hc17
 mslug4a
 mslug4ar
 mslug4d
@@ -7044,6 +7658,17 @@ mslug4rmc22
 mslug4unity
 
 @source:mslug5.cpp
+// PSArcade combined compatibility review
+mslug5b2
+mslug5b3
+mslug5ctma16
+mslug5ctmb16
+mslug5ctmc15
+mslug5ctmd16
+mslug5ctme16
+mslug5ctmf16
+mslug5ctmg16
+mslug5hc24
 mslug5b
 mslug5d
 mslug5d1
@@ -8075,6 +8700,120 @@ spclone		// v0.7.3
 spcloneo	// v0.7.2.2
 
 @source:neogeo.cpp
+// PSArcade combined compatibility review
+2020bba
+alpham2p
+aodk
+aof2a
+aof3k
+bstars2
+bstarsh
+burningfh
+burningfp
+crswordp
+ct2k3sa
+ct2k3sp
+cthd2003
+cyberliphc01
+fatfurspa
+fightfeva
+fswords
+garoubl
+garouh
+garoup
+ghostlop
+gpilotsh
+gururin
+ironclado
+kf10thep
+kf2k2mp
+kf2k2mp2
+kf2k2pla
+kf2k2pls
+kf2k3bl
+kf2k3bla
+kf2k3pl
+kf2k3upl
+kf2k5uni
+kof10th
+kof2000n
+kof2001h
+kof2002b
+kof2003h
+kof95a
+kof95h
+kof96h
+kof97h
+kof97k
+kof97pls
+kof98a
+kof98h
+kof98k
+kof98ka
+kof99e
+kof99h
+kof99p
+kotm2p
+kotmh
+lans2004
+lastbladh
+lastsold
+legendos
+lresortp
+magdrop2
+maglordh
+mahretsu
+marukodq
+matrimbl
+miexchnghc01
+ms4plus
+ms5plus
+mslug3h
+mslug3i
+mslug4h
+mslug5h
+ncombath
+neocup98p
+neomrdo
+nitdbl
+overtop
+panicbom
+pbobbl2n
+pgoal
+pspikes2
+quizdai2
+quizdais
+quizdaisk
+quizkof
+quizkofk
+rbff1a
+rbff2h
+rbff2k
+rbffspeck
+samsh5sph
+samsh5spho
+samsho2hc16
+samsho2k
+samsho3h
+samsho4k
+samsho5b
+samsho5h
+samshoh
+sengokuh
+shocktroa
+socbrawlh
+ssideki2
+ssideki3
+stakwin
+stakwin2
+svcboot
+svcplus
+svcplusa
+svcsplus
+tophuntrh
+wh1h
+wh1ha
+zedblade
 // These are the parents of our hacks
 neogeo
 //nggno                                  // .gno support
@@ -8455,6 +9194,57 @@ zintrick06
 zintrick07
 
 @source:neogeo1.cpp
+// PSArcade combined compatibility review
+2020bbcd
+aofhc01
+bangbeadp
+bangbedd
+breakrevhc02
+breakrevhc03
+fightfevp
+ganryud
+gowcaizrhc02
+gpilotcd
+gpilotshc01
+joyjoycd
+kizunahc01
+lbowlingcd
+magdrop3hc03
+maglordhc01
+matrima
+matrimd
+matrimdap
+matrimeh
+matrimhc01
+matrimhc02
+matrimhc03
+matrimnd
+miexchngp
+nam1975hc01
+ncombathc01
+pbobblencd
+pbobblendx
+pbobblenhc01
+pbobblenhc02
+pnyaad
+pnyaadd
+preisl2d
+ragnagrdhc01
+s1945pd
+s1945phc01
+s1945phc02
+savagerehc04
+sdodgebhc01
+spinmasthc01
+ssidekicd
+strhoopcd
+superspycd
+tpgolfcd
+viewpoinhc01
+viewpoinhc02
+zupapad
+zupapand
+zupapap
 // PSARCADE BATCH PREVIEW
 androdunhc01
 aof2hc01
@@ -8750,6 +9540,10 @@ whpe
 wjammere
 
 @source:ngdoubledr.cpp
+// PSArcade combined compatibility review
+doubledrhc03
+doubledrhc08
+doubledrhc09
 // PSARCADE BATCH PREVIEW
 doubledrhc04
 doubledrhc05
@@ -8778,6 +9572,9 @@ doubledr22
 doubledr23
 
 @source:nggaroup.cpp
+// PSArcade combined compatibility review
+garoud
+garouhc03
 garou01
 garou02
 garou03
@@ -8796,6 +9593,31 @@ garoup12
 garoup13
 
 @source:ngkofmisc.cpp
+// PSArcade combined compatibility review
+kf2k4pls
+kf2k5unip
+kf2k8uni
+kf2k8unid
+kof10thhc03
+kof10thhc04
+kof10thhc05
+kof10thhc07
+kof10thhc08
+kof10thhc09
+kof10thhc10
+kof10thhc11
+kof10thhc12
+kof10thhc13
+kof10thhc14
+kof10thp
+kof2k4mp2
+kof2k4sehc04
+kof2k4sehc05
+kof2k4sehc07
+kof2k4sehc08
+kof2k4splp
+kofse2k4
+kofse2k4p
 cthd2k3b
 ct2k3s01
 ct2k3s02
@@ -8977,6 +9799,8 @@ kof2k4pls20
 kof2k4pls21
 
 @source:nglastblade.cpp
+// PSArcade combined compatibility review
+lastbld2hc03
 // PSARCADE BATCH PREVIEW
 lastbladhc01
 lastbladhc02
@@ -9067,6 +9891,13 @@ lastbld2s35
 lastbld2s36
 
 @source:ngrbff.cpp
+// PSArcade combined compatibility review
+fatfursphc01
+fatfury2hc01
+fatfury2hc02
+fatfury2hc03
+fatfury2p
+rbff2hc01
 // PSARCADE BATCH PREVIEW
 fatfursphc02
 fatfury1hc01
@@ -9124,6 +9955,10 @@ rbffs11
 rbffs12
 
 @source:ngrotd.cpp
+// PSArcade combined compatibility review
+rotdhc02
+rotdhc03
+rotdhc04
 rotdb
 rotdb1
 rotdbh
@@ -9158,6 +9993,42 @@ rotds09
 rotds10
 
 @source:ngsamsho.cpp
+// PSArcade combined compatibility review
+samsh5bd
+samsh5cd
+samsh5hd
+samsh5sphc02
+samsh5sphc04
+samsho2hc02
+samsho3hc01
+samsho3hc02
+samsho3hc03
+samsho3hc04
+samsho3hc05
+samsho3hc06
+samsho4hc01
+samsho4hc02
+samsho4hc03
+samsho4hc04
+samsho4hc05
+samsho4hc06
+samsho4hc07
+samsho4hc08
+samsho4hc09
+samsho4hc10
+samsho5hc01
+samsho5hc02
+samsho5hc04
+samsho5hc05
+samsho5hc07
+samsho5hc10
+samshoa
+samshohc01
+samshohc02
+samshohc03
+samshohc04
+samshohc05
+samshohc06
 // PSARCADE BATCH PREVIEW
 samsho2hc01
 samsho2hc03
@@ -9355,6 +10226,22 @@ samsh5sp38
 samsh5sp39
 
 @source:ngsengoku.cpp
+// PSArcade combined compatibility review
+sengok3d
+sengok3ndp
+sengok3p
+sengoku3hc01
+sengoku3hc02
+sengoku3hc03
+sengoku3hc04
+sengoku3hc05
+sengoku3hc06
+sengoku3hc07
+sengoku3hc08
+sengoku3hc09
+sengoku3hc10
+sengoku3hc11
+sengokucd
 sengoku01
 sengoku2s01
 sengoku3s01
@@ -9387,6 +10274,10 @@ sengoku3s27
 sengoku3s28
 
 @source:ngsvc.cpp
+// PSArcade combined compatibility review
+svchc08
+svcnd
+svcplusd
 svccpru
 svc01
 svc02
@@ -9502,6 +10393,11 @@ svcsplus19
 svcsplus20
 
 @source:ngwh.cpp
+// PSArcade combined compatibility review
+wh1hc01
+wh1hc02
+wh2jhc01
+whphc02
 // PSARCADE BATCH PREVIEW
 wh2hc01
 wh2hc02
@@ -10872,6 +11768,10 @@ pacplusx
 pheartx
 
 @source:r2dx_v33.cpp
+// PSArcade combined compatibility review
+nzeroteama
+nzeroteamb
+zerotm2k
 // PSArcade existing driver activation mega batch 29
 r2dx_v33
 r2dx_v33_r2
@@ -11118,6 +12018,28 @@ astrob                                 //parent
 astrob2h
 
 @source:segas16b.cpp
+// PSArcade combined compatibility review
+afightere
+afighterf
+afighterg
+afighterh
+fantzoneta
+sdibl
+sdibl2
+sdibl3
+sdibl4
+sdibl5
+sdibl6
+shinobi2
+shinobi2d
+shinobi3
+shinobi4
+shinobi5
+shinobi6
+tetris1
+tetris1d
+tetris2
+tetris2d
 // PSArcade existing driver activation mega batch 29
 aliensyn
 aliensyn3
@@ -11629,6 +12551,8 @@ pitfall2                               //parent
 pitfall2u01
 
 @source:system16.cpp
+// PSArcade combined compatibility review
+tetrisbl
 sys16dem                               // HB
 
 @source:stv.cpp
@@ -11671,6 +12595,9 @@ frontlin                               //parent
 frontlin01
 
 @source:taito_b.cpp
+// PSArcade combined compatibility review
+tetrist
+tetrista
 // PSArcade existing driver activation mega batch 29
 yukiwo
 // PSArcade existing driver activation batch 26
@@ -11702,6 +12629,11 @@ crimec                                 //parent
 crimecb
 
 @source:taito_f2.cpp
+// PSArcade combined compatibility review
+cameltrya
+cameltryau
+cameltryj
+driftoutct
 // PSArcade existing driver activation batch 26
 deadconxj
 dinorexj
@@ -11920,6 +12852,12 @@ tankwc
 twc_gr
 
 @source:tempest.cpp
+// PSArcade combined compatibility review
+tempest1
+tempest1r
+tempest2
+tempest3
+temptube
 tempest                                //parent
 tempall
 temped
@@ -12081,6 +13019,9 @@ trkftest12t
 trkftest12tu
 
 @source:twin16.cpp
+// PSArcade combined compatibility review
+cuebrickj
+miaj
 // PSArcade existing driver activation batch 26
 darkadv
 devilw
@@ -12097,6 +13038,9 @@ vulcan                                 //parent
 gradius2s01
 
 @source:twincobr.cpp
+// PSArcade combined compatibility review
+fsharkb
+hishouzab
 // PSArcade existing driver activation mega batch 29
 fnshark
 fshark
@@ -12205,6 +13149,8 @@ nvs_mightybj                           //parent
 mightybj01
 
 @source:warriorb.cpp
+// PSArcade combined compatibility review
+warriorb
 sagaiav2
 
 @source:wc90.cpp
@@ -12357,6 +13303,11 @@ shougi
 shougi2
 
 @source:amcoe/sfbonus.cpp
+// PSArcade combined compatibility review
+anibonuso2
+anibonuso3
+anibonusxo2
+anibonusxo3
 // PSArcade stock hardware batch 31
 abnudge
 abnudgeb
@@ -13113,6 +14064,10 @@ firetrapbl
 firetrapj
 
 @source:dataeast/hvysmsh.cpp
+// PSArcade combined compatibility review
+wcvol95
+wcvol95j
+wcvol95x
 // PSArcade stock hardware batch 31
 hvysmsh
 hvysmsha
@@ -13463,6 +14418,11 @@ pulltabs
 exterm
 
 @source:ice/lethalj.cpp
+// PSArcade combined compatibility review
+cclownz
+cfarm
+ripribit
+ripribita
 // PSArcade stock hardware batch 31
 eggventr
 eggventr1
@@ -13787,6 +14747,9 @@ tetrisp2j
 tetrisp2ja
 
 @source:jpm/jpmimpct.cpp
+// PSArcade combined compatibility review
+hngmnjpm
+hngmnjpmd
 // PSArcade stock hardware batch 31
 coronatn
 coronatnd
@@ -14572,6 +15535,8 @@ shangkid
 skyarmy
 
 @source:misc/smsmcorp.cpp
+// PSArcade combined compatibility review
+trvhang
 // PSArcade stock hardware batch 31
 secondch
 sms4in1
@@ -15253,6 +16218,10 @@ tetrisd
 timescan1
 
 @source:sega/segaybd.cpp
+// PSArcade combined compatibility review
+pdrift
+pdrifta
+pdrifte
 // PSArcade stock hardware batch 31
 gloc
 glocr360
@@ -15275,6 +16244,11 @@ suprloco
 suprlocoo
 
 @source:sega/vicdual.cpp
+// PSArcade combined compatibility review
+brdrlinb
+brdrline
+brdrlinet
+brdrlins
 // PSArcade stock hardware batch 31
 tranqgun
 
@@ -15483,6 +16457,8 @@ searcharj
 searcharu
 
 @source:stern/berzerk.cpp
+// PSArcade combined compatibility review
+moonwarp
 // PSArcade stock hardware batch 31
 berzerk
 berzerka
@@ -15649,6 +16625,10 @@ zookeep3
 zookeepbl
 
 @source:taito/rbisland.cpp
+// PSArcade combined compatibility review
+jumping
+jumpinga
+jumpingi
 // PSArcade stock hardware batch 31
 rbisland
 rbislande
@@ -15753,6 +16733,8 @@ kickgoala
 speedspn
 
 @source:tecfri/ambush.cpp
+// PSArcade combined compatibility review
+mariobla
 // PSArcade stock hardware batch 31
 ambush
 ambushh
@@ -15806,6 +16788,8 @@ maniach2
 matmania
 
 @source:technos/mystston.cpp
+// PSArcade combined compatibility review
+myststonoi
 // PSArcade stock hardware batch 31
 mystston
 myststono

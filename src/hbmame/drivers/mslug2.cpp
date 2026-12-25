@@ -2557,3 +2557,6 @@ ROM_START( mslug2rmb02 )
 	ROM_LOAD16_BYTE( "241.c4", 0x1000001, 0x800000, CRC(7d3e306f) SHA1(1499316fb381775218d897b81a6a0c3465d1a37c) )
 ROM_END
 GAME( 2023, mslug2rmb02, mslug2, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "Metal Slug 2 Turbo (Enemies Resetting XR Survival Remix Extreme Edition 2023-03-21) [mslug2rmb02]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_mslug2.inc"

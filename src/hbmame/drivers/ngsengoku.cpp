@@ -712,3 +712,6 @@ GAME( 2001, sengoku3s26,    sengoku3, neogeo_noslot, neogeo, neogeo_state, init_
 GAME( 2001, sengoku3s27,    sengoku3, neogeo_noslot, neogeo, neogeo_state, init_sengoku3,  ROT0, "KrysoFun and Ydmis","Sengoku 3 (Add Char - Pow hack set 2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2001, sengoku3s28,    sengoku3, neogeo_noslot, neogeo, neogeo_state, init_sengoku3,  ROT0, "KrysoFun and Ydmis","Sengoku 3 (Add Char - Pow hack set 1)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_ngsengoku.inc"

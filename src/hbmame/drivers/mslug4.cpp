@@ -4225,3 +4225,6 @@ GAME( 2020, mslug4rmc21,     mslug4,   neogeo_noslot, neogeo, neogeo_state,  ini
 GAME( 2020, mslug4rmc22,     mslug4,   neogeo_noslot, neogeo, neogeo_state,  init_mslug4hb,  ROT0, "Team Remix(Gaston90,XiaShuiDaoMeiRenYu,Shyma.X,Creamymami[EGCG],DDJ,I love Nimes)",    "Metal Slug 4 (Enemies Resetting Version, 2020-02-10)(Revised Version Thunder Cloud Extreme Remix 1.1, 2020-10-08)", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, mslug4unity,     mslug4,   neogeo_noslot, neogeo, neogeo_state,  init_mslug4hb,  ROT0, "hack",    "Metal Slug 4 Unity", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_mslug4.inc"

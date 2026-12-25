@@ -3064,3 +3064,6 @@ GAME( 2003, svcsplus18,    svc,      neogeo_noslot, neogeo, neogeo_state, init_s
 GAME( 2016, svcsplus19,    svc,      neogeo_noslot, neogeo, neogeo_state, init_svcsplus, ROT0, "hack", "SvC Chaos Super Plus (Edition Simplified 2016, 2016-03-15)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, svcsplus20,    svc,      neogeo_noslot, neogeo, neogeo_state, init_svcsplus, ROT0, "GOTVG", "SVC Chaos Super Plus (Enhanced, 2023-06-21)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_ngsvc.inc"

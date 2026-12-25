@@ -847,3 +847,6 @@ ROM_START( whphc01 )
 	ROM_LOAD16_BYTE( "064.c8", 0x1800001, 0x200000, CRC(fc092367) SHA1(69ff4ae909dd857de3ca8645d63f8b4bde117448) )
 ROM_END
 GAME( 2018, whphc01, whp, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "World Heroes Perfect (Simplify Edition 2018-06-04) [whphc01]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_ngwh.inc"

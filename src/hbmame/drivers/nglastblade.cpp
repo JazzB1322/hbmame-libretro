@@ -2152,3 +2152,6 @@ ROM_START( lastbld2hc08 )
 	ROM_LOAD16_BYTE( "243.c6", 0x2000001, 0x800000, CRC(ec9c36d0) SHA1(e145e9e359000dda6e1dfe95a996bc6d29cfca21) )
 ROM_END
 GAME( 2023, lastbld2hc08, lastbld2, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "The Last Blade 2 (Infinite Energy 2023-02-02) [lastbld2hc08]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_nglastblade.inc"

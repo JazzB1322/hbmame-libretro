@@ -809,3 +809,6 @@ GAME( 2002, rotds08,        rotd,     neogeo_noslot, neogeo, neogeo_state, init_
 GAME( 2002, rotds09,        rotd,     neogeo_noslot, neogeo, neogeo_state, init_rotd,      ROT0, "DDJ",    "Rage of the Dragons (Easy Move)", MACHINE_SUPPORTS_SAVE )
 GAME( 2018, rotds10,        rotd,     neogeo_noslot, neogeo, neogeo_state, init_rotd,      ROT0, "Gaston90",    "Rage of the Dragons (Super Remix Edition 1.0)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_ngrotd.inc"

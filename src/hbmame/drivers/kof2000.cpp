@@ -3082,3 +3082,6 @@ GAME( 2022, kof2000s68,     kof2000,  neogeo_noslot,   neogeo, neogeo_state,    
 GAME( 2023, kof2000s69,     kof2000,  neogeo_noslot,   neogeo, neogeo_state,    init_kof2000,  ROT0, "GSC2007/EGCG", "Kof2000 (Special, 2023-03-06)", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, kof2000s70,     kof2000,  neogeo_noslot,   neogeo, neogeo_state,    init_kof2000,  ROT0, "GSC2007/EGCG/Aillis", "Kof2000 SP (Imitation BC 14 System Version, 2021-02-24)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_kof2000.inc"

@@ -5969,3 +5969,6 @@ GAME( 1999, kof99p25,    kof99p00, neogeo_noslot, neogeo, neogeo_state, init_neo
 GAME( 1999, kof99p26,    kof99p00, neogeo_noslot, neogeo, neogeo_state, init_neogeo,   ROT0, "ZKW", "Kof'99 (Super Plus)", MACHINE_SUPPORTS_SAVE )
 GAME( 1999, kof99p27,    kof99p00, neogeo_noslot, neogeo, neogeo_state, init_neogeo,   ROT0, "Ydmis", "Kof'99 (proto)(2 Add Char set 1)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_kof99.inc"

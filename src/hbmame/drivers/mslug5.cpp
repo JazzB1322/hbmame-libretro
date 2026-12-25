@@ -6838,3 +6838,6 @@ ROM_END
 
 GAME( 2022, mslug5ast, neogeo, neogeo_noslot, neogeo, neogeo_state, init_mslug5hb, ROT0, "CB, Willnie", "Metal Slug Asteroids", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_mslug5.inc"

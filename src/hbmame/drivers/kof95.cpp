@@ -1330,3 +1330,6 @@ ROM_START( kof95hc08 )
 	ROM_LOAD16_BYTE( "084.c8", 0x1800001, 0x100000, CRC(78eb0f9b) SHA1(2925ea21ed2ce167f08a25589e94f28643379034) )
 ROM_END
 GAME( 2018, kof95hc08, kof95, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "Kof 95 (Super Remix V3 2018) [kof95hc08]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_kof95.inc"

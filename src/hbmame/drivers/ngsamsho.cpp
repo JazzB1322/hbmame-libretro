@@ -5236,3 +5236,6 @@ ROM_START( samsho2hc14 )
 	ROM_LOAD16_BYTE( "063.c8", 0xc00001, 0x200000, CRC(1ffc6dfa) SHA1(acea18aca76c072e0bac2a364fc96d49cfc86e77) )
 ROM_END
 GAME( 2016, samsho2hc14, samsho2, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "Samurai Shodown II (Ex Super Version 2016-10-30) [samsho2hc14]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_ngsamsho.inc"

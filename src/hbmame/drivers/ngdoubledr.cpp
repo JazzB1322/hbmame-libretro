@@ -639,3 +639,6 @@ ROM_START( doubledrhc05 )
 	ROM_LOAD16_BYTE( "082.c8", 0xc00001, 0x100000, CRC(69a5fa37) SHA1(020e70e0e8b3c5d00a40fe97e418115a3187e50a) )
 ROM_END
 GAME( 1995, doubledrhc05, doubledr, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "Double Dragon (Enable Hidden Characters) [doubledrhc05]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_ngdoubledr.inc"

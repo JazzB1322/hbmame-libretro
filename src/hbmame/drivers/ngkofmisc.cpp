@@ -5167,3 +5167,6 @@ GAME( 2004, kof2k4pls19,   kof2k4se, neogeo_noslot, neogeo, neogeo_state, init_k
 GAME( 2004, kof2k4pls20,   kof2k4se, neogeo_noslot, neogeo, neogeo_state, init_kof2k4pls, ROT0, "Eddids[FGCH]",    "Kof Special Edition 2004 Plus (Unlimited Credits In Console Mode)", MACHINE_SUPPORTS_SAVE )
 GAME( 2004, kof2k4pls21,   kof2k4se, neogeo_noslot, neogeo, neogeo_state, init_kof2k4se,  ROT0, "bootleg", "Kof Special Edition 2004 Plus (Set 2)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_ngkofmisc.inc"

@@ -8278,3 +8278,6 @@ GAME( 2004, sbpf,       neogeo,   neogeo_noslot,   neogeo, neogeo_state, init_ne
 /* NG:DEV.TEAM */
 GAME( 2005, lasthope,   neogeo,   neogeo_noslot,   neogeo, neogeo_state, init_neogeo,   ROT0, "NG:DEV.TEAM", "Last Hope (bootleg AES to MVS conversion, no coin support)", MACHINE_SUPPORTS_SAVE ) // wasn't actually released on MVS but bootleg carts have been sold, this doesn't accept coins, runs like a console game
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_neogeo_noslot.inc"

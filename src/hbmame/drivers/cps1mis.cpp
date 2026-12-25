@@ -28928,3 +28928,6 @@ GAME( 2003, wofs11,        wof,      qsound,     wof,      cps_state, init_wof, 
 GAME( 1992, wofs12,        wof,      qsound,     wof,      cps_state, init_wof,      ROT0, "Katana", "Warriors of Fate (Double Edition)", MACHINE_SUPPORTS_SAVE )
 GAME( 1992, wofs13,        wof,      wofsf2,     wof,      cps_state, init_cps1,     ROT0, "hack", "Warriors of Fate (conversion for SF2 HW)", MACHINE_SUPPORTS_SAVE )
 GAME( 1992, wofs14,        wof,      qsound,     wof,      cps_state, init_wof,      ROT0, "hack", "Warriors of Fate (USA 921031 Phoenix Edition)", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_cps1mis.inc"

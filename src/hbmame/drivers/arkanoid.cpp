@@ -89,3 +89,6 @@ GAME( 2000, aktaytdx, arkanoid, bootleg,  arktayt2,  arkanoid_state, empty_init,
 GAME( 2000, arkll32,  arkanoid, p3mcu,    arkanoidj, arkanoid_state, empty_init,    ROT90, "hack", "Arkanoid LL32", MACHINE_NOT_WORKING | MACHINE_SUPPORTS_SAVE ) // broke 2022 after Z80 change
 GAME( 2023, arkcrsn5, arkanoid, aysnd,    arkatayt,  arkanoid_state, empty_init,    ROT90, "Abyss", "Cruisin 5 (demo)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_arkanoid.inc"

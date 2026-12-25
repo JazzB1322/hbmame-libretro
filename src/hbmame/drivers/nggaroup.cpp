@@ -469,3 +469,6 @@ GAME( 2011, garoup11, garoup01, neogeo_noslot, neogeo, neogeo_state, init_neogeo
 GAME( 1999, garoup12, garoup01, neogeo_noslot, neogeo, neogeo_state, init_neogeo,  ROT0, "hack", "Garou - Mark of the Wolves (Add selection boss V1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2023, garoup13, garoup01, neogeo_noslot, neogeo, neogeo_state, init_neogeo,  ROT0, "GOTVG", "Garou - Mark of the Wolves (Enhanced, 2023-06-06)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_nggaroup.inc"

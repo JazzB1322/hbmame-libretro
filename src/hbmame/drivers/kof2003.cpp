@@ -3716,3 +3716,6 @@ GAME( 2003, kof2004p28,     kof2003,  neogeo_noslot, neogeo, neogeo_state, init_
 GAME( 2003, kof2004p29,     kof2003,  neogeo_noslot, neogeo, neogeo_state, init_kf2k3upl,  ROT0, "Eddids", "Kof2004 EX Ultra Plus (Unlimited Credits In Console Mode)", MACHINE_SUPPORTS_SAVE )
 GAME( 2020, kof2004p31,     kof2003,  neogeo_noslot, neogeo, neogeo_state, init_neogeo,    ROT0, "hack", "Kof2004 EX Ultra Plus (Fengyun Plus Simplified, 2020-02-29)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_kof2003.inc"

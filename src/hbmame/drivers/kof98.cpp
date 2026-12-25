@@ -6825,3 +6825,6 @@ GAME( 1998, kof98xz13,      kof98,    neogeo_noslot, neogeo, neogeo_state,      
 GAME( 1998, kof98xz14,      kof98,    neogeo_noslot, neogeo, neogeo_state,         init_kof98,     ROT0, "176126511",    "Kof'98 (Imitate KOFXI flash)", MACHINE_SUPPORTS_SAVE )
 GAME( 1998, kof98xz15,      kof98,    neogeo_noslot, neogeo, neogeo_state,         init_kof98,     ROT0, "Eddids",    "Kof'98 (Unlimited Credits In Console Mode)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_kof98.inc"

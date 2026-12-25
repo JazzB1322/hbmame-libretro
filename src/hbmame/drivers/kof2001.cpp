@@ -3582,3 +3582,6 @@ GAME( 2025, kof2001s50,     kof2001,  neogeo_noslot, neogeo, neogeo_state, init_
 GAME( 2021, kof2001s51,     kof2001,  neogeo_noslot, neogeo, neogeo_state, init_kof2001,   ROT0, "hack", "Kof2001 (PS2 Krizalid Edition, 2021-01-30)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, kof2001s52,     kof2001,  neogeo_noslot, neogeo, neogeo_state, init_kof2001,   ROT0, "hack", "Kof2001 (All Boss Plus, 2026-04-09)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_kof2001.inc"

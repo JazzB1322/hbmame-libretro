@@ -7834,3 +7834,6 @@ GAME( 2020, mslug3rmg03,    mslug3,   neogeo_noslot, neogeo, neogeo_state, init_
 GAME( 2020, mslug3rmg04,    mslug3,   neogeo_noslot, neogeo, neogeo_state, init_mslug3h,   ROT0, "Team Remix(Gaston90,Shyma.X,Ydmis,DDJ,I love Nimes)",    "Metal Slug 3 (Enemy Soldier Reset Version #3, 2020-09-29)(Revised Version Satellite Extreme Remix 1.1, 2020-09-29)", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, mslug3unity,    mslug3,   neogeo_noslot, neogeo, neogeo_state, init_mslug3,    ROT0, "hack", "Metal Slug 3 Unity", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_mslug3.inc"

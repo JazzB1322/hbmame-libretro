@@ -2431,3 +2431,6 @@ ROM_START( kof96p )
 	ROM_LOAD16_BYTE( "214.c8", 0x1800001, 0x400000, CRC(fa1461ad) SHA1(6c71a7f08e4044214223a6bf80984582ab5e0328) )
 ROM_END
 GAME( 1996, kof96p, kof96, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "The King of Fighters  96 (Predecrypted) [kof96p]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_kof96.inc"

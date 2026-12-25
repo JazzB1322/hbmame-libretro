@@ -63,3 +63,6 @@ ROM_END
 // Jigoku Meguri
 GAME( 1988, jigkmgri01, bonzeadv, bonzeadv, jigkmgri, bonzeadv_state, empty_init, ROT0, "Taito Corporation", "Jigoku Meguri (Japan, hack?)", MACHINE_SUPPORTS_SAVE )
 
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_asuka.inc"

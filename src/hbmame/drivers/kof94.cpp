@@ -1181,3 +1181,6 @@ ROM_START( kof94hc05 )
 	ROM_LOAD16_BYTE( "055.c8", 0xc00001, 0x200000, CRC(fe0a235d) SHA1(a45c66836e4e3c77dfef9d4c6cc422cb59169149) )
 ROM_END
 GAME( 2015, kof94hc05, kof94, neogeo_noslot, neogeo, neogeo_state, init_neogeo, ROT0, "hack", "Kof 94 (Enable Hidden Characters) [kof94hc05]", MACHINE_SUPPORTS_SAVE )
+
+// PSArcade experimental combined compatibility
+#include "psarcade_combined33_kof94.inc"
