@@ -11,6 +11,7 @@ on:
         options:
           - android-build
           - recovery-experimental
+          - linked-only
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/psarcade-neogeo-expansion' && (inputs.operation == 'android-build' || inputs.operation == 'recovery-experimental')
+    if: github.ref == 'refs/heads/psarcade-neogeo-expansion' && (inputs.operation == 'android-build' || inputs.operation == 'recovery-experimental' || inputs.operation == 'linked-only')
     runs-on: ubuntu-latest
     timeout-minutes: 360
 
@@ -33,7 +34,7 @@ jobs:
       CCACHE_COMPILERCHECK: content
       CCACHE_BASEDIR: ${{ github.workspace }}
       ANDROID_API: "30"
-      PSARCADE_COMPAT: ${{ inputs.operation == 'recovery-experimental' && 'Step 5C with Build 40 and 123 direct profiles' || 'manifest-controlled permanent source' }}
+      PSARCADE_COMPAT: ${{ inputs.operation != 'android-build' && 'Step 6 on Build 41' || 'manifest-controlled permanent source' }}
 
     steps:
       - name: Checkout source
@@ -43,11 +44,11 @@ jobs:
           fetch-depth: 0
 
       - name: Verify and apply PSArcade patches
-        if: inputs.operation == 'recovery-experimental'
+        if: inputs.operation != 'android-build'
         shell: bash
         run: |
           set -euo pipefail
-          git merge-base --is-ancestor 0834fe10db43218160bbb03d49b0bc3b94fdb5d2 HEAD
+          git merge-base --is-ancestor 6a47c497fea16bf19981ab039bfbb50b7a3d1bfa HEAD
           mkdir -p recovery-review
           test -f compatibility/psarcade-build37.patch.xz || { echo "Missing compatibility/psarcade-build37.patch.xz"; exit 1; }
           xz -dc -- compatibility/psarcade-build37.patch.xz > recovery-review/base.patch
@@ -69,8 +70,20 @@ jobs:
           echo '9323c0de0387aa5a2cdcf40ed6f9561be16b26625001ea7f0ef0517900bb78b0  recovery-review/direct.patch' | sha256sum -c -
           git apply --check --index recovery-review/direct.patch
           git apply --index recovery-review/direct.patch
+          echo "Step 6 mode - ${{ inputs.operation }}" > recovery-review/mode.txt
+          xz -dc -- compatibility/psarcade-step6-linked.patch.xz > recovery-review/linked.patch
+          echo '50b14bf90aa06db94079faa82852e168f01b51ab25f9154f2c70de53208bb191  recovery-review/linked.patch' | sha256sum -c -
+          git apply --check --index recovery-review/linked.patch
+          git apply --index recovery-review/linked.patch
+          if [[ "${{ inputs.operation }}" == "recovery-experimental" ]]; then
+          xz -dc -- compatibility/psarcade-step6-expanded.patch.xz > recovery-review/expanded.patch
+          echo '57bfa7f37cfe77a3f4d36b4b51159471de573e9deb59475f58629b86500f3fbc  recovery-review/expanded.patch' | sha256sum -c -
+          git apply --check --index recovery-review/expanded.patch
+          git apply --index recovery-review/expanded.patch
+          fi
+
       - name: Verify recovery graph
-        if: inputs.operation == 'recovery-experimental'
+        if: inputs.operation != 'android-build'
         shell: bash
         run: |
           set -euo pipefail
@@ -239,14 +252,16 @@ jobs:
                   batch={g["id"] for g in games}
                   assert len(batch)==len(games) and not batch & (staged|expected|prior)
                   staged.update(batch)
-              assert len(staged)==1824
+              catalogue=json.loads(Path("compatibility/psarcade_catalogue.json").read_text())
+              count=catalogue["expected"]
+              assert count in (1206,2189) and len(staged)==1824+count
               expected.update(staged)
           missing=sorted((expected|prior)-found)
           if missing:
               raise SystemExit("Missing drivers: "+", ".join(missing))
           result=f"Verified {len(expected)}/{len(expected)} new driver symbols and {len(prior)}/{len(prior)} prior global, Neo Geo, CPS and extension symbols."
           if additional:
-              result+=f" Recovery additions: {len(additional)}/{len(additional)}."
+              result+=f" Step 6: {count}/{count}. Recovery additions: {len(additional)}/{len(additional)}."
           print(result)
           Path("artifacts/symbol-check.txt").write_text(result+"\n")
           PY_SYMBOLS
@@ -313,10 +328,10 @@ jobs:
           compression-level: 6
 
       - name: Upload experimental source review
-        if: always() && inputs.operation == 'recovery-experimental'
+        if: always() && inputs.operation != 'android-build'
         uses: actions/upload-artifact@v6
         with:
-          name: PSArcade-Step5C-review-${{ github.run_number }}-${{ github.run_attempt }}
+          name: PSArcade-Step6-review-${{ github.run_number }}-${{ github.run_attempt }}
           path: recovery-review/
           if-no-files-found: warn
           retention-days: 90
