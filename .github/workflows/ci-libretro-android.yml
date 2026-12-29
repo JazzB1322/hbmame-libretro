@@ -33,7 +33,7 @@ jobs:
       CCACHE_COMPILERCHECK: content
       CCACHE_BASEDIR: ${{ github.workspace }}
       ANDROID_API: "30"
-      PSARCADE_COMPAT: ${{ inputs.operation == 'recovery-experimental' && 'Step 5B with Build 39 and 143 shortcut profiles' || 'manifest-controlled permanent source' }}
+      PSARCADE_COMPAT: ${{ inputs.operation == 'recovery-experimental' && 'Step 5C with Build 40 and 123 direct profiles' || 'manifest-controlled permanent source' }}
 
     steps:
       - name: Checkout source
@@ -47,7 +47,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git merge-base --is-ancestor bdd7ed2119466a8d19172a10ab9ed34770f14284 HEAD
+          git merge-base --is-ancestor 0834fe10db43218160bbb03d49b0bc3b94fdb5d2 HEAD
           mkdir -p recovery-review
           test -f compatibility/psarcade-build37.patch.xz || { echo "Missing compatibility/psarcade-build37.patch.xz"; exit 1; }
           xz -dc -- compatibility/psarcade-build37.patch.xz > recovery-review/base.patch
@@ -64,6 +64,11 @@ jobs:
           echo 'fcebd1f63e5eedb92e5c55a8ecd3071c72dbb0fcad4ce137a6b97ff1ae0b7b87  recovery-review/shortcuts.patch' | sha256sum -c -
           git apply --check --index recovery-review/shortcuts.patch
           git apply --index recovery-review/shortcuts.patch
+          test -f compatibility/psarcade-step5c.patch.xz || { echo "Missing compatibility/psarcade-step5c.patch.xz"; exit 1; }
+          xz -dc -- compatibility/psarcade-step5c.patch.xz > recovery-review/direct.patch
+          echo '9323c0de0387aa5a2cdcf40ed6f9561be16b26625001ea7f0ef0517900bb78b0  recovery-review/direct.patch' | sha256sum -c -
+          git apply --check --index recovery-review/direct.patch
+          git apply --index recovery-review/direct.patch
       - name: Verify recovery graph
         if: inputs.operation == 'recovery-experimental'
         shell: bash
@@ -234,7 +239,7 @@ jobs:
                   batch={g["id"] for g in games}
                   assert len(batch)==len(games) and not batch & (staged|expected|prior)
                   staged.update(batch)
-              assert len(staged)==1701
+              assert len(staged)==1824
               expected.update(staged)
           missing=sorted((expected|prior)-found)
           if missing:
@@ -311,7 +316,7 @@ jobs:
         if: always() && inputs.operation == 'recovery-experimental'
         uses: actions/upload-artifact@v6
         with:
-          name: PSArcade-Step5B-review-${{ github.run_number }}-${{ github.run_attempt }}
+          name: PSArcade-Step5C-review-${{ github.run_number }}-${{ github.run_attempt }}
           path: recovery-review/
           if-no-files-found: warn
           retention-days: 90
